@@ -1,0 +1,1 @@
+PalletOne use [OTTO](https://github.com/robertkrimen/otto) to create a Javascript console.
