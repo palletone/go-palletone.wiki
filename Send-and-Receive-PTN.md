@@ -1,39 +1,90 @@
-发送PTN ，一般分三个步骤：
+# 发送PTN ，一般分三个步骤：
 1：创建交易
 2：签名交易
 3：广播交易
 
-下面按步骤演示如下：
+下面按步骤说明：
+# console 调用方法：
+## 创建交易  createRawTransaction
+参数格式为：
+> wallet.createRawTransaction( from, to ,amount ,fee)
 
-1：创建交易
-四个参数分别为，发送者地址，接收者地址，发送数量(PTN)，手续费(PTN)
-> ptn.cmdCreateTransaction("P18ufEr1BEcY2rVNdxdnRFje5dk9LMRfga7","P1XK5b6zk4qQtaPsqJD1cpo8M9VZBpFXsJ",40000000,10)
-> "f8e6a06a155e25b6b72e19e700e26a8a5d8fd66348a49bb6369eb6afcbef41446171a6f8c3f8c180b8bef8bce7e6e3a0b11a08725aa65de6f60f4739a516470ef68398d5d0042d503786c521c86b19cb80808080f891f846870e35fa931a00009976a91405bb920e316e46f9b639ae3a9f5a130d2cf6386188ace39000000000000000000000000000000000900000000000000000000000000000000080f84788014a670164e6ec009976a91456be6e395cfa5aecf66338814560e95f23ff4dd188ace3900000000000000000000000000000000090000000000000000000000000000000008080"
-0000000000000000900000000000000000000000000000000080f84788014a670164e6ec009976a91456be6e395cfa5aecf66338814560e95f23ff4dd188ac
+例如：
+> wallet.createRawTransaction("P1H4uUec5di1wCm8pKGLPxhXM6s7xVutKs9","P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd",100,10)
+ 
 
-restful API 调用实例:
-> {"jsonrpc":"2.0","method":"ptn_cmdCreateTransaction","params":["P18ufEr1BEcY2rVNdxdnRFje5dk9LMRfga7","P1XK5b6zk4qQtaPsqJD1cpo8M9VZBpFXsJ",40000000,10],"id":1}
+钱包签名后，将交易广播到PTN网络中：
+ 
+## 广播交易 sendRawTransaction
+参数格式为：
+> wallet.sendRawTransaction（signedtxstring）
+例如：
+> wallet.sendRawTransaction("{\"payload\":[{\"inputs\":[
+{\"txid\":\"0xdf714994146f1a60d9e63e4ea3c015cd8c77a1cfa23bf96086d7a1332265d777\",\"message_index\":0,\"out_index\":1,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722\"}
+],\"outputs\":[
+{\"amount\":10000000000,\"asset\":\"PTN+8000000000000\",\"to_address\":\"P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG\"}
+,
+{\"amount\":99999956000000000,\"asset\":\"PTN+8000000000000\",\"to_address\":\"P15GK12gMx7Ei979MqSjsi7GgZf5Y2dn66e\"}
+]}],\"invoke_request\":{\"ContractAddress\":\"\",\"FunctionName\":\"\",\"Args\":null}}")
 
+其中：signedtxstring 为钱包端接收到 wallet.createRawTransaction 创建的交易之后，签名并将其添加到签名字段所构成的字符串。
 
-2：签名交易  
-签名仅有一个参数  是上一步骤创建交易的结果，执行后需要输入账户密码
-> ptn.signRawTransaction("f8e6a06a155e25b6b72e19e700e26a8a5d8fd66348a49bb6369eb6afcbef41446171a6f8c3f8c180b8bef8bce7e6e3a0b11a08725aa65de6f60f4739a516470ef68398d5d0042d503786c521c86b19cb80808080f891f846870e35fa931a00009976a91405bb920e316e46f9b639ae3a9f5a130d2cf6386188ace39000000000000000000000000000000000900000000000000000000000000000000080f84788014a670164e6ec009976a91456be6e395cfa5aecf66338814560e95f23ff4dd188ace3900000000000000000000000000000000090000000000000000000000000000000008080")
-Sign rawtx f8e6a06a155e25b6b72e19e700e26a8a5d8fd66348a49bb6369eb6afcbef41446171a6f8c3f8c180b8bef8bce7e6e3a0b11a08725aa65de6f60f4739a516470ef68398d5d0042d503786c521c86b19cb80808080f891f846870e35fa931a00009976a91405bb920e316e46f9b639ae3a9f5a130d2cf6386188ace39000000000000000000000000000000000900000000000000000000000000000000080f84788014a670164e6ec009976a91456be6e395cfa5aecf66338814560e95f23ff4dd188ace3900000000000000000000000000000000090000000000000000000000000000000008080
-Passphrase:
+# Restful API 调用方法
+首先确认服务器端的地址和端口，端口默认是8545.
+确认ptn-config.toml 文件中， HTTPModules = ["net", "web3", "ptn"，"wallet"]   开启wallet resetful 服务。
+ 
+## createRawTransaction
+使用POST 方法，将以下bodydata 发送到服务器地址和 端口，注意http 头部字段Content-Type:application/json  
+
+> {"jsonrpc":"2.0","method":"wallet_createRawTransaction","params":["P15GK12gMx7Ei979MqSjsi7GgZf5Y2dn66e","P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG",30000000,10],"id":1}
+
+创建之后会获取原始的交易，例如：
+ 
 {
-complete: true,
-hex: "f90150a06a155e25b6b72e19e700e26a8a5d8fd66348a49bb6369eb6afcbef41446171a6f9012cf9012980b90125f90122f88cf88ae3a0b11a08725aa65de6f60f4739a516470ef68398d5d0042d503786c521c86b19cb8080b86340e19567e417e6f29a811ca1016beef52ee828941f0b000014498aa66225577969452ae325d6557ea08a7e439315c6599c7f76f1d5c4d8fd816e1919f56e5e56b62103219fe309fe05c95b5515e58dc8937493e0c1da9bbde5e27459e6597c0059a47180f891f846870e35fa931a00009976a91405bb920e316e46f9b639ae3a9f5a130d2cf6386188ace39000000000000000000000000000000000900000000000000000000000000000000080f84788014a670164e6ec009976a91456be6e395cfa5aecf66338814560e95f23ff4dd188ace3900000000000000000000000000000000090000000000000000000000000000000008080"
+"jsonrpc": "2.0",
+"id": 1,
+"result": "{\"payload\":[{\"inputs\":[{\"txid\":\"0x3b471090404331dbb0ca668b03ed1aae2f7576ffbd471e8d7bc7ce28a34862cb\",\"message_index\":0,\"out_index\":0,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"\"}],\"outputs\":[{\"amount\":10000000000,\"asset\":\"PTN\",\"to_address\":\"P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd\"},{\"amount\":99999989000000000,\"asset\":\"PTN\",\"to_address\":\"P19kW96FMGRwczYGxyizdAY6mWYLckADZdz\"}]}],\"invoke_request\":{\"ContractAddress\":\"\",\"FunctionName\":\"\",\"Args\":null}}"
 }
-complete: true,表示成功；false 表示失败
-restful 调用实例,密码作为第二个参数输入，此例为1：
-> {"jsonrpc":"2.0","method":"ptn_signRawTransaction","params":["f8c3f8c1f8bf80b8bcf8bae7e6e3a034bc968196e9822510747b26734889044e403c36574f6c846edaca45b3a5e52e80018080f88ff8468801550f7aff2e88009976a9145ffb37908945148847e9fe704d1c4b4cec9d066f88ace290400082bb0800000000000000000000009000000000000000000000000000000000f845870e35fa931a00009976a91405bb920e316e46f9b639ae3a9f5a130d2cf6386188ace290400082bb080000000000000000000000900000000000000000000000000000000080","1"],"id":1}
+
+之后的签名动作，由钱包完成。单元测试中已经实现钱包端功能，所以，我们可以模拟钱包签名的动作。
+找到walletapi_test.api ,TestSignHash 函数 ，将上述result的内容，赋值给 test 。注意，私钥也要做相应的修改。
+运行测示例，得到签名后的交易字符串。
+例如：
+
+> {"payload":[{"inputs":[{"txid":"0x3b471090404331dbb0ca668b03ed1aae2f7576ffbd471e8d7bc7ce28a34862cb","message_index":0,"out_index":0,"hash":"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470","signature":"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722"}],"outputs":[{"amount":10000000000,"asset":"PTN","to_address":"P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd"},{"amount":99999989000000000,"asset":"PTN","to_address":"P19kW96FMGRwczYGxyizdAY6mWYLckADZdz"}]}],"invoke_request":{"ContractAddress":"","FunctionName":"","Args":null}}
+
+将此结果  转义后作为
+sendRawTransaction
+的参数进行广播：
+> {"jsonrpc":"2.0","method":"wallet_sendRawTransaction","params":["{\"payload\":[{\"inputs\":[{\"txid\":\"0x3b471090404331dbb0ca668b03ed1aae2f7576ffbd471e8d7bc7ce28a34862cb\",\"message_index\":0,\"out_index\":0,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722\"}],\"outputs\":[{\"amount\":10000000000,\"asset\":\"PTN\",\"to_address\":\"P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd\"},{\"amount\":99999989000000000,\"asset\":\"PTN\",\"to_address\":\"P19kW96FMGRwczYGxyizdAY6mWYLckADZdz\"}]}],\"invoke_request\":{\"ContractAddress\":\"\",\"FunctionName\":\"\",\"Args\":null}}"],"id":1}
+得到结果形如：
+> {
+"jsonrpc": "2.0",
+"id": 1,
+"result": "0x34bc968196e9822510747b26734889044e403c36574f6c846edaca45b3a5e52e"
+}
+
+result 不为全0 ，说明发送成功
+ 
+
+# 获取PTN测试币  GetPtnTestCoin
+
+参数格式：
+from
+to
+amount limit 
+password
+duration
+
+## Console 调用实例
+> wallet.getPtnTestCoin("P19kW96FMGRwczYGxyizdAY6mWYLckADZdz","P1GBQMq3jSPgTfTDBf2J5mwWWBPHSUtCP8C", "10", "1",10)
+ 
+## Restful API 调用实例
+> {"jsonrpc":"2.0","method":"wallet_getPtnTestCoin","params":["P15GK12gMx7Ei979MqSjsi7GgZf5Y2dn66e","P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG","10","1",10],"id":1}
 
 
-3：广播交易     
-仅有一个参数， 为上一步骤签名结果
 
->ptn.sendRawTransaction("f90150a06a155e25b6b72e19e700e26a8a5d8fd66348a49bb6369eb6afcbef41446171a6f9012cf9012980b90125f90122f88cf88ae3a0b11a08725aa65de6f60f4739a516470ef68398d5d0042d503786c521c86b19cb8080b86340e19567e417e6f29a811ca1016beef52ee828941f0b000014498aa66225577969452ae325d6557ea08a7e439315c6599c7f76f1d5c4d8fd816e1919f56e5e56b62103219fe309fe05c95b5515e58dc8937493e0c1da9bbde5e27459e6597c0059a47180f891f846870e35fa931a00009976a91405bb920e316e46f9b639ae3a9f5a130d2cf6386188ace39000000000000000000000000000000000900000000000000000000000000000000080f84788014a670164e6ec009976a91456be6e395cfa5aecf66338814560e95f23ff4dd188ace3900000000000000000000000000000000090000000000000000000000000000000008080")
-结果形如：
-"0x6a155e25b6b72e19e700e26a8a5d8fd66348a49bb6369eb6afcbef41446171a6"
-如果为全0 ，则说明广播失败。
-
+# 查询余额  getBalance
+参数格式为 : wallet.getBalance(addresss)
+例如：
+> wallet.getBalance("P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG")
