@@ -34,6 +34,7 @@ getAddrUtxos
 > wallet.getAddrUtxos("P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG")
  
 getBalance
+
 参数格式为 :
 > wallet.getBalance(addresss)
 
@@ -43,6 +44,7 @@ getBalance
  
  
 sendRawTransaction
+
 参数格式为：
 > wallet.sendRawTransaction（signedtxstring）
 
