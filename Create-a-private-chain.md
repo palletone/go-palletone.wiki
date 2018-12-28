@@ -12,4 +12,11 @@ $ sudo apt-get install tcl tk expect
 
 3.Create private chain
 
-$ 
+$ mv $GOPATH/src/github.com/palletone/go-palletone/cmd/deployment ~/.
+
+$ cd ~/deployment
+
+$./deploy.sh
+
+Prompt input the numbers of mediator nodes you want.The numbers of nodes must odd number.
+
