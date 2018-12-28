@@ -57,9 +57,20 @@ Mediator 、 Jury 及 Contract Developer 候选人池的保证金通过 PalletOn
 说明：查询没收申请列表，参数是函数名称。
 * 基金会处理没收请求：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForForfeitureApplication","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545721503","ok"])
-
 说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是被没收地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个是处理行为（ok 同意或者 no 不同意），同意对账本没收更新，不同意则移除没收申请列表。
 * Mediator 申请退出候选列表，即退出节点：
+>ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["MediatorApplyQuitMediator"])
+
+说明：第一个参数是申请节点地址，第四个参数是交易费用，第五个参数是函数名称，**注意**：申请退出的前提是该节点已经交付保证金且已在候选列表当中。
+* 查询 Mediator申请退出列表：
+>ptn.depositContractQuery(["GetQuitMediatorApplyList"])
+
+说明：查询没收申请退出列表，参数是函数名称。
+* 基金会处理 Mediator 退出请求：
+>ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForApplyQuitMediator","no","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE"])
+
+说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是处理行为（ok 同意或者 no 不同意），不同意，则移除出退出申请列表；同意，则移除出退出申请列表，移除出候选列表，删除该节点信息；第七个参数是申请退出 Mediator 候选列表的节点地址。
+
 
 ### Jury:
 * Jury 交付保证金：
@@ -73,7 +84,7 @@ Mediator 、 Jury 及 Contract Developer 候选人池的保证金通过 PalletOn
 >ptn.depositContractQuery(["GetBalanceWithAddr","P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb"])
 说明：查询保证金合约的某个账户的全部信息，第一个参数是函数名称，第二个参数是某个账户地址。
 * 申请提取保证金：
->ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["MediatorApplyCashback","100"])
+>ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["JuryApplyCashback","100"])
 
 说明：第一个参数是申请节点地址，第四个参数是交易费用，第五个参数是函数名称，第六个参数是申请保证金金额，对于 Jury ，只要它不在担任陪审团职位且超过交付保证金抵押日期，即可提取保证金。
 * 查询提取保证金列表：
@@ -81,7 +92,7 @@ Mediator 、 Jury 及 Contract Developer 候选人池的保证金通过 PalletOn
 
 说明：查询提取保证金的列表，参数是函数名称。
 * 基金会处理退款请求：
->ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForMediatorApplyCashback","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545723715","ok"])
+>ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForJuryApplyCashback","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545723715","ok"])
 
 说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是：某申请提取保证金的节点地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个参数是处理行为（ok 同意或者 no 不同意），同意对账本更新，不同意则移除提取申请列表。
 * 基金会或者社区申请没收某个节点：
@@ -98,8 +109,43 @@ Mediator 、 Jury 及 Contract Developer 候选人池的保证金通过 PalletOn
 说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是被没收地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个是处理行为（ok 同意或者 no 不同意），同意对账本没收更新，不同意则移除没收申请列表。
 
 ### Developer:
-注意：基本和 Jury 一致，只需替换某些函数名即可：
-* JuryPayToDepositContract --> DeveloperPayToDepositContract
-* GetListForJuryCandidate --> GetListForDeveloperCandidate
-* JuryApplyCashback --> DeveloperApplyCashback
-* HandleForJuryApplyCashback --> HandleForDeveloperApplyCashback
+* Developer 交付保证金：
+>ptn.depositContractInvoke("P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","300","10",["DeveloperPayToDepositContract"])
+
+说明：第一个参数是交付地址；第二个参数是保证金合约地址；第三个参数是交付金额；第四个参数是交易费用；第五个参数是函数名称；**注意**：（额度在配置文件配置，暂时为1000ptn），额度够了，则加入候选列表，不够则不加人候选列表。
+* 查询 Developer 候选列表：
+>ptn.depositContractQuery(["GetListForDeveloperCandidate"])
+说明：查询 Developer 候选列表，参数是函数名称。
+* 查询某地址的账户信息：
+>ptn.depositContractQuery(["GetBalanceWithAddr","P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb"])
+说明：查询保证金合约的某个账户的全部信息，第一个参数是函数名称，第二个参数是某个账户地址。
+* 申请提取保证金：
+>ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["DeveloperApplyCashback","100"])
+
+说明：第一个参数是申请节点地址，第四个参数是交易费用，第五个参数是函数名称，第六个参数是申请保证金金额，对于 Developer ，只要它不在担任陪审团职位且超过交付保证金抵押日期，即可提取保证金。
+* 查询提取保证金列表：
+>ptn.depositContractQuery(["GetListForCashbackApplication"])
+
+说明：查询提取保证金的列表，参数是函数名称。
+* 基金会处理退款请求：
+>ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForDeveloperApplyCashback","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545723715","ok"])
+
+说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是：某申请提取保证金的节点地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个参数是处理行为（ok 同意或者 no 不同意），同意对账本更新，不同意则移除提取申请列表。
+* 基金会或者社区申请没收某个节点：
+>ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["ApplyForForfeitureDeposit","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","970","Developer"])
+
+说明：第一个参数是基金会地址或者社区公认地址；第四个参数是交易费用；第五个是函数名称；第六个是没收某个节点地址；第七个是没收金额；第八个是没收节点角色（Mediator or Developer or Developer）。
+* 查询没收申请列表：
+>ptn.depositContractQuery(["GetListForForfeitureApplication"])
+
+说明：查询没收申请列表，参数是函数名称。
+* 基金会处理没收请求：
+>ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForForfeitureApplication","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545721503","ok"])
+
+说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是被没收地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个是处理行为（ok 同意或者 no 不同意），同意对账本没收更新，不同意则移除没收申请列表。
+
+### 附加信息：
+解锁某个地址：
+>personal.unlockAccount("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1",0)
+
+说明：第一个参数是解锁地址；第二个参数是改地址密码；第三个参数是解锁时间（0 为永久解锁）
