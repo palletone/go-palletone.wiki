@@ -112,7 +112,7 @@ Mediator 、 Jury 及 Contract Developer 候选人池的保证金通过 PalletOn
 * Developer 交付保证金：
 >ptn.depositContractInvoke("P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","300","10",["DeveloperPayToDepositContract"])
 
-说明：第一个参数是交付地址；第二个参数是保证金合约地址；第三个参数是交付金额；第四个参数是交易费用；第五个参数是函数名称；**注意**：（额度在配置文件配置，暂时为1000ptn），额度够了，则加入候选列表，不够则不加人候选列表。
+说明：第一个参数是交付地址；第二个参数是保证金合约地址；第三个参数是交付金额；第四个参数是交易费用；第五个参数是函数名称；**注意**：（额度在配置文件配置，暂时为800ptn），额度够了，则加入候选列表，不够则不加人候选列表。
 * 查询 Developer 候选列表：
 >ptn.depositContractQuery(["GetListForDeveloperCandidate"])
 说明：查询 Developer 候选列表，参数是函数名称。
