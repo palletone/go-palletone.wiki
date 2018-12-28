@@ -1,4 +1,5 @@
 钱包API一共包括以下几种，在console中输入wallet 回车，可见列表。
+````
 > wallet
 {
 ccinvoketx: function(),
@@ -10,7 +11,7 @@ getPtnTestCoin: function(),
 sendRawTransaction: function(),
 transferToken: function github.com/palletone/go-palletone/cmd/console.(*bridge).TransferToken-fm()
 }
- 
+````
 下面分别介绍。
 当使用consloe 调用时,统一格式为：wallet.method,
 例如：
