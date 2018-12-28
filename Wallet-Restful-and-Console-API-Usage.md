@@ -77,7 +77,10 @@ createRawTransaction
 }
 之后的签名动作，由钱包完成。单元测试中已经实现钱包端功能，所以，我们可以模拟钱包签名的动作。
 找到walletapi_test.api  ,TestSignHash 函数 ，将上述result的内容，赋值给test 。注意，私钥也要做相应的修改。
-运行测示例，得到签名后的交易字符串。例如：
+运行测示例，得到签名后的交易字符串。
+
+例如：
+
 > {"payload":[{"inputs":[{"txid":"0x3b471090404331dbb0ca668b03ed1aae2f7576ffbd471e8d7bc7ce28a34862cb","message_index":0,"out_index":0,"hash":"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470","signature":"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722"}],"outputs":[{"amount":10000000000,"asset":"PTN","to_address":"P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd"},{"amount":99999989000000000,"asset":"PTN","to_address":"P19kW96FMGRwczYGxyizdAY6mWYLckADZdz"}]}],"invoke_request":{"ContractAddress":"","FunctionName":"","Args":null}}
 
 将此结果  转义后作为
@@ -175,8 +178,11 @@ restful API 调用方式（注意地址密码通过最后一个参数传输，�
 console 调用方式：
 > wallet.getTranscations("P1nuyFKhESpcPEFXc6qWLPDXjvGQ4DVWNF")
 "[{\"txid\":\"0x7c869482c540a96031ff6bf51bfb0aad0f804c67fa4b4e7ead09fa1372a2a0f4\",\"inputs\":[\"P1CV76HBFaZmxATUgrQ18pgRn7oYnGag2bF\"],\"outputs\":[{\"address\":\"P1nuyFKhESpcPEFXc6qWLPDXjvGQ4DVWNF\",\"vout\":1297314800000000,\"asset\":\"PTN\"},{\"address\":\"P1CV76HBFaZmxATUgrQ18pgRn7oYnGag2bF\",\"vout\":98702685100000000,\"asset\":\"PTN\"}]}]"
+
+
 restful API 调用方式
-{"jsonrpc":"2.0","method":"wallet_getTranscations","params":["P1nuyFKhESpcPEFXc6qWLPDXjvGQ4DVWNF"],"id":1}
+> {"jsonrpc":"2.0","method":"wallet_getTranscations","params":["P1nuyFKhESpcPEFXc6qWLPDXjvGQ4DVWNF"],"id":1}
+
 结果形如：
 > {
 "jsonrpc": "2.0",
