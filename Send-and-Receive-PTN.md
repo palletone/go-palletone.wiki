@@ -4,6 +4,7 @@
 3：广播交易
 
 下面按步骤演示如下：
+
 1：创建交易
 四个参数分别为，发送者地址，接收者地址，发送数量(PTN)，手续费(PTN)
 > ptn.cmdCreateTransaction("P18ufEr1BEcY2rVNdxdnRFje5dk9LMRfga7","P1XK5b6zk4qQtaPsqJD1cpo8M9VZBpFXsJ",40000000,10)
