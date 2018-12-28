@@ -53,7 +53,7 @@
     ptn.depositContractInvoke("P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","300","10",["JuryPayToDepositContract"])
     说明：第一个参数是交付地址；第二个参数是保证金合约地址；第三个参数是交付金额；第四个参数是交易费用；第五个参数是函数名称；**注意**：（额度在配置文件配置，暂时为1000ptn），额度够了，则加入候选列表，不够则不加人候选列表。
     * 查询 Jury 候选列表：
-    ptn.depositContractQuery(["GetListForJuryCandidater"])
+    ptn.depositContractQuery(["GetListForJuryCandidate"])
     说明：查询 Jury 候选列表，参数是函数名称。
     * 查询某地址的账户信息：
     ptn.depositContractQuery(["GetBalanceWithAddr","P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb"])
@@ -76,3 +76,10 @@
     * 基金会处理没收请求：
     ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForForfeitureApplication","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545721503","ok"])
     说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是被没收地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个是处理行为（ok 同意或者 no 不同意），同意对账本没收更新，不同意则移除没收申请列表。
+
+    ### Developer:
+    注意：基本和 Jury 一致，只需替换某些函数名即可：
+    * JuryPayToDepositContract --> DeveloperPayToDepositContract
+    * GetListForJuryCandidate --> GetListForDeveloperCandidate
+    * JuryApplyCashback --> DeveloperApplyCashback
+    * HandleForJuryApplyCashback --> HandleForDeveloperApplyCashback
