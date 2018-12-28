@@ -2,9 +2,9 @@
 1：创建交易
 2：签名交易
 3：广播交易
+下面按步骤说明.
 
-下面按步骤说明：
-console 调用方法：
+# console 调用方法：
 ## 创建交易  createRawTransaction
 参数格式为：
 > wallet.createRawTransaction( from, to ,amount ,fee)
@@ -40,7 +40,7 @@ console 调用方法：
 
 创建之后会获取原始的交易，例如：
  
-{
+> {
 "jsonrpc": "2.0",
 "id": 1,
 "result": "{\"payload\":[{\"inputs\":[{\"txid\":\"0x3b471090404331dbb0ca668b03ed1aae2f7576ffbd471e8d7bc7ce28a34862cb\",\"message_index\":0,\"out_index\":0,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"\"}],\"outputs\":[{\"amount\":10000000000,\"asset\":\"PTN\",\"to_address\":\"P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd\"},{\"amount\":99999989000000000,\"asset\":\"PTN\",\"to_address\":\"P19kW96FMGRwczYGxyizdAY6mWYLckADZdz\"}]}],\"invoke_request\":{\"ContractAddress\":\"\",\"FunctionName\":\"\",\"Args\":null}}"
