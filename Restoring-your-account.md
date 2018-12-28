@@ -1,0 +1,1 @@
+$ gptn account import /path/to/keyfile
