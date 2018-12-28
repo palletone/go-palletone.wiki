@@ -49,4 +49,7 @@ Keys are stored under [DATADIR]/keystore. Make sure you backup your keys regular
 ## Restore account
 ```$ gptn account import /path/to/keyfile```
 
+
+***
+
 for more information via `$gptn account -h`
