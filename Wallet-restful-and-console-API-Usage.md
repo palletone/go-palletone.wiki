@@ -12,33 +12,42 @@ transferToken: function github.com/palletone/go-palletone/cmd/console.(*bridge).
 }
  
 下面分别介绍。
-当使用consloe 调用时,统一格式为：wallet.method,例如：
+当使用consloe 调用时,统一格式为：wallet.method,
+例如：
 >wallet.createRawTransaction
 
 createRawTransaction  
 参数格式为
 > wallet.createRawTransaction( from, to ,amount ,fee)
+
 例如：
+
 > wallet.createRawTransaction("P1H4uUec5di1wCm8pKGLPxhXM6s7xVutKs9","P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd",100,10)
  
 
 getAddrUtxos  
 参数格式为 :
 > wallet.getAddrUtxos(addresss)
+
 例如：
+
 > wallet.getAddrUtxos("P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG")
  
 getBalance
 参数格式为 :
 > wallet.getBalance(addresss)
+
 例如：
+
 > wallet.getBalance("P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG")
  
  
 sendRawTransaction
 参数格式为：
 > wallet.sendRawTransaction（signedtxstring）
+
 例如：
+
 > wallet.sendRawTransaction("{\"payload\":[{\"inputs\":[
 {\"txid\":\"0xdf714994146f1a60d9e63e4ea3c015cd8c77a1cfa23bf96086d7a1332265d777\",\"message_index\":0,\"out_index\":1,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722\"}
 ],\"outputs\":[
@@ -76,12 +85,15 @@ createRawTransaction
 sendRawTransaction
 的参数：
 > {"jsonrpc":"2.0","method":"wallet_sendRawTransaction","params":["{\"payload\":[{\"inputs\":[{\"txid\":\"0x3b471090404331dbb0ca668b03ed1aae2f7576ffbd471e8d7bc7ce28a34862cb\",\"message_index\":0,\"out_index\":0,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722\"}],\"outputs\":[{\"amount\":10000000000,\"asset\":\"PTN\",\"to_address\":\"P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd\"},{\"amount\":99999989000000000,\"asset\":\"PTN\",\"to_address\":\"P19kW96FMGRwczYGxyizdAY6mWYLckADZdz\"}]}],\"invoke_request\":{\"ContractAddress\":\"\",\"FunctionName\":\"\",\"Args\":null}}"],"id":1}
+
 得到结果形如：
+
 > {
 "jsonrpc": "2.0",
 "id": 1,
 "result": "0x34bc968196e9822510747b26734889044e403c36574f6c846edaca45b3a5e52e"
 }
+
 result 不为全0 ，说明发送成功
  
 getAddrUtxos  
