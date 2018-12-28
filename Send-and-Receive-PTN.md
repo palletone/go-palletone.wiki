@@ -90,5 +90,6 @@ duration    解锁地址时间
 # 查询余额  getBalance
 参数为待查询的地址:
 > wallet.getBalance(addresss)
+
 例如：
 > wallet.getBalance("P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG")
