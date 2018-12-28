@@ -1,6 +1,6 @@
 1.Install and build
 
-$ cd $GOPATH/src/github.com/gptn/go-gptn
+$ cd $GOPATH/src/github.com/palletone/go-palletone
 
 $ make clean;make gptn
 
@@ -9,3 +9,7 @@ $ make clean;make gptn
 $ sudo apt-get install jq
 
 $ sudo apt-get install tcl tk expect
+
+3.Create private chain
+
+$ 
