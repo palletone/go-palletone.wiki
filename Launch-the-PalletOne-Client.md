@@ -4,4 +4,4 @@ $ cd $GOPATH/src/github.com/palletone/go-palletone
 
 $ make clean;make gptn
 
-2.
+2.testnet
