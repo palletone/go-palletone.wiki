@@ -6,7 +6,7 @@
 
 # console 调用方法：
 ## 创建交易  createRawTransaction
-参数格式为：
+参数格式为：发送地址，接收地址，数量，手续费. 例如：
 > wallet.createRawTransaction( from, to ,amount ,fee)
 
 例如：
@@ -18,7 +18,9 @@
 ## 广播交易 sendRawTransaction
 参数格式为：
 > wallet.sendRawTransaction（signedtxstring）
+
 例如：
+
 > wallet.sendRawTransaction("{\"payload\":[{\"inputs\":[
 {\"txid\":\"0xdf714994146f1a60d9e63e4ea3c015cd8c77a1cfa23bf96086d7a1332265d777\",\"message_index\":0,\"out_index\":1,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722\"}
 ],\"outputs\":[
