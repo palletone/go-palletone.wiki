@@ -15,7 +15,7 @@ Getting started
 * [Deposit contract](https://github.com/palletone/go-palletone/wiki/Deposit-contract)
 
 Developer Tools
-* [Getting PTNs from PalletOne's Testnet Faucet](https://github.com/palletone/go-palletone/wiki/Getting-WANs-from-PalletOne's-Testnet-Faucet)
+* [Getting PTNs from PalletOne's Testnet Faucet](https://github.com/palletone/go-palletone/wiki/Getting-PTNs-from-PalletOne's-Testnet-Faucet)
 
 * [Wallet restful and console API Usage](https://github.com/palletone/go-palletone/wiki/Wallet-restful-and-console-API-Usage)
 
