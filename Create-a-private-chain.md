@@ -16,14 +16,16 @@ $ mv $GOPATH/src/github.com/palletone/go-palletone/cmd/deployment ~/.
 
 $ cd ~/deployment
 
-$./deploy.sh
+$ ./deploy.sh
 
 Note:Prompt input the numbers of mediator nodes you want.The numbers of nodes must odd number.
 
-$cd node1
+$ cd node1
 
-$./gptn
+$ ./gptn
 
 Note:Order to start the gptn.The first mediator node EnableStaleProduction=true in ptn-config.toml
+
+$ ./gptn attach palletone/gptn.ipc
 
 
