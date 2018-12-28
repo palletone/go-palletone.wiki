@@ -19,6 +19,6 @@ $ go get -u -d github.com/palletone/eth-adaptor
 
 $ go get -u -d github.com/palletone/btc-adaptor
 
-$ cd $GOPATH/src/github.com/gptn/go-gptn
+$ cd $GOPATH/src/github.com/palletone/go-palletone
 
 $ make clean;make gptn
