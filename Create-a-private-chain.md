@@ -18,5 +18,11 @@ $ cd ~/deployment
 
 $./deploy.sh
 
-Prompt input the numbers of mediator nodes you want.The numbers of nodes must odd number.
+Note:Prompt input the numbers of mediator nodes you want.The numbers of nodes must odd number.
+
+$cd node1
+
+$./gptn
+
+Note:Order to start the gptn
 
