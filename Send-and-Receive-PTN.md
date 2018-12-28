@@ -93,3 +93,6 @@ duration    解锁地址时间
 
 例如：
 > wallet.getBalance("P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG")
+
+## Restful API 调用实例
+> {"jsonrpc":"2.0","method":"wallet_getBalance","params":["P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG"],"id":1}
