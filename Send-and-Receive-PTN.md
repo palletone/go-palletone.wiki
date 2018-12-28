@@ -73,11 +73,11 @@ result 不为全0 ，说明发送成功
 # 获取PTN测试币  GetPtnTestCoin
 
 参数格式：
-from
-to
-amount limit 
-password
-duration
+from  发送者地址
+to    接收者地址
+amount limit    获取测试币上限，实际发送数量会是不大于此值的随机值
+password    发送者地址密码
+duration    解锁地址时间
 
 ## Console 调用实例
 > wallet.getPtnTestCoin("P19kW96FMGRwczYGxyizdAY6mWYLckADZdz","P1GBQMq3jSPgTfTDBf2J5mwWWBPHSUtCP8C", "10", "1",10)
@@ -88,6 +88,7 @@ duration
 
 
 # 查询余额  getBalance
-参数格式为 : wallet.getBalance(addresss)
+参数为待查询的地址:
+> wallet.getBalance(addresss)
 例如：
 > wallet.getBalance("P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG")
