@@ -24,5 +24,6 @@ $cd node1
 
 $./gptn
 
-Note:Order to start the gptn
+Note:Order to start the gptn.The first mediator node EnableStaleProduction=true in ptn-config.toml
+
 
