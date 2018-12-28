@@ -4,7 +4,7 @@
 3：广播交易
 
 下面按步骤说明：
-# console 调用方法：
+console 调用方法：
 ## 创建交易  createRawTransaction
 参数格式为：
 > wallet.createRawTransaction( from, to ,amount ,fee)
