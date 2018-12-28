@@ -91,7 +91,7 @@ duration    解锁地址时间
 参数为待查询的地址:
 > wallet.getBalance(addresss)
 
-例如：
+## Console 调用实例：
 > wallet.getBalance("P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG")
 
 ## Restful API 调用实例
