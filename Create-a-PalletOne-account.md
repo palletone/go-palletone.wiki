@@ -1,19 +1,22 @@
+_Notice : Make sure the gptn directory has been included in the $PATH._
+
+# Introduction
 In order to manipulate account related information, palletone provides two modes of operation, including interactive and `gptn` command.
 
-if you perfer interactive mode, you need to enter the ptn shell first:
+if you perfer interactive mode, you need to enter the ptn shell environment first, entering :
 
 ```$ gptn attach /path/to/palletone/gptn.ipc```
 
-to exit console using `exit`
+to exit console using `exit` command.
 
-_Make sure the gptn directory is included in the $PATH._
+
+
 # Example
 ## Create new account
-*Make sure you remember the password you gave when creating a new account (with
-either new or import). Without it you are not able to unlock your account.*
+*Make sure you remember the password you gave when creating a new account (with either new or import). Without it you are not able to unlock your account.*
 
 
-**`gptn` command mode:**
+**command mode:**
 
 ```
 $ gptn account new
@@ -52,4 +55,4 @@ Keys are stored under [DATADIR]/keystore. Make sure you backup your keys regular
 
 ***
 
-for more information via `$gptn account -h`
+_For more information please entering `$gptn account -h`_
