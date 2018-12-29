@@ -22,16 +22,59 @@ $ ./gptn attach
 
 ### 2. 账户和测试币
 
-在console中创建账户：
+* 在console中创建账户：
 
 ```bash
 > personal.newAccount()
 ```
 
-并向管理员领取测试币
+请牢记自己账户的密码和keystore
+
+* 向管理员领取测试币
 
 ### 3. 创建mediator
 
+准备好mediator群签名所需要的初始公私钥， 在console中：
 
+```bash
+> mediator.dumpInitDKS()
+```
+
+请牢记以上公私钥，以备后用
+
+创建mediator对象， 在console中：
+
+```bash
+> mediator.create({account:"P1xxxx", initPubKey:"xxxxx", url:"xxx.com"})
+```
+
+**提示：** 以上命令说明：
+* account：是准备成为mediator的账户，上一步准备的；
+* initPubKey： mediator群签名所需要的初始公钥， 前面准备的；
+* url： 当前mediator的宣传网站；
+
+可在console，通过如下命令查看是否在mediator列表中：
+
+```bash
+> mediator.list
+```
+
+### 4. 投票为活跃mediator
+
+在console中，给mediator投票的（可以自己给自己投票）：
+
+```bash
+> mediator.vote("P1xxxx", "P1xxxx")
+```
+
+**提示：** 以上命令说明：
+* 第1个参数是账户地址；
+* 第2个参数是mediator地址；
+
+可通过如下命令，查看指定账户已经给哪些mediator投票：
+
+```bash
+> mediator.getVoted("P1xxxx")
+```
 
 
