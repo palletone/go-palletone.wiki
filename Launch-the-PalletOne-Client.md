@@ -4,7 +4,15 @@ $ cd $GOPATH/src/github.com/palletone/go-palletone
 
 $ make clean;make gptn
 
-2.Testnet
+2.Download the genesis data
 
-updating ...
+$ wget https://github.com/palletone/go-palletone/releases/download/0.6bat/node.tar.gz
+
+$ tar xzvf node.tar.gz
+
+$ cd node
+
+$ gptn dumpconfig
+
+$ ./gptn --datadir ./palletone --testnet
 
