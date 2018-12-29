@@ -22,12 +22,16 @@ $ ./gptn attach
 
 ### 2. 账户和测试币
 
-创建账户：
+在console中创建账户：
 
 ```bash
-$ ./gptn account new
+> personal.newAccount()
 ```
 
 并向管理员领取测试币
+
+### 3. 创建mediator
+
+
 
 
