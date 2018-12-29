@@ -5,7 +5,7 @@ There are three steps to sending PTN
 3：broadcast trading
 Follow the steps below.
 
-# console method call：
+# Console method call：
 ## Create a trading  createRawTransaction
 Parameter format: send address, receive address, quantity, handling fee. For example:
 > wallet.createRawTransaction( from, to ,amount ,fee)
