@@ -12,7 +12,8 @@ export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
 (If you run into trouble, see the Go install instructions).
 
 Download and Compile GPTN
-```
+
+```bash
 $ go get -u -d github.com/palletone/go-palletone
 
 $ go get -u -d github.com/palletone/adaptor
@@ -24,4 +25,4 @@ $ go get -u -d github.com/palletone/btc-adaptor
 $ cd $GOPATH/src/github.com/palletone/go-palletone
 
 $ make clean;make gptn
-```
+```bash
