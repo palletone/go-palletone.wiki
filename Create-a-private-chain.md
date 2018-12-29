@@ -1,4 +1,4 @@
-# 1.Install and build
+### 1 .Install and build
 
 ```bash
 $ cd $GOPATH/src/github.com/palletone/go-palletone
@@ -6,7 +6,7 @@ $ cd $GOPATH/src/github.com/palletone/go-palletone
 $ make clean;make gptn
 ```
 
-# 2.Install dependencies
+### 2.Install dependencies
 
 ```bash
 $ sudo apt-get install jq
@@ -14,7 +14,7 @@ $ sudo apt-get install jq
 $ sudo apt-get install tcl tk expect
 ```
 
-# 3.Create private chain
+### 3.Create private chain
 
 ```bash
 $ mv $GOPATH/src/github.com/palletone/go-palletone/cmd/deployment ~/.
