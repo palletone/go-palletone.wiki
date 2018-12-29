@@ -25,4 +25,4 @@ $ go get -u -d github.com/palletone/btc-adaptor
 $ cd $GOPATH/src/github.com/palletone/go-palletone
 
 $ make clean;make gptn
-```bash
+```
