@@ -8,9 +8,9 @@ $ make clean;make gptn
 
 $ wget https://github.com/palletone/go-palletone/releases/download/0.6bat/testnet.tar.gz
 
-$ tar xzvf node.tar.gz
+$ tar xzvf testnet.tar.gz
 
-$ cd node
+$ cd testnet
 
 $ gptn dumpconfig
 
