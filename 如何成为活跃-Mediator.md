@@ -83,4 +83,4 @@ $ ./gptn attach
 > mediator.getNextUpdateTime()
 ```
 
-只要mediator的得票数量，排在前n位，就能成为活跃mediator
+一旦过了统计时间，只要mediator的得票数量，排在前n位，就能成为活跃mediator
