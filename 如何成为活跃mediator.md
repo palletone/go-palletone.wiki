@@ -77,4 +77,10 @@ $ ./gptn attach
 > mediator.getVoted("P1xxxx")
 ```
 
+可通过如下命令，下一次mediator投票统计的时间：
 
+```bash
+> mediator.getNextUpdateTime()
+```
+
+只要mediator的得票数量，排在前n位，就能成为活跃mediator
