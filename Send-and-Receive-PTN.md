@@ -1,26 +1,26 @@
 
-发送PTN ，一般分三个步骤：
-1：创建交易
-2：签名交易
-3：广播交易
-下面按步骤说明.
+There are three steps to sending PTN
+1：Create a trading
+2：signature trading
+3：broadcast trading
+Follow the steps below.
 
-# console 调用方法：
-## 创建交易  createRawTransaction
-参数格式为：发送地址，接收地址，数量，手续费. 例如：
+# console method call：
+## Create a trading  createRawTransaction
+Parameter format: send address, receive address, quantity, handling fee. For example:
 > wallet.createRawTransaction( from, to ,amount ,fee)
 
-例如：
+For example:
 > wallet.createRawTransaction("P1H4uUec5di1wCm8pKGLPxhXM6s7xVutKs9","P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd",100,10)
  
 
-钱包签名后，将交易广播到PTN网络中：
+After signing the wallet, the transaction is broadcast to the PTN network:
  
-## 广播交易 sendRawTransaction
-参数格式为：
+## Broadcast trading sendRawTransaction
+Parameter format:
 > wallet.sendRawTransaction（signedtxstring）
 
-例如：
+For example:
 
 > wallet.sendRawTransaction("{\"payload\":[{\"inputs\":[
 {\"txid\":\"0xdf714994146f1a60d9e63e4ea3c015cd8c77a1cfa23bf96086d7a1332265d777\",\"message_index\":0,\"out_index\":1,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722\"}
@@ -30,7 +30,7 @@
 {\"amount\":99999956000000000,\"asset\":\"PTN+8000000000000\",\"to_address\":\"P15GK12gMx7Ei979MqSjsi7GgZf5Y2dn66e\"}
 ]}],\"invoke_request\":{\"ContractAddress\":\"\",\"FunctionName\":\"\",\"Args\":null}}")
 
-其中：signedtxstring 为钱包端接收到 wallet.createRawTransaction 创建的交易之后，签名并将其添加到签名字段所构成的字符串。
+Among ：signedtxstring 为钱包端接收到 wallet.createRawTransaction 创建的交易之后，签名并将其添加到签名字段所构成的字符串。
 
 # Restful API 调用方法
 首先确认服务器端的地址和端口，端口默认是8545.
