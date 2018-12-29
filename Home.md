@@ -2,7 +2,7 @@ Welcome to the go-palletone wiki!
 
 * [Install and build](https://github.com/palletone/go-palletone/wiki/Install-and-build)
 
-* [testnet 0.6beta release](https://github.com/palletone/go-palletone/releases/)
+* [testnet 0.6beta release](https://github.com/palletone/go-palletone/releases/tag/0.6bat)
 
 * [如何成为活跃 Mediator](https://github.com/palletone/go-palletone/wiki/%E5%A6%82%E4%BD%95%E6%88%90%E4%B8%BA%E6%B4%BB%E8%B7%83-Mediator)
 
