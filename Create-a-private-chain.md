@@ -24,7 +24,7 @@ $ cd ~/deployment
 $ ./deploy.sh
 ```
 
-Note:Prompt input the numbers of mediator nodes you want.The numbers of nodes must odd number.
+**Note:** Prompt input the numbers of mediator nodes you want. The numbers of nodes must odd number.
 
 ```bash
 $ cd node1
@@ -32,7 +32,7 @@ $ cd node1
 $ ./gptn
 ```
 
-**Note:** Order to start the gptn. The first mediator node **EnableStaleProduction=true** in _ptn-config.toml_
+**Note:** In order to start the gptn chain. The first mediator node `EnableStaleProduction=true` in _ptn-config.toml_
 
 ```bash
 $ ./gptn attach palletone/gptn.ipc
