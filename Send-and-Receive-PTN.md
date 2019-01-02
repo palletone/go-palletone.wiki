@@ -30,11 +30,10 @@ For example:
 {\"amount\":99999956000000000,\"asset\":\"PTN+8000000000000\",\"to_address\":\"P15GK12gMx7Ei979MqSjsi7GgZf5Y2dn66e\"}
 ]}],\"invoke_request\":{\"ContractAddress\":\"\",\"FunctionName\":\"\",\"Args\":null}}")
 
-Among ：signedtxstring 为钱包端接收到 wallet.createRawTransaction 创建的交易之后，签名并将其添加到签名字段所构成的字符串。
-
-# Restful API 调用方法
-首先确认服务器端的地址和端口，端口默认是8545.
-确认ptn-config.toml 文件中， HTTPModules = ["net", "web3", "ptn"，"wallet"]   开启wallet resetful 服务。
+Among ：signedtxstring is the wallet end. After receiving the transaction created by wallet.createRawTransaction ,signedtxstring signs it and adds it to the string formed by the signature field. 
+# Restful API Method Call
+Confirm the address and port on the server side first，The default port is 8545.
+Confirm file of ptn-config.toml， HTTPModules = ["net", "web3", "ptn"，"wallet"]   Open a service of wallet resetful.
  
 ## createRawTransaction
 使用POST 方法，将以下bodydata 发送到服务器地址和 端口，注意http 头部字段Content-Type:application/json  
