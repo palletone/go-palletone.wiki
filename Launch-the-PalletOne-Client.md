@@ -12,7 +12,5 @@ $ tar xzvf go-palletone_testnet_v0.6_linux-amd64.tar.gz
 
 $ cd testnet
 
-$ gptn dumpconfig
-
 $ ./gptn --datadir ./palletone --testnet
 
