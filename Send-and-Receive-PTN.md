@@ -36,11 +36,11 @@ Confirm the address and port on the server side first，The default port is 8545
 Confirm file of ptn-config.toml， HTTPModules = ["net", "web3", "ptn"，"wallet"]   Open a service of wallet resetful.
  
 ## createRawTransaction
-使用POST 方法，将以下bodydata 发送到服务器地址和 端口，注意http 头部字段Content-Type:application/json  
+Use the POST method to send the following bodydata to the server address and port，Notice the header field of http Content-Type:application/json  
 
 > {"jsonrpc":"2.0","method":"wallet_createRawTransaction","params":["P15GK12gMx7Ei979MqSjsi7GgZf5Y2dn66e","P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG",30000000,10],"id":1}
 
-创建之后会获取原始的交易，例如：
+The original transaction is obtained after creation, for example:
  
 > {
 "jsonrpc": "2.0",
@@ -48,7 +48,7 @@ Confirm file of ptn-config.toml， HTTPModules = ["net", "web3", "ptn"，"wallet
 "result": "{\"payload\":[{\"inputs\":[{\"txid\":\"0x3b471090404331dbb0ca668b03ed1aae2f7576ffbd471e8d7bc7ce28a34862cb\",\"message_index\":0,\"out_index\":0,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"\"}],\"outputs\":[{\"amount\":10000000000,\"asset\":\"PTN\",\"to_address\":\"P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd\"},{\"amount\":99999989000000000,\"asset\":\"PTN\",\"to_address\":\"P19kW96FMGRwczYGxyizdAY6mWYLckADZdz\"}]}],\"invoke_request\":{\"ContractAddress\":\"\",\"FunctionName\":\"\",\"Args\":null}}"
 }
 
-之后的签名动作，由钱包完成。单元测试中已经实现钱包端功能，所以，我们可以模拟钱包签名的动作。
+The signature action is completed by the wallet. The wallet port function has been implemented in the unit test, so we can simulate the action of wallet signature.
 找到walletapi_test.api ,TestSignHash 函数 ，将上述result的内容，赋值给 test 。注意，私钥也要做相应的修改。
 运行测示例，得到签名后的交易字符串。
 例如：
