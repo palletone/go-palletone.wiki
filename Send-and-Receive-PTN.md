@@ -51,48 +51,48 @@ The original transaction is obtained after creation, for example:
 The signature action is completed by the wallet. The wallet port function has been implemented in the unit test, so we can simulate the action of wallet signature.
 find walletapi_test.api ,TestSignHash function，Assign the contents of the result above to test. Note: the private key is also modified accordingly.
 Run the test sample to get the signed transaction string.
+
 for example:
 
 > {"payload":[{"inputs":[{"txid":"0x3b471090404331dbb0ca668b03ed1aae2f7576ffbd471e8d7bc7ce28a34862cb","message_index":0,"out_index":0,"hash":"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470","signature":"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722"}],"outputs":[{"amount":10000000000,"asset":"PTN","to_address":"P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd"},{"amount":99999989000000000,"asset":"PTN","to_address":"P19kW96FMGRwczYGxyizdAY6mWYLckADZdz"}]}],"invoke_request":{"ContractAddress":"","FunctionName":"","Args":null}}
 
-将此结果  转义后作为
-##  广播交易  sendRawTransaction
-的参数进行广播：
+Escape this result and broadcast it as a parameter of ##  Broadcasting transaction  sendRawTransaction:
+
 > {"jsonrpc":"2.0","method":"wallet_sendRawTransaction","params":["{\"payload\":[{\"inputs\":[{\"txid\":\"0x3b471090404331dbb0ca668b03ed1aae2f7576ffbd471e8d7bc7ce28a34862cb\",\"message_index\":0,\"out_index\":0,\"hash\":\"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470\",\"signature\":\"0x4079ef31bc2311429a49f506e56063ebe32ef1fef305f5ae9673020664778ff63651a03a9768b823e0df4fa3d5d66f17b9ddce6e8451938d97f64db5b4783d5b44210287ac65fc1c15e851f258509ce73235e1907d3e24ae42abfc9c2e4b074b5e4722\"}],\"outputs\":[{\"amount\":10000000000,\"asset\":\"PTN\",\"to_address\":\"P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd\"},{\"amount\":99999989000000000,\"asset\":\"PTN\",\"to_address\":\"P19kW96FMGRwczYGxyizdAY6mWYLckADZdz\"}]}],\"invoke_request\":{\"ContractAddress\":\"\",\"FunctionName\":\"\",\"Args\":null}}"],"id":1}
 
-得到结果形如：
+The result looks like this
 > {
 "jsonrpc": "2.0",
 "id": 1,
 "result": "0x34bc968196e9822510747b26734889044e403c36574f6c846edaca45b3a5e52e"
 }
 
-result 不为全0 ，说明发送成功
+Result is not all 0, indicating that the sending is successful
  
 
-# 获取PTN测试币  GetPtnTestCoin
+# Get the PTN test coin  GetPtnTestCoin
 
-参数格式：
-from  发送者地址
-to    接收者地址
-amount limit    获取测试币上限，实际发送数量会是不大于此值的随机值
-password    发送者地址密码
-duration    解锁地址时间
+Parameter format:
+from  Sender address
+to    Receiver address
+amount limit    Get the upper limit of the test coin，The actual number sent is a random value not greater than this value
+password    Sender address password
+duration    Unlock address time
 
-## Console 调用实例
+## Console Call the instance
 > wallet.getPtnTestCoin("P19kW96FMGRwczYGxyizdAY6mWYLckADZdz","P1GBQMq3jSPgTfTDBf2J5mwWWBPHSUtCP8C", "10", "1",10)
  
-## Restful API 调用实例
+## Restful API Call the instance
 > {"jsonrpc":"2.0","method":"wallet_getPtnTestCoin","params":["P15GK12gMx7Ei979MqSjsi7GgZf5Y2dn66e","P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG","10","1",10],"id":1}
 
 
 
-# 查询余额  getBalance
+# balance inquiry  getBalance
 参数为待查询的地址:
 > wallet.getBalance(addresss)
 
-## Console 调用实例：
+## Console Call the instance：
 > wallet.getBalance("P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG")
 
-## Restful API 调用实例
+## Restful API Call the instance
 > {"jsonrpc":"2.0","method":"wallet_getBalance","params":["P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG"],"id":1}
