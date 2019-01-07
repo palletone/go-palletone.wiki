@@ -1,5 +1,5 @@
-## Contract of Margin：
-Mediator 、 Jury and Contract Developer Candidate's margin is operated through the PalletOne margin contract。Margin contracts are different from smart contracts，This contract is fixed in the core of PalletOne, executed by Mediator, and has functions such as margin delivery, margin refunding and margin forfeiture。In order to avoid Mediator, Jury and Contract Developer in PalletOne to do evil, when users who are willing to become Mediator, Jury and Contract Developer, they must first pay a certain quantity of PalletOne Token as operation deposit to show that they are serious about being Mediator, Jury and Contract Developer.
+## Contract of deposit：
+Mediator 、 Jury and Contract Developer Candidate's margin is operated through the PalletOne deposit contract。deposit contracts are different from smart contracts，This contract is fixed in the core of PalletOne, executed by Mediator, and has functions such as deposit delivery, deposit refunding and deposit forfeiture。In order to avoid Mediator, Jury and Contract Developer in PalletOne to do evil, when users who are willing to become Mediator, Jury and Contract Developer, they must first pay a certain quantity of PalletOne Token as operation deposit to show that they are serious about being Mediator, Jury and Contract Developer.
 ## instruction manual ：
 
 Start the./ GPTN program first，Enter the console client by issuing the command./gptn attach
@@ -10,11 +10,11 @@ Interface call:
 * Application call:
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["ApplyBecomeMediator","{\"key\",\"value\"}"])
 
-Description: The first four parameters are primarily the construction of a fee，**attention**：The fourth parameter is the transaction cost, and the last parenthesis is the function that calls the margin contract.The fifth parameter is the name of the function;The sixth parameteris a JSON string.（Accept the details of the application submitted by the client）。
+Description: The first four parameters are primarily the construction of a fee，**attention**：The fourth parameter is the transaction cost, and the last parenthesis is the function that calls the deposit contract.The fifth parameter is the name of the function;The sixth parameteris a JSON string.（Accept the details of the application submitted by the client）。
 * Enquiry of application list：
 >ptn.depositContractQuery(["GetBecomeMediatorApplyList"])
 
-instructions：To inquire about margin contracts and apply for a list of mediators，The parameter is the name of the function。
+instructions：To inquire about deposit contracts and apply for a list of mediators，The parameter is the name of the function。
 * Application processing: by the foundation：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForApplyBecomeMediator","ok","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE"])
 
@@ -26,19 +26,19 @@ instructions：To inquire if margin contracts have agreed to become a list of me
 * Mediator Security deposit：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","2300","10",["MediatorPayToDepositContract"])
 
-说明：**注意**：这里是调用交付保证金功能函数，第一个参数为已经加入 Mediator 同意列表的节点地址，第二个参数为保证金合约地址，第三个参数为交付保证金的金额（额度在配置文件配置，暂时为2000ptn，额度够了，则加入候选列表，不够则不执行；注意：第一次规定 mediator 交付保证要足够，加入候选列表后，可再次增加余额），第四个参数为交易费用，第五个参数是函数名称。
-* 查询某地址的账户信息：
+instructions：**attention**：Here is the call to the deposit function，The first parameter is the address of the node already added to the Mediator agree list，The second parameter is the deposit contract address，The third parameter is the amount of deposit paid（The quota is configured in the configuration file and is temporarily 2000ptn. If the quota is enough, it will be added to the candidate list; if not, it will not be executed；instructions：For the first time, mediator required to pay enough deposit, and after joining the candidate list, it could increase the balance again），The fourth parameter is the transaction cost, and the fifth parameter is the function name.
+* Query the account information of a certain address：
 >ptn.depositContractQuery(["GetBalanceWithAddr","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE"])
 
-说明：查询保证金合约的某个账户的全部信息，第一个参数是函数名称，第二个参数是某个账户地址。
-* 查询 Mediator 候选人池列表：
+instructions：Query for full information about an account in a deposit contract.The first parameter is the function name, and the second parameter is some account address.
+* Query candidate pool list of Mediator：
 >ptn.depositContractQuery(["GetListForMediatorCandidate"])
 
-说明：查询保证金合约 Mediator 候选人池的列表，参数是函数名称。
-* 申请提取保证金：
+instructions：Consult the list of Mediator candidate pools for deposit contracts，The parameter is the name of the function。
+* Application for deposit：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["MediatorApplyCashback","100"])
 
-说明：第一个参数是申请节点地址，第四个参数是交易费用，第五个参数是函数名称，第六个参数是申请保证金金额，对于mediator，规定退还后的余额需要在保证金规定额度之上，否则申请不执行；即可申请一部分，或者申请退出全部余额
+instructions：The first parameter is the request node address.The fourth parameter is the transaction cost.The fifth parameter is the function name.The sixth parameter is the amount of deposit applied.对于mediator，规定退还后的余额需要在保证金规定额度之上，否则申请不执行；即可申请一部分，或者申请退出全部余额
 * 查询提取保证金列表：
 >ptn.depositContractQuery(["GetListForCashbackApplication"])
 
