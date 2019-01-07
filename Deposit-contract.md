@@ -1,29 +1,29 @@
-## 保证金合约：
-Mediator 、 Jury 及 Contract Developer 候选人池的保证金通过 PalletOne 保证金合约执行运作。保证金合约不同于普通的智能合约，该合约固化在 PalletOne 内核中，由 Mediator 执行，具有保证金交付、保证金退还、保证金没收等功能。为了避免 PalletOne 的 Mediator 、 Jury 及 Contract Developer 作恶，有意愿成为 Mediator 、 Jury 及 Contract Developer 的用户必须先交付一定数量的 PalletOne Token 作为运作保证金，以示严肃对待担任 Mediator 、 Jury 及 Contract Developer 角色，从而进入 Mediator 、 Jury 及 Contract Developer 的候选人池。
-## 使用手册：
+## Contract of Margin：
+Mediator 、 Jury and Contract Developer Candidate's margin is operated through the PalletOne margin contract。Margin contracts are different from smart contracts，This contract is fixed in the core of PalletOne, executed by Mediator, and has functions such as margin delivery, margin refunding and margin forfeiture。In order to avoid Mediator, Jury and Contract Developer in PalletOne to do evil, when users who are willing to become Mediator, Jury and Contract Developer, they must first pay a certain quantity of PalletOne Token as operation deposit to show that they are serious about being Mediator, Jury and Contract Developer.
+## instruction manual ：
 
-首先启动 ./gptn 程序，通过命令 ./gptn attach 进入 console 客户端。
+Start the./ GPTN program first，Enter the console client by issuing the command./gptn attach
 
 ### Mediator:
-想要加入 Mediator 候选人池子，首先需要提交申请，需要基金会来审核通过。
-接口调用：
-* 申请调用：
+To join the Mediator pool, applicants first have to submit an application, which needs to be approved by the foundation.
+Interface call:
+* Application call:
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["ApplyBecomeMediator","{\"key\",\"value\"}"])
 
-说明：前四个参数，主要是构造一笔手续费，**注意**：第四个参数是交易费用，最后中括号才是调用保证金合约的具体函数，第五个参数是函数名称；第六个参是JSON字符串（接受客户端提交的申请的具体内容）。
-* 查询申请列表：
+Description: The first four parameters are primarily the construction of a fee，**attention**：The fourth parameter is the transaction cost, and the last parenthesis is the function that calls the margin contract.The fifth parameter is the name of the function;The sixth parameteris a JSON string.（Accept the details of the application submitted by the client）。
+* Enquiry of application list：
 >ptn.depositContractQuery(["GetBecomeMediatorApplyList"])
 
-说明：查询保证金合约申请成为 Mediator 的列表，参数是函数名称。
-* 基金会处理申请：
+instructions：To inquire about margin contracts and apply for a list of mediators，The parameter is the name of the function。
+* Application processing: by the foundation：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForApplyBecomeMediator","ok","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE"])
 
-说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，HandleForApplyBecomeMediator：函数名称；ok:审核行为（ok 同意 或者 no 不同意），同意则加入同意列表，否则直接移除申请列表；P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE：某申请成为 Mediator 的节点地址。
-* 查询同意列表：
+instructions：The first four parameters are primarily the construction of a fee，**attention**：At this point, the first parameter must be the address held by the specified foundation.The fourth parameter is the transaction cost，HandleForApplyBecomeMediator：The name of the function；ok: Audit behavior（agree and disagree），If you agree, you will be added to the consent list; otherwise, you will be removed from the application list；P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE：A node address requesting to become Mediator。
+* Query consent list：
 >ptn.depositContractQuery(["GetAgreeForBecomeMediatorList"])
 
-说明：查询保证金合约已同意成为 Mediator 的列表，参数是函数名称。
-* Mediator 交付保证金：
+instructions：To inquire if margin contracts have agreed to become a list of mediators，The parameter is the name of the function。
+* Mediator Security deposit：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","2300","10",["MediatorPayToDepositContract"])
 
 说明：**注意**：这里是调用交付保证金功能函数，第一个参数为已经加入 Mediator 同意列表的节点地址，第二个参数为保证金合约地址，第三个参数为交付保证金的金额（额度在配置文件配置，暂时为2000ptn，额度够了，则加入候选列表，不够则不执行；注意：第一次规定 mediator 交付保证要足够，加入候选列表后，可再次增加余额），第四个参数为交易费用，第五个参数是函数名称。
