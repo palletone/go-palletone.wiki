@@ -11,27 +11,27 @@ To unlock an address：
 Address,Password,Unlock time
 
 ### 2.Create token contract invoke
-from  address，to  address，PTN quantity(Dao)，service charge(Dao)， contract ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，方法名(createToken)，token名字，token符号(全局唯一)，小数最小精度(最大18)，token初始总量，增发地址
+from  address，to  address，PTN quantity(Dao)，service charge(Dao)， contract ID(constant:PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，Method Name(createToken)，token name，token symbol(Globally unique)，Minimum decimal precision (Max. 18), initial amount of token, additional address
 
 >ptn.ccinvoketx("P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","1000","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["createToken", "zxl test description","zxl","1","1000","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic"])
 
 ### 3.Supply token contract invoke
-from地址，to地址，PTN数量(Dao)，手续费(Dao)，合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，方法名(supplyToken)，token符号(全局唯一)，增发数量
+from address，to address，PTN quantity(Dao)，service charge(Dao)，contract ID(constant: PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，Method Name(supplyToken)，token symbol(Globally unique)，additional issue quantity
 
 >ptn.ccinvoketx("P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["supplyToken", "zxl","1000"])
 
 ### 4.Token transfer
-Token资产ID(用getBalance可以看到)，from地址，to地址，Token数量，手续费(PTN)
+Token asset ID(You can see this with getBalance)，from address，to address，Token quantity，service charge(PTN)
 
 >ptn.transferToken("ZXL+I0U1RRBWTSW9LIXC58D","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","P1CbmPRvSeWXDgN8wZECWUVujirEaxynB8K","1","1")
 
 ### 5.Query Token information
-合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，方法名(getTokenInfo)，token符号(全局唯一)
+contract ID(constant: PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，Method Name(getTokenInfo)，token symbol(Globally unique)
 
 >ptn.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43", ["getTokenInfo", "zxl"])
 
  
-查询Token信息：合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，方法名(getAllTokenInfo)
+check Token information：contract ID(constant:PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，Method Name(getAllTokenInfo)
 
 >ptn.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43", ["getAllTokenInfo"])
 
