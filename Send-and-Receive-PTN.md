@@ -88,7 +88,7 @@ duration    Unlock address time
 
 
 # balance inquiry  getBalance
-参数为待查询的地址:
+Parameter is the address to be queried:
 > wallet.getBalance(addresss)
 
 ## Console Call the instance：
