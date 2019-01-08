@@ -6,6 +6,6 @@ Welcome to the go-palletone wiki!
 
 * [Getting PTNs from PalletOne's Testnet Faucet](https://github.com/palletone/go-palletone/wiki/Getting-PTNs-from-PalletOne's-Testnet-Faucet)
 
-* [How to become an active Mediator](https://github.com/palletone/go-palletone/wiki/How-to-become-an-active-mediator.cn)
+* [Howto Become an Active Mediator](https://github.com/palletone/go-palletone/wiki/Howto-Become-an-Active-Mediator.cn)
 
-* [How to let Mediator produce Unit ](https://github.com/palletone/go-palletone/wiki/Mediator-produce-unit.cn)
+* [Howto Run a Unit-producing Mediator](https://github.com/palletone/go-palletone/wiki/Howto-Run-a-Unit-producing-Mediator.cn)
