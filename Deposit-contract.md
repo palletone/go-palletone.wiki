@@ -38,23 +38,23 @@ instructions：Consult the list of Mediator candidate pools for deposit contract
 * Application for deposit：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["MediatorApplyCashback","100"])
 
-instructions：The first parameter is the request node address.The fourth parameter is the transaction cost.The fifth parameter is the function name.The sixth parameter is the amount of deposit applied.对于mediator，规定退还后的余额需要在保证金规定额度之上，否则申请不执行；即可申请一部分，或者申请退出全部余额
-* 查询提取保证金列表：
+instructions：The first parameter is the request node address.The fourth parameter is the transaction cost.The fifth parameter is the function name.The sixth parameter is the amount of deposit applied.For mediators, the refunded balance should be above the stipulated amount of deposit, or the application was not executed.You can apply for a portion or withdraw the entire balance.
+* Query the withdrawal deposit list：
 >ptn.depositContractQuery(["GetListForCashbackApplication"])
 
-说明：查询提取保证金的列表，参数是函数名称。
-* 基金会处理退款请求：
+instructions：Query the list of extraction deposit with the function name as the parameter.
+* The foundation handles refund requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForMediatorApplyCashback","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545723715","ok"])
 
-说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是：某申请提取保证金的节点地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个参数是处理行为（ok 同意或者 no 不同意），同意对账本更新，不同意则移除提取申请列表。
-* 基金会或者社区申请没收某个节点：
+instructions：The first four parameters are primarily the construction of a fee，**attention**：this moment，The first parameter must be the address held by the foundation.The fourth parameter is the transaction cost.The fifth parameter is the function name.The sixth parameter is the node address of a deposit application.The seventh parameter is the timestamp at the time the address was applied (see the query list).The eighth parameter is the processing behavior (ok agree or no disagree), agree to update the ledger, do not agree to remove the extraction application list.
+* The foundation or community applies for confiscation of a node:
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["ApplyForForfeitureDeposit","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","970","Mediator"])
 
-说明：第一个参数是基金会地址或者社区公认地址；第四个参数是交易费用；第五个是函数名称；第六个是没收某个节点地址；第七个是没收金额；第八个是没收节点角色（Mediator or Jury or Developer）。
-* 查询没收申请列表：
+instructions：The first parameter is the foundation address and the community recognized address.The fourth parameter is the cost of the transaction.The fifth is the name of the function.The sixth is to confiscate the address of a node.The seventh is the amount confiscated.The eighth is the confiscation of node roles（Mediator or Jury or Developer）。
+* Query the confiscation application list：
 >ptn.depositContractQuery(["GetListForForfeitureApplication"])
 
-说明：查询没收申请列表，参数是函数名称。
+instructions：查询没收申请列表，参数是函数名称。
 * 基金会处理没收请求：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForForfeitureApplication","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545721503","ok"])
 说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是被没收地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个是处理行为（ok 同意或者 no 不同意），同意对账本没收更新，不同意则移除没收申请列表。
