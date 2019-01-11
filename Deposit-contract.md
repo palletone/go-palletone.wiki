@@ -30,7 +30,7 @@ instructions：**attention**：Here is the call to the deposit function，The fi
 * Query the account information of a certain address：
 >ptn.depositContractQuery(["GetBalanceWithAddr","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE"])
 
-instructions：Query for full information about an account in a deposit contract.The first parameter is the function name, and the second parameter is some account address.
+instructions：Check for full information about an account in a deposit contract.The first parameter is the function name, and the second parameter is some account address.
 * Query candidate pool list of Mediator：
 >ptn.depositContractQuery(["GetListForMediatorCandidate"])
 
@@ -39,10 +39,10 @@ instructions：Consult the list of Mediator candidate pools for deposit contract
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["MediatorApplyCashback","100"])
 
 instructions：The first parameter is the request node address.The fourth parameter is the transaction cost.The fifth parameter is the function name.The sixth parameter is the amount of deposit applied.For mediators, the refunded balance should be above the stipulated amount of deposit, or the application was not executed.You can apply for a portion or withdraw the entire balance.
-* Query the withdrawal deposit list：
+* Check the withdrawal deposit list：
 >ptn.depositContractQuery(["GetListForCashbackApplication"])
 
-instructions：Query the list of extraction deposit with the function name as the parameter.
+instructions：Check the list of extraction deposit with the function name as the parameter.
 * The foundation handles refund requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForMediatorApplyCashback","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545723715","ok"])
 
@@ -51,18 +51,18 @@ instructions：The first four parameters are primarily the construction of a fee
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["ApplyForForfeitureDeposit","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","970","Mediator"])
 
 instructions：The first parameter is the foundation address and the community recognized address.The fourth parameter is the cost of the transaction.The fifth is the name of the function.The sixth is to confiscate the address of a node.The seventh is the amount confiscated.The eighth is the confiscation of node roles（Mediator or Jury or Developer）。
-* Query the confiscation application list：
+* Check the confiscation application list：
 >ptn.depositContractQuery(["GetListForForfeitureApplication"])
 
-instructions：查询没收申请列表，参数是函数名称。
-* 基金会处理没收请求：
+instructions：Check the forfeiture application list，The parameter is the name of the function。
+* The foundation handles forfeiture requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForForfeitureApplication","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545721503","ok"])
-说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是被没收地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个是处理行为（ok 同意或者 no 不同意），同意对账本没收更新，不同意则移除没收申请列表。
-* Mediator 申请退出候选列表，即退出节点：
+instructions：The first four parameters are primarily the construction of a fee，**attention**：At this time, the first parameter must be the address held by the specified foundation，The fourth parameter is the transaction cost, and the fifth parameter is the function name；The sixth parameter is the confiscated address；The seventh parameter is the timestamp when the address is applied（to check the list to see）；The eighth is dealing with behavior（ok agree or no disagree），Agree to update the forfeiture of the books，If you do not agree, the forfeiture application list will be removed。
+* Mediator Apply to exit the candidate list，Exit node：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["MediatorApplyQuitMediator"])
 
-说明：第一个参数是申请节点地址，第四个参数是交易费用，第五个参数是函数名称，**注意**：申请退出的前提是该节点已经交付保证金且已在候选列表当中。
-* 查询 Mediator申请退出列表：
+instructions：The first parameter is the request node address，The fourth parameter is the transaction cost，The fifth parameter is the function name，**attention**：To apply for exit, the node has already paid the deposit and is in the candidate list.。
+* Check Mediator Application exit list：
 >ptn.depositContractQuery(["GetQuitMediatorApplyList"])
 
 说明：查询没收申请退出列表，参数是函数名称。
