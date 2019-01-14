@@ -10,16 +10,16 @@ Interface call:
 * Application call:
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["ApplyBecomeMediator","{\"key\",\"value\"}"])
 
-Description: The first four parameters are primarily the construction of a fee，**attention**：The fourth parameter is the transaction cost, and the last parenthesis is the function that calls the deposit contract.The fifth parameter is the name of the function;The sixth parameteris a JSON string.（Accept the details of the application submitted by the client）。
-* Enquiry of application list：
+Description: The first four parameters are primarily to construct a fee，**attention**：The fourth parameter is the transaction cost, and the last parenthesis is the function that calls the deposit contract.The fifth parameter is the name of the function;The sixth parameteris a JSON string.（Accept the details of the application submitted by the client）。
+* Check of application list：
 >ptn.depositContractQuery(["GetBecomeMediatorApplyList"])
 
 instructions：To inquire about deposit contracts and apply for a list of mediators，The parameter is the name of the function。
 * Application processing: by the foundation：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForApplyBecomeMediator","ok","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE"])
 
-instructions：The first four parameters are primarily the construction of a fee，**attention**：At this point, the first parameter must be the address held by the specified foundation.The fourth parameter is the transaction cost，HandleForApplyBecomeMediator：The name of the function；ok: Audit behavior（agree and disagree），If you agree, you will be added to the consent list; otherwise, you will be removed from the application list；P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE：A node address requesting to become Mediator。
-* Query consent list：
+instructions：The first four parameters are primarily to construct a fee，**attention**：At this point, the first parameter must be the address held by the specified foundation.The fourth parameter is the transaction cost，HandleForApplyBecomeMediator：The name of the function；ok: Audit behavior（agree and disagree），If you agree, you will be added to the consent list; otherwise, you will be removed from the application list；P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE：A node address requesting to become Mediator。
+* Check consent list：
 >ptn.depositContractQuery(["GetAgreeForBecomeMediatorList"])
 
 instructions：To inquire if margin contracts have agreed to become a list of mediators，The parameter is the name of the function。
@@ -27,11 +27,11 @@ instructions：To inquire if margin contracts have agreed to become a list of me
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","2300","10",["MediatorPayToDepositContract"])
 
 instructions：**attention**：Here is the call to the deposit function，The first parameter is the address of the node already added to the Mediator agree list，The second parameter is the deposit contract address，The third parameter is the amount of deposit paid（The quota is configured in the configuration file and is temporarily 2000ptn. If the quota is enough, it will be added to the candidate list; if not, it will not be executed；instructions：For the first time, mediator required to pay enough deposit, and after joining the candidate list, it could increase the balance again），The fourth parameter is the transaction cost, and the fifth parameter is the function name.
-* Query the account information of a certain address：
+* Check the account information of a certain address：
 >ptn.depositContractQuery(["GetBalanceWithAddr","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE"])
 
 instructions：Check for full information about an account in a deposit contract.The first parameter is the function name, and the second parameter is some account address.
-* Query candidate pool list of Mediator：
+* Check candidate pool list of Mediator：
 >ptn.depositContractQuery(["GetListForMediatorCandidate"])
 
 instructions：Consult the list of Mediator candidate pools for deposit contracts，The parameter is the name of the function。
@@ -46,7 +46,7 @@ instructions：Check the list of extraction deposit with the function name as th
 * The foundation handles refund requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForMediatorApplyCashback","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545723715","ok"])
 
-instructions：The first four parameters are primarily the construction of a fee，**attention**：this moment，The first parameter must be the address held by the foundation.The fourth parameter is the transaction cost.The fifth parameter is the function name.The sixth parameter is the node address of a deposit application.The seventh parameter is the timestamp at the time the address was applied (see the query list).The eighth parameter is the processing behavior (ok agree or no disagree), agree to update the ledger, do not agree to remove the extraction application list.
+instructions：The first four parameters are primarily to construct a fee，**attention**：this moment，The first parameter must be the address held by the foundation.The fourth parameter is the transaction cost.The fifth parameter is the function name.The sixth parameter is the node address of a deposit application.The seventh parameter is the timestamp at the time the address was applied (see the query list).The eighth parameter is the processing behavior (ok agree or no disagree), agree to update the ledger, do not agree to remove the extraction application list.
 * The foundation or community applies for confiscation of a node:
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["ApplyForForfeitureDeposit","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","970","Mediator"])
 
@@ -65,28 +65,27 @@ instructions：The first parameter is the request node address，The fourth para
 * Check Mediator Application exit list：
 >ptn.depositContractQuery(["GetQuitMediatorApplyList"])
 
-说明：查询没收申请退出列表，参数是函数名称。
-* 基金会处理 Mediator 退出请求：
+instructions：Check the forfeiture request exit list，The parameter is the name of the function。
+* The foundation handles Mediator exit requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForApplyQuitMediator","no","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE"])
 
-说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是处理行为（ok 同意或者 no 不同意），不同意，则移除出退出申请列表；同意，则移除出退出申请列表，移除出候选列表，删除该节点信息；第七个参数是申请退出 Mediator 候选列表的节点地址。
+instructions：The first four parameters are primarily to construct a fee，**attention**：At this time, the first parameter must be the address held by the specified foundation，The fourth parameter is the transaction cost, and the fifth parameter is the function name；The sixth parameter is the processing behavior（Ok agree or no disagree），Agree to update the forfeiture of the books，If you do not agree, the forfeiture application list will be removed；The seventh parameter is the node address of the request to exit Mediator candidate list.
 
 
 ### Jury:
-* Jury 交付保证金：
+* Jury pay the deposit：
 >ptn.depositContractInvoke("P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","300","10",["JuryPayToDepositContract"])
 
-说明：第一个参数是交付地址；第二个参数是保证金合约地址；第三个参数是交付金额；第四个参数是交易费用；第五个参数是函数名称；**注意**：（额度在配置文件配置，暂时为1000ptn），额度够了，则加入候选列表，不够则不加人候选列表。
-* 查询 Jury 候选列表：
+instructions：The first parameter is the delivery address；The second parameter is the contract address of deposit；The third parameter is the delivery amount；The fourth parameter is the transaction cost；The fifth parameter is the function name；**attention**：（The quota is configured in the configuration file and is temporarily 1000ptn），The quota is enough, then joins the candidate list, insufficient then does not add the candidate list.
+* Check the Jury candidate list：
 >ptn.depositContractQuery(["GetListForJuryCandidate"])
-说明：查询 Jury 候选列表，参数是函数名称。
-* 查询某地址的账户信息：
+instructions：To query the Jury candidate list, the parameter is the function name.
+* Check account information for an address：
 >ptn.depositContractQuery(["GetBalanceWithAddr","P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb"])
-说明：查询保证金合约的某个账户的全部信息，第一个参数是函数名称，第二个参数是某个账户地址。
-* 申请提取保证金：
+instructions：Checking for full information about an account of a deposit contract. he first parameter is the function name，The second parameter is some account address。* Application for deposit：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["JuryApplyCashback","100"])
 
-说明：第一个参数是申请节点地址，第四个参数是交易费用，第五个参数是函数名称，第六个参数是申请保证金金额，对于 Jury ，只要它不在担任陪审团职位且超过交付保证金抵押日期，即可提取保证金。
+instructions：The first parameter is the request node address，The fourth parameter is the transaction cost，The fifth parameter is the function name，The sixth parameter is the amount of deposit applied，As long as it does not serve on the jury and exceeds the date on which the deposit was secured, the deposit can be withdrawn.
 * 查询提取保证金列表：
 >ptn.depositContractQuery(["GetListForCashbackApplication"])
 
@@ -94,7 +93,7 @@ instructions：The first parameter is the request node address，The fourth para
 * 基金会处理退款请求：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForJuryApplyCashback","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545723715","ok"])
 
-说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是：某申请提取保证金的节点地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个参数是处理行为（ok 同意或者 no 不同意），同意对账本更新，不同意则移除提取申请列表。
+说明：The first four parameters are primarily to construct a fee，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是：某申请提取保证金的节点地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个参数是处理行为（ok 同意或者 no 不同意），同意对账本更新，不同意则移除提取申请列表。
 * 基金会或者社区申请没收某个节点：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["ApplyForForfeitureDeposit","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","970","Jury"])
 
