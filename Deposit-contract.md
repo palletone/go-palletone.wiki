@@ -57,6 +57,7 @@ instructions：The first parameter is the foundation address and the community r
 instructions：Check the forfeiture application list，The parameter is the name of the function。
 * The foundation handles forfeiture requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForForfeitureApplication","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545721503","ok"])
+
 instructions：The first four parameters are primarily the construction of a fee，**attention**：At this time, the first parameter must be the address held by the specified foundation，The fourth parameter is the transaction cost, and the fifth parameter is the function name；The sixth parameter is the confiscated address；The seventh parameter is the timestamp when the address is applied（to check the list to see）；The eighth is dealing with behavior（ok agree or no disagree），Agree to update the forfeiture of the books，If you do not agree, the forfeiture application list will be removed。
 * Mediator Apply to exit the candidate list，Exit node：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["MediatorApplyQuitMediator"])
@@ -79,9 +80,12 @@ instructions：The first four parameters are primarily to construct a fee，**at
 instructions：The first parameter is the delivery address；The second parameter is the contract address of deposit；The third parameter is the delivery amount；The fourth parameter is the transaction cost；The fifth parameter is the function name；**attention**：（The quota is configured in the configuration file and is temporarily 1000ptn），The quota is enough, then joins the candidate list, insufficient then does not add the candidate list.
 * Check the Jury candidate list：
 >ptn.depositContractQuery(["GetListForJuryCandidate"])
+
 instructions：To query the Jury candidate list, the parameter is the function name.
+
 * Check account information for an address：
 >ptn.depositContractQuery(["GetBalanceWithAddr","P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb"])
+
 instructions：Checking for full information about an account of a deposit contract. he first parameter is the function name，The second parameter is some account address。* Application for deposit：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["JuryApplyCashback","100"])
 
@@ -114,9 +118,11 @@ instructions：The first parameter is the request node address，The fourth para
 说明：第一个参数是交付地址；第二个参数是保证金合约地址；第三个参数是交付金额；第四个参数是交易费用；第五个参数是函数名称；**注意**：（额度在配置文件配置，暂时为800ptn），额度够了，则加入候选列表，不够则不加人候选列表。
 * 查询 Developer 候选列表：
 >ptn.depositContractQuery(["GetListForDeveloperCandidate"])
+
 说明：查询 Developer 候选列表，参数是函数名称。
 * 查询某地址的账户信息：
 >ptn.depositContractQuery(["GetBalanceWithAddr","P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb"])
+
 说明：查询保证金合约的某个账户的全部信息，第一个参数是函数名称，第二个参数是某个账户地址。
 * 申请提取保证金：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["DeveloperApplyCashback","100"])
