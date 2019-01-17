@@ -90,32 +90,32 @@ instructions：Checking for full information about an account of a deposit contr
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["JuryApplyCashback","100"])
 
 instructions：The first parameter is the request node address，The fourth parameter is the transaction cost，The fifth parameter is the function name，The sixth parameter is the amount of deposit applied，As long as it does not serve on the jury and exceeds the date on which the deposit was secured, the deposit can be withdrawn.
-* 查询提取保证金列表：
+* Check the withdrawal deposit list：
 >ptn.depositContractQuery(["GetListForCashbackApplication"])
 
-说明：查询提取保证金的列表，参数是函数名称。
-* 基金会处理退款请求：
+instructions：Check the withdrawal deposit list，the parameter is the function name.
+* The foundation handles refund requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForJuryApplyCashback","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545723715","ok"])
 
-说明：The first four parameters are primarily to construct a fee，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是：某申请提取保证金的节点地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个参数是处理行为（ok 同意或者 no 不同意），同意对账本更新，不同意则移除提取申请列表。
-* 基金会或者社区申请没收某个节点：
+instructions：The first four parameters are primarily to construct a fee，**attention**：At this time, the first parameter must be the address held by the specified foundation，The fourth parameter is the transaction cost，and the fifth parameter is the function name；The sixth parameter is the node address of a deposit application；The seventh parameter is the timestamp when the address is applied（view of checking list）；The eighth parameter is the processing behavior（Ok agree or no disagree），Agree to update the ledger，Disagree to remove the extraction application list。
+* The foundation or community applies for the forfeiture of a node：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["ApplyForForfeitureDeposit","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","970","Jury"])
 
-说明：第一个参数是基金会地址或者社区公认地址；第四个参数是交易费用；第五个是函数名称；第六个是没收某个节点地址；第七个是没收金额；第八个是没收节点角色（Mediator or Jury or Developer）。
-* 查询没收申请列表：
+instructions：The first parameter is the foundation address or community recognized address；The fourth parameter is the transaction cost；The fifth is the function name；The sixth is to confiscate a node address；The seventh is the forfeiture amount；The eighth is the confiscation of node roles（Mediator or Jury or Developer）。
+* Check the forfeiture application list：
 >ptn.depositContractQuery(["GetListForForfeitureApplication"])
 
-说明：查询没收申请列表，参数是函数名称。
-* 基金会处理没收请求：
+instructions：Check the forfeiture application list，the parameter is the name of the function。
+* The foundation handles forfeiture requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForForfeitureApplication","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545721503","ok"])
 
-说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是被没收地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个是处理行为（ok 同意或者 no 不同意），同意对账本没收更新，不同意则移除没收申请列表。
+instructions：The first four parameters are primarily the construction of a fee，**attention**：At this time, the first parameter must be the address held by the specified foundation，The fourth parameter is the transaction cost, and the fifth parameter is the function name；The sixth parameter is the confiscated address；The seventh parameter is the timestamp when the address is applied（Query list view）；The eighth is dealing with behavior（ok agree and no disagree），Agree to update the forfeiture account.If you do not agree, the forfeiture application list will be removed。
 
 ### Developer:
-* Developer 交付保证金：
+* Developer: pay deposit：
 >ptn.depositContractInvoke("P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","300","10",["DeveloperPayToDepositContract"])
 
-说明：第一个参数是交付地址；第二个参数是保证金合约地址；第三个参数是交付金额；第四个参数是交易费用；第五个参数是函数名称；**注意**：（额度在配置文件配置，暂时为800ptn），额度够了，则加入候选列表，不够则不加人候选列表。
+instructions：The first parameter is the delivery address；The second parameter is the deposit contract address；The third parameter is the delivery amount；The fourth parameter is the transaction cost；The fifth parameter is the function name；**attention**：（额度在配置文件配置，暂时为800ptn），额度够了，则加入候选列表，不够则不加人候选列表。
 * 查询 Developer 候选列表：
 >ptn.depositContractQuery(["GetListForDeveloperCandidate"])
 
