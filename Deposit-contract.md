@@ -115,11 +115,11 @@ instructions：The first four parameters are primarily the construction of a fee
 * Developer: pay deposit：
 >ptn.depositContractInvoke("P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","300","10",["DeveloperPayToDepositContract"])
 
-instructions：The first parameter is the delivery address；The second parameter is the deposit contract address；The third parameter is the delivery amount；The fourth parameter is the transaction cost；The fifth parameter is the function name；**attention**：（额度在配置文件配置，暂时为800ptn），额度够了，则加入候选列表，不够则不加人候选列表。
-* 查询 Developer 候选列表：
+instructions：The first parameter is the delivery address；The second parameter is the deposit contract address；The third parameter is the delivery amount；The fourth parameter is the transaction cost；The fifth parameter is the function name；**attention**：（The quota is configured in the configuration file and is temporarily 800ptn）, When the quota is enough, the candidate list is added，If not, no candidate list is added。
+* check Developer candidate list：
 >ptn.depositContractQuery(["GetListForDeveloperCandidate"])
 
-说明：查询 Developer 候选列表，参数是函数名称。
+instructions：check Developer candidate list，The parameter is the name of the function。
 * 查询某地址的账户信息：
 >ptn.depositContractQuery(["GetBalanceWithAddr","P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb"])
 
