@@ -44,9 +44,6 @@ createProofTransaction 使用POST 方法，将以下bodydata 发送到服务器�
 }
 ```
 
-![1547714244761](C:\Users\Todd\AppData\Roaming\Typora\typora-user-images\1547714244761.png)
-
-
 
 ## 查询存证后区块等信息
 
@@ -102,13 +99,9 @@ getFileInfoByTxid
 }
 ```
 
-![1547717332502](C:\Users\Todd\AppData\Roaming\Typora\typora-user-images\1547717332502.png)
+支持文件多次上链
 
 
-
-文件多次上链返回结果
-
-![1547717255892](C:\Users\Todd\AppData\Roaming\Typora\typora-user-images\1547717255892.png)
 
 
 
