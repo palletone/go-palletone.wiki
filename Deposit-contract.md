@@ -120,23 +120,23 @@ instructions：The first parameter is the delivery address；The second paramete
 >ptn.depositContractQuery(["GetListForDeveloperCandidate"])
 
 instructions：check Developer candidate list，The parameter is the name of the function。
-* 查询某地址的账户信息：
+* Query for account information at an address：
 >ptn.depositContractQuery(["GetBalanceWithAddr","P1LeyLG17YeeXqWUMjkSwsZYRqv37P4farb"])
 
-说明：查询保证金合约的某个账户的全部信息，第一个参数是函数名称，第二个参数是某个账户地址。
-* 申请提取保证金：
+Description: query the margin contract for all information about an account, the first parameter is the name of the function, the second parameter is a certain account address.
+* Application for deposit：
 >ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["DeveloperApplyCashback","100"])
 
-说明：第一个参数是申请节点地址，第四个参数是交易费用，第五个参数是函数名称，第六个参数是申请保证金金额，对于 Developer ，只要它不在担任陪审团职位且超过交付保证金抵押日期，即可提取保证金。
-* 查询提取保证金列表：
+Description: the first parameter is the application node address, the fourth parameter is the transaction cost, the fifth parameter is the name of the function, and the sixth parameter is the application deposit amount，In the case of Developer, the deposit may be drawn as long as it is not in jury service and exceeds the date on which the deposit was secured.
+* Query the withdrawal margin list：
 >ptn.depositContractQuery(["GetListForCashbackApplication"])
 
-说明：查询提取保证金的列表，参数是函数名称。
-* 基金会处理退款请求：
+Query the list of extraction margin, parameter is the name of the function.
+* The foundation handles refund requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForDeveloperApplyCashback","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545723715","ok"])
 
-说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是：某申请提取保证金的节点地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个参数是处理行为（ok 同意或者 no 不同意），同意对账本更新，不同意则移除提取申请列表。
-* 基金会或者社区申请没收某个节点：
+Description: the first four parameters, mainly to construct a handling charge，**attention **：At this point, the first parameter must be the address held by the specified foundation, the fourth parameter is the transaction cost, and the fifth parameter is the function name；The sixth parameter is the node address of a deposit application；The seventh parameter is the time stamp when the address is applied (see the query list);The eighth parameter is the processing behavior (ok agree or no disagree), agree to update the ledger, do not agree to remove the extraction application list.
+* The foundation or community applies to confiscate a node：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["ApplyForForfeitureDeposit","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","970","Developer"])
 
 说明：第一个参数是基金会地址或者社区公认地址；第四个参数是交易费用；第五个是函数名称；第六个是没收某个节点地址；第七个是没收金额；第八个是没收节点角色（Mediator or Developer or Developer）。
