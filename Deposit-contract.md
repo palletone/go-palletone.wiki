@@ -139,18 +139,18 @@ Description: the first four parameters, mainly to construct a handling charge，
 * The foundation or community applies to confiscate a node：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["ApplyForForfeitureDeposit","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","970","Developer"])
 
-说明：第一个参数是基金会地址或者社区公认地址；第四个参数是交易费用；第五个是函数名称；第六个是没收某个节点地址；第七个是没收金额；第八个是没收节点角色（Mediator or Developer or Developer）。
-* 查询没收申请列表：
+Note: the first parameter is the foundation address or community recognized address;The fourth parameter is the transaction cost;The fifth is the function name;The sixth is to confiscate a node's address;The seventh is the confiscation amount;The eighth is the confiscation of node roles（Mediator or Developer or Developer）。
+* Query the forfeiture application list：
 >ptn.depositContractQuery(["GetListForForfeitureApplication"])
 
-说明：查询没收申请列表，参数是函数名称。
-* 基金会处理没收请求：
+Query the confiscation application list, the parameter is the function name.
+* The foundation handles forfeiture requests：
 >ptn.depositContractInvoke("P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","P1AV1nRL1yy9GpVbyiZnN4mUawhMmqYwiSc","10","10",["HandleForForfeitureApplication","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1545721503","ok"])
 
-说明：前四个参数，主要是构造一笔手续费，**注意**：此时，第一个参数必须是规定的基金会所持有的地址，第四个参数为交易费用，第五个参数是函数名称；第六个参数是被没收地址；第七个参数是该地址申请时的时间戳（可查询列表查看）；第八个是处理行为（ok 同意或者 no 不同意），同意对账本没收更新，不同意则移除没收申请列表。
+Description: the first four parameters, mainly to construct a handling charge，**attention**：At this point, the first parameter must be the address held by the specified foundation, the fourth parameter is the transaction cost, and the fifth parameter is the function name.The sixth parameter is the confiscated address；The seventh parameter is the time stamp when the address is applied (see the query list);The eighth is the processing behavior (ok agree or no disagree), agree to the books confiscated update, do not agree to remove the confiscation application list.
 
-### 附加信息：
-解锁某个地址：
+### Additional information：
+Unlock an address：
 >personal.unlockAccount("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","1",0)
 
-说明：第一个参数是解锁地址；第二个参数是改地址密码；第三个参数是解锁时间（0 为永久解锁）
+Description: the first parameter is the unlock address;The second parameter is to change the address password;The third parameter is the unlock time (0 is the permanent unlock)
