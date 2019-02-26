@@ -8,7 +8,7 @@ Start the./ GPTN program first，Enter the console client by issuing the command
 To join the Mediator pool, applicants first have to submit an application, which needs to be approved by the foundation.
 Interface call:
 * Application call:
->ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["ApplyBecomeMediator","{\"key\",\"value\"}"])
+>ptn.depositContractInvoke("P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","P1CdRTvwTcjmibrTwwM7J6ZnjFPcUqct3yE","10","10",["ApplyBecomeMediator","{\\"key\\",\\"value\\"}"])
 
 Description: The first four parameters are primarily to construct a fee，**attention**：The fourth parameter is the transaction cost, and the last parenthesis is the function that calls the deposit contract.The fifth parameter is the name of the function;The sixth parameteris a JSON string.（Accept the details of the application submitted by the client）。
 * Check of application list：
