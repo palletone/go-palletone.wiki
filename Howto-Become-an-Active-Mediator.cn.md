@@ -69,6 +69,12 @@ $ ./gptn attach
 > mediator.list
 ```
 
+在console中，通过如下命令查看mediator的详细信息：
+
+```bash
+> mediator.getInfo("P1xxxx")
+```
+
 ### 4. 投票为活跃mediator
 
 在console中，给mediator投票的（可以自己给自己投票）：
@@ -87,14 +93,6 @@ $ ./gptn attach
 > mediator.getVoted("P1xxxx")
 ```
 
-可通过如下命令，下一次mediator投票统计的时间：
-
-```bash
-> mediator.getNextUpdateTime()
-```
-
-一旦过了统计时间，只要mediator的得票数量，排在前n位，就能成为活跃mediator。
-
 ### 5. 设置期望的活跃mediator数量
 
 在console中，账户设置期望的活跃mediator数量：
@@ -111,5 +109,21 @@ $ ./gptn attach
 
 ```bash
 > mediator.getDesiredCount("P1xxxx")
+```
+
+### 6. 查看是否成为活跃Mediator
+
+可通过如下命令，下一次mediator投票统计的时间：
+
+```bash
+> mediator.getNextUpdateTime()
+```
+
+一旦过了统计时间，只要mediator的得票数量，排在前n位，就能成为活跃mediator。
+
+可在console中，通过如下命令查看自己是否在活跃mediator列表中：
+
+```bash
+> mediator.getActives()
 ```
 
