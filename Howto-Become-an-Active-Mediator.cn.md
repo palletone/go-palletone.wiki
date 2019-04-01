@@ -3,6 +3,7 @@
 1. 创建一个账户，以及准备足够的测试币；
 2. 创建一个mediator对象；
 3. 投票上一步创建的mediator；
+4. 设置期望的活跃mediator数量；
 
 ### 1. 环境准备
 
@@ -62,7 +63,7 @@ $ ./gptn attach
 * node: mediator的节点的node信息，用于mediator节点互连
 * url： 当前mediator节点的宣传网站；
 
-可在console，通过如下命令查看是否在mediator列表中：
+可在console，通过如下命令查看是否在mediator列表中（及mediator创建是否完成）：
 
 ```bash
 > mediator.list
@@ -92,4 +93,23 @@ $ ./gptn attach
 > mediator.getNextUpdateTime()
 ```
 
-一旦过了统计时间，只要mediator的得票数量，排在前n位，就能成为活跃mediator
+一旦过了统计时间，只要mediator的得票数量，排在前n位，就能成为活跃mediator。
+
+### 5. 设置期望的活跃mediator数量
+
+在console中，账户设置期望的活跃mediator数量：
+
+```bash
+> mediator.setDesiredCount("P1xxxx", 5)
+```
+
+**提示：** 以上命令说明：
+* 第1个参数是账户地址（也可以是mediator）；
+* 第2个参数是期望的活跃mediator数量；
+
+可通过如下命令，查看指定账户已经设置的期望活跃mediator数量：
+
+```bash
+> mediator.getDesiredCount("P1xxxx")
+```
+
