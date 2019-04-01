@@ -40,18 +40,27 @@ $ ./gptn attach
 > mediator.dumpInitDKS()
 ```
 
-请牢记以上公私钥，以备后用
+请牢记以上公私钥，以备后用。
 
-创建mediator对象， 在console中：
+接下来获取mediator节点的node信息，可在console通过如下命令获取：
 
 ```bash
-> mediator.create({account:"P1xxxx", initPubKey:"xxxxx", url:"xxx.com"})
+> admin.nodeInfo.pnode
+```
+
+修改其中的ip地址为外网ip。
+
+最后，创建mediator对象， 在console中：
+
+```bash
+> mediator.create({account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx", url:"xxx.com"})
 ```
 
 **提示：** 以上命令说明：
-* account：是准备成为mediator的账户，上一步准备的；
-* initPubKey： mediator群签名所需要的初始公钥， 前面准备的；
-* url： 当前mediator的宣传网站；
+* account：是准备成为mediator的账户地址；
+* initPubKey： mediator的群签名所需要的初始公钥；
+* node: mediator的节点的node信息，用于mediator节点互连
+* url： 当前mediator节点的宣传网站；
 
 可在console，通过如下命令查看是否在mediator列表中：
 
