@@ -28,13 +28,13 @@ $ ./gptn attach
 > personal.newAccount()
 ```
 
-请牢记自己账户的密码和keystore
+请牢记自己账户的密码，并保存好keystore。
 
-* 向管理员领取测试币
+* 向管理员领取测试币：[Getting PTNs from PalletOne's Testnet Faucet](https://github.com/palletone/go-palletone/wiki/Getting-PTNs-from-PalletOne's-Testnet-Faucet)
 
 ### 3. 创建mediator
 
-准备好mediator群签名所需要的初始公私钥， 在console中：
+* 准备好mediator群签名所需要的初始公私钥， 在console中：
 
 ```bash
 > mediator.dumpInitDKS()
@@ -42,7 +42,7 @@ $ ./gptn attach
 
 请牢记以上公私钥，以备后用。
 
-接下来获取mediator节点的node信息，可在console通过如下命令获取：
+* 接下来获取mediator节点的node信息，可在console通过如下命令获取：
 
 ```bash
 > admin.nodeInfo.pnode
