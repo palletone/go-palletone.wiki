@@ -2,7 +2,7 @@ Welcome to the go-palletone wiki!
 
 * [Install and build](https://github.com/palletone/go-palletone/wiki/Install-and-build)
 
-* [testnet 0.6beta release](https://github.com/palletone/go-palletone/releases/tag/0.6beta)
+* [testnet0.6.2 release](https://github.com/palletone/go-palletone/releases/tag/testnet0.6.2)
 
 * [Getting PTNs from PalletOne's Testnet Faucet](https://github.com/palletone/go-palletone/wiki/Getting-PTNs-from-PalletOne's-Testnet-Faucet)
 
