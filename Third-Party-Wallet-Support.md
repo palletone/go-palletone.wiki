@@ -31,9 +31,6 @@ APP_CONTRACT_TPL_REQUEST = 100
 APP_CONTRACT_DEPLOY_REQUEST = 101
 APP_CONTRACT_INVOKE_REQUEST = 102
 APP_CONTRACT_STOP_REQUEST = 103
-// 为了兼容起见:
-// 添加別的request需要添加在 APP_CONTRACT_TPL_REQUEST 与 APP_CONTRACT_STOP_REQUEST 之间
-// 添加别的msg类型，需要添加到OP_MEDIATOR_CREATE 与 APP_UNKNOW之间
 )
  
 Payload 为接口类型，APP_PAYMENT 对应结构体为：
@@ -76,7 +73,7 @@ UniqueId UniqueId `json:"unique_id"` // every token has its unique id
 //ChainId uint64 `json:"chain_id"` // main chain id or sub-chain id,read from toml config NetworkId
 }
 
-const (
+>const (
 ID_LENGTH = 16
 )
 type AssetId [ID_LENGTH]byte
@@ -92,15 +89,15 @@ http://123.126.106.82:8545
 >{"jsonrpc":"2.0","method":"wallet_createRawTransaction","params":["P1JPJGCQ46z6Y9YTewbwqKaVjXdaGwXA6ST","P1BK1R54Zp9bCPz7e7xT3bQbUHeqA2CbnWA",5,1],"id":1}
  
 得到结果形如：
-f8bff8bdf8bb80b8b8f8b6e6e58080a00c1b34384212491ac620acc0e410ae4263116744492c6bd873d5b345c70aa60c8080f88cf842841dcd65009976a914974ab0cbcc72da532ea785ef4c6d9f905ecc4c2688ace290400082bb0800000000000000000000009000000000000000000000000000000000f846880163457839c6ba009976a914c15ecb2fc0282a04500d6343b67cc3880100d81588ace290400082bb080000000000000000000000900000000000000000000000000000000080
+>f8bff8bdf8bb80b8b8f8b6e6e58080a00c1b34384212491ac620acc0e410ae4263116744492c6bd873d5b345c70aa60c8080f88cf842841dcd65009976a914974ab0cbcc72da532ea785ef4c6d9f905ecc4c2688ace290400082bb0800000000000000000000009000000000000000000000000000000000f846880163457839c6ba009976a914c15ecb2fc0282a04500d6343b67cc3880100d81588ace290400082bb080000000000000000000000900000000000000000000000000000000080
 这是对未签名交易transcation 结构体进行的rlp编码后，又转换成字符串的结果。
 
 # 三:交易签名
 钱包得到原始交易结构体后，首先进行解析。
 使用以下接口，讲字符串转换成byte
-decoded, err := hex.DecodeString(hexStr)
+>decoded, err := hex.DecodeString(hexStr)
 完整的函数例如：
-func decodeHexStr(hexStr string) ([]byte, error) {
+>func decodeHexStr(hexStr string) ([]byte, error) {
 if len(hexStr)%2 != 0 {
 hexStr = "0" + hexStr
 }
@@ -109,13 +106,16 @@ if err != nil {
 return nil, err
 }
 return decoded, nil}
+
 调用后得到serializedTx
-serializedTx, err := decodeHexStr(params)
+>serializedTx, err := decodeHexStr(params)
 之后进行rlp解码，得到transcation 
-if err := rlp.DecodeBytes(serializedTx, &tx); err != nil {
+
+>if err := rlp.DecodeBytes(serializedTx, &tx); err != nil {
 return ptnjson.SignRawTransactionResult{}, errors.New("Params decode is invalid")
 }
 得到原始transcation后，对每一个input 计算hash.
+
 >hashforsign, err := tokenengine.CalcSignatureHash(mtx, tokenengine.SigHashAll, int(input.MessageIndex), int(input.OutIndex), nil)
 其中,mtx为transcation，input.MessageIndex 为该input 的MessageIndex，input.OutIndex为该input的OutIndex。
 tokenengine.SigHashAll 和BTC 对签名类型的定义一致，为0x1.
