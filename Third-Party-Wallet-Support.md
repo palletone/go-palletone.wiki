@@ -68,22 +68,22 @@ OutIndex uint32 `json:"out_index"`
 其中：common.Hash 为
  ```
 const (
-HashLength = 32
+    HashLength = 32
 )
 type Hash [HashLength]byte
  ```
 其中Asset为：
  ```
 type Asset struct {
-//AssetId 资产类别,前26bit是symbol的base36编码，27-29是Symbol编码后字节长度，30-32bit为AssetType，剩下的是Txid的前12字节
-AssetId AssetId `json:"asset_id"`
-UniqueId UniqueId `json:"unique_id"` // every token has its unique id
-//ChainId uint64 `json:"chain_id"` // main chain id or sub-chain id,read from toml config NetworkId
+    //AssetId 资产类别,前26bit是symbol的base36编码，27-29是Symbol编码后字节长度，30-32bit为AssetType，剩下的是Txid的前12字节
+    AssetId AssetId `json:"asset_id"`
+    UniqueId UniqueId `json:"unique_id"` // every token has its unique id
+    //ChainId uint64 `json:"chain_id"` // main chain id or sub-chain id,read from toml config NetworkId
 }
  ```
  ```
 const (
-ID_LENGTH = 16
+    ID_LENGTH = 16
 )
 type AssetId [ID_LENGTH]byte
 type UniqueId [ID_LENGTH]byte
@@ -114,14 +114,14 @@ decoded, err := hex.DecodeString(hexStr)
 完整的函数例如：
  ```
 func decodeHexStr(hexStr string) ([]byte, error) {
-if len(hexStr)%2 != 0 {
-hexStr = "0" + hexStr
-}
-decoded, err := hex.DecodeString(hexStr)
-if err != nil {
-return nil, err
-}
-return decoded, nil}
+    if len(hexStr)%2 != 0 {
+        hexStr = "0" + hexStr
+    }
+    decoded, err := hex.DecodeString(hexStr)
+    if err != nil {
+        return nil, err
+    }
+    return decoded, nil}
  ```
 调用后得到serializedTx
  ```
@@ -131,7 +131,7 @@ serializedTx, err := decodeHexStr(params)
 
  ```
 if err := rlp.DecodeBytes(serializedTx, &tx); err != nil {
-return ptnjson.SignRawTransactionResult{}, errors.New("Params decode is invalid")
+    return ptnjson.SignRawTransactionResult{}, errors.New("Params decode is invalid")
 }
  ```
 得到原始transcation后，对每一个input 计算hash.
