@@ -97,6 +97,7 @@ http://123.126.106.82:8545(PTN测试网节点)
 钱包得到原始交易结构体后，首先进行解析。
 使用以下接口，讲字符串转换成byte
 >decoded, err := hex.DecodeString(hexStr)
+
 完整的函数例如：
 >func decodeHexStr(hexStr string) ([]byte, error) {
 if len(hexStr)%2 != 0 {
@@ -110,6 +111,7 @@ return decoded, nil}
 
 调用后得到serializedTx
 >serializedTx, err := decodeHexStr(params)
+
 之后进行rlp解码，得到transcation 
 
 >if err := rlp.DecodeBytes(serializedTx, &tx); err != nil {
