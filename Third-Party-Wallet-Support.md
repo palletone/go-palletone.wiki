@@ -5,14 +5,12 @@ palletone 标准交易结构为：
 
 >type Transaction struct {
 TxMessages []*Message `json:"messages"`
-
 CertId []byte `json:"cert_id"` // should be big.Int byte
 }
 
 其中Message 为：
 >type Message struct {
 App MessageType `json:"app"` // message type
-
 Payload interface{} `json:"payload"` // the true transaction data
 }
 
@@ -20,54 +18,35 @@ Payload interface{} `json:"payload"` // the true transaction data
 >type MessageType byte
 const (
 APP_PAYMENT MessageType = iota
-
 APP_CONTRACT_TPL
-
 APP_CONTRACT_DEPLOY
-
 APP_CONTRACT_INVOKE
-
 APP_CONTRACT_STOP
-
 APP_SIGNATURE
-
 APP_DATA
-
 OP_MEDIATOR_CREATE
-
 APP_ACCOUNT_UPDATE
-
 APP_UNKNOW = 99
-
 APP_CONTRACT_TPL_REQUEST = 100
-
 APP_CONTRACT_DEPLOY_REQUEST = 101
-
 APP_CONTRACT_INVOKE_REQUEST = 102
-
 APP_CONTRACT_STOP_REQUEST = 103
-
 // 为了兼容起见:
-
 // 添加別的request需要添加在 APP_CONTRACT_TPL_REQUEST 与 APP_CONTRACT_STOP_REQUEST 之间
-
 // 添加别的msg类型，需要添加到OP_MEDIATOR_CREATE 与 APP_UNKNOW之间
-
 )
  
 Payload 为接口类型，APP_PAYMENT 对应结构体为：
 >type PaymentPayload struct {
 Inputs []*Input `json:"inputs"`
-
 Outputs []*Output `json:"outputs"`
-
 LockTime uint32 `json:"lock_time"`
 }
  
 其中 
 >type Input struct {
 SignatureScript []byte `json:"signature_script"`
-Extra []byte `json:"extra" rlp:"nil"` // if user creating a new asset, this field should be it's config data. Otherwise it is null.
+Extra []byte `json:"extra" rlp:"nil"` 
 PreviousOutPoint *OutPoint `json:"pre_outpoint"`
 }
  
