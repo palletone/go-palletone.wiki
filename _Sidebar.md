@@ -22,7 +22,7 @@ Developer Tools
 
 * [Wallet restful and console API Usage](https://github.com/palletone/go-palletone/wiki/Wallet-restful-and-console-API-Usage)
 
-* [Third-Party-Wallet-Support ]https://github.com/palletone/go-palletone/wiki/Third-Party-Wallet-Support
+* [Third-Party-Wallet-Support](https://github.com/palletone/go-palletone/wiki/Third-Party-Wallet-Support)
 FAQ
 * [Frequently asked questions](https://github.com/palletone/go-palletone/wiki/Frequently-Asked-Questions)
 
