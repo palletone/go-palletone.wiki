@@ -85,11 +85,12 @@ type UniqueIdType byte
 创建交易可以按照上述说明，在全节点构造交易结构体。
 也可以使用rpc ，向已有节点发起请求，生成交易。
 例如，通过postman ，发起以下请求：
-http://123.126.106.82:8545
+http://123.126.106.82:8545(PTN测试网节点)
 >{"jsonrpc":"2.0","method":"wallet_createRawTransaction","params":["P1JPJGCQ46z6Y9YTewbwqKaVjXdaGwXA6ST","P1BK1R54Zp9bCPz7e7xT3bQbUHeqA2CbnWA",5,1],"id":1}
  
 得到结果形如：
 >f8bff8bdf8bb80b8b8f8b6e6e58080a00c1b34384212491ac620acc0e410ae4263116744492c6bd873d5b345c70aa60c8080f88cf842841dcd65009976a914974ab0cbcc72da532ea785ef4c6d9f905ecc4c2688ace290400082bb0800000000000000000000009000000000000000000000000000000000f846880163457839c6ba009976a914c15ecb2fc0282a04500d6343b67cc3880100d81588ace290400082bb080000000000000000000000900000000000000000000000000000000080
+
 这是对未签名交易transcation 结构体进行的rlp编码后，又转换成字符串的结果。
 
 # 三:交易签名
@@ -114,15 +115,20 @@ return decoded, nil}
 >if err := rlp.DecodeBytes(serializedTx, &tx); err != nil {
 return ptnjson.SignRawTransactionResult{}, errors.New("Params decode is invalid")
 }
+
 得到原始transcation后，对每一个input 计算hash.
 
 >hashforsign, err := tokenengine.CalcSignatureHash(mtx, tokenengine.SigHashAll, int(input.MessageIndex), int(input.OutIndex), nil)
+
 其中,mtx为transcation，input.MessageIndex 为该input 的MessageIndex，input.OutIndex为该input的OutIndex。
 tokenengine.SigHashAll 和BTC 对签名类型的定义一致，为0x1.
 tokenengine.CalcSignatureHash 和BTC中的定义一致，可参考。
 之后就可以使用私钥对hash签名：
+
 >signature, _ := crypto.Sign(hash.Bytes(), prvKey)
-获取签名后，进而获取锁定脚本，
+
+获取签名后，进而获取锁定脚本
+
 >sign := tokenengine.GenerateP2PKHUnlockScript(signature[0:64], pubKeyBytes)
 sigScript  :=  hexutil.Encode(sign)
 input.SignatureScript = sigScript 
@@ -133,7 +139,7 @@ input.SignatureScript = sigScript
 if err != nil {
     return ptnjson.SignRawTransactionResult{}, err
 }
-signedHex := hex.EncodeToString(mtxbt)
+>signedHex := hex.EncodeToString(mtxbt)
 signedHex 即为签名之后的交易字符串，之后的广播交易将使用其作为参数。
  
 三:广播交易
