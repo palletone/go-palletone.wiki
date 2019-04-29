@@ -2,20 +2,22 @@
 本文档示例代码为golang语言。
 # 一：相关结构体
 palletone 标准交易结构为：
-
->type Transaction struct {
+```
+type Transaction struct {
 TxMessages []*Message `json:"messages"`
 CertId []byte `json:"cert_id"` // should be big.Int byte
 }
-
+```
 其中Message 为：
->type Message struct {
+```
+type Message struct {
 App MessageType `json:"app"` // message type
 Payload interface{} `json:"payload"` // the true transaction data
 }
-
+```
 其中 MessageType byte 类型，有以下几种：
->type MessageType byte
+```
+type MessageType byte
 const (
 APP_PAYMENT MessageType = iota
 APP_CONTRACT_TPL
@@ -32,7 +34,7 @@ APP_CONTRACT_DEPLOY_REQUEST = 101
 APP_CONTRACT_INVOKE_REQUEST = 102
 APP_CONTRACT_STOP_REQUEST = 103
 )
- 
+ ```
 Payload 为接口类型，APP_PAYMENT 对应结构体为：
 >type PaymentPayload struct {
 Inputs []*Input `json:"inputs"`
