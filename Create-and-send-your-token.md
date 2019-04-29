@@ -13,12 +13,12 @@ Address,Password,Unlock time
 ### 2.Create token contract invoke
 from  address，to  address，PTN quantity(Dao)，service charge(Dao)， contract ID(constant:PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，Method Name(createToken)，token name，token symbol(Globally unique)，Minimum decimal precision (Max. 18), initial amount of token, additional address
 
->ptn.ccinvoketx("P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","1000","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["createToken", "zxl test description","zxl","1","1000","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic"])
+>contract.ccinvoketx("P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","1000","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["createToken", "zxl test description","zxl","1","1000","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic"])
 
 ### 3.Supply token contract invoke
 from address，to address，PTN quantity(Dao)，service charge(Dao)，contract ID(constant: PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，Method Name(supplyToken)，token symbol(Globally unique)，additional issue quantity
 
->ptn.ccinvoketx("P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["supplyToken", "zxl","1000"])
+>contract.ccinvoketx("P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["supplyToken", "zxl","1000"])
 
 ### 4.Token transfer
 Token asset ID(You can see this with getBalance)，from address，to address，Token quantity，service charge(PTN)
@@ -28,12 +28,12 @@ Token asset ID(You can see this with getBalance)，from address，to address，T
 ### 5.Query Token information
 contract ID(constant: PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，Method Name(getTokenInfo)，token symbol(Globally unique)
 
->ptn.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43", ["getTokenInfo", "zxl"])
+>contract.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43", ["getTokenInfo", "zxl"])
 
  
 check Token information：contract ID(constant:PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，Method Name(getAllTokenInfo)
 
->ptn.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43", ["getAllTokenInfo"])
+>contract.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43", ["getAllTokenInfo"])
 
 
 ### 6.Query result
@@ -45,7 +45,7 @@ PTN: "999999999.99999999",
 ZXL+P1K1yY3AeXEpK4TfZPnnZvavZ5t5KbY57Zh: "100"
 }
 
-> ptn.ccinvoketx("P1K1yY3AeXEpK4TfZPnnZvavZ5t5KbY57Zh","P1K1yY3AeXEpK4TfZPnnZvavZ5t5KbY57Zh","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["supplyToken", "zxl","1000"])
+> contract.ccinvoketx("P1K1yY3AeXEpK4TfZPnnZvavZ5t5KbY57Zh","P1K1yY3AeXEpK4TfZPnnZvavZ5t5KbY57Zh","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["supplyToken", "zxl","1000"])
 "129e4524dcaf18127d0961387b0e025ae6eadf903fdced90a5aad075ba50d809"
 >
 
