@@ -4,15 +4,15 @@
 palletone 标准交易结构为：
 ```
 type Transaction struct {
-TxMessages []*Message `json:"messages"`
-CertId []byte `json:"cert_id"` // should be big.Int byte
+    TxMessages []*Message `json:"messages"`
+    CertId []byte `json:"cert_id"` // should be big.Int byte
 }
 ```
 其中Message 为：
 ```
 type Message struct {
-App MessageType `json:"app"` // message type
-Payload interface{} `json:"payload"` // the true transaction data
+    App MessageType `json:"app"` // message type
+    Payload interface{} `json:"payload"` // the true transaction data
 }
 ```
 其中 MessageType byte 类型，有以下几种：
@@ -38,31 +38,31 @@ APP_CONTRACT_STOP_REQUEST = 103
 Payload 为接口类型，APP_PAYMENT 对应结构体为：
  ```
 type PaymentPayload struct {
-Inputs []*Input `json:"inputs"`
-Outputs []*Output `json:"outputs"`
-LockTime uint32 `json:"lock_time"`
+    Inputs []*Input `json:"inputs"`
+    Outputs []*Output `json:"outputs"`
+    LockTime uint32 `json:"lock_time"`
 }
 ```
 其中 
 ```
 type Input struct {
-SignatureScript []byte `json:"signature_script"`
-Extra []byte `json:"extra" rlp:"nil"` 
-PreviousOutPoint *OutPoint `json:"pre_outpoint"`
+    SignatureScript []byte `json:"signature_script"`
+    Extra []byte `json:"extra" rlp:"nil"` 
+    PreviousOutPoint *OutPoint `json:"pre_outpoint"`
 }
  ```
 type Output struct {
-Value uint64 `json:"value,string"`
-PkScript []byte `json:"pk_script"`
-Asset *Asset `json:"asset"`
+    Value uint64 `json:"value,string"`
+    PkScript []byte `json:"pk_script"`
+    Asset *Asset `json:"asset"`
 }
 
 其中：OutPoint 为
  ```
 type OutPoint struct {
-TxHash common.Hash `json:"txhash"` // reference Utxo struct key field
-MessageIndex uint32 `json:"message_index"` // message index in transaction
-OutIndex uint32 `json:"out_index"`
+    TxHash common.Hash `json:"txhash"` // reference Utxo struct key field
+    MessageIndex uint32 `json:"message_index"` // message index in transaction
+    OutIndex uint32 `json:"out_index"`
 }
  ```
 其中：common.Hash 为
