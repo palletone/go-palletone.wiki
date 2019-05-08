@@ -150,7 +150,7 @@ signedHex := hex.EncodeToString(mtxbt)
 ```
 signedHex 即为签名之后的交易字符串，之后的广播交易将使用其作为参数。
  
-三:广播交易
+# 四:广播交易
 
 可以调用如下RPC接口，广播交易。示例如下：
 http://123.126.106.82:8545
@@ -160,14 +160,26 @@ http://123.126.106.82:8545
  ```
 广播后，将得到一个 common.Hash 字符串，为该交易的txid。如果为全0 ，则表示广播错误，否则表示广播成功。
 
-四:区块相关RPC接口
+# 五:区块相关RPC接口
 
 1：查询当前区块高度
 ```
 {"jsonrpc":"2.0","method":"dag_headUnitNum","params":[],"id":1}
+
 {
     "jsonrpc": "2.0",
     "id": 1,
     "result": 715
+}
+```
+
+2：根据区块高度查询交易
+```
+{"jsonrpc":"2.0","method":"dag_getUnitByNumber","params":["207"],"id":1}
+
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "{\"unit_header\":{\"parents_hash\":[\"0xbe04c91b0fc9cbf7d67cba8c17b1220bb0c8415abf03f4228205e9961bb4990f\"],\"mediator_address\":\"P1JPcfVtDp1LbvPKqZPF781s8yqtfoBKCYA\",\"mediator_pubkey\":\"02413a0d474ed4cbcf89a969e1e0dca79ae9ec620afeb39676cf350e6a33204680\",\"mediator_sign\":\"bf22f941d81ea6009931d1ddb26827f5b01d69f771753b18b1759840ae60bf4a0d8c5c35ffc6281b4579cb6fa3d186b1fcb32c24f57eae43dd965f32abd2115900\",\"groupSign\":\"64b347008d822b185b4b524d65893a9ad9e432dae5ee2ec94a7fa6975fd9f31e74acff0da5b98cf81d84151b0556376072aa25201aac93a08706bc76859ce741\",\"groupPubKey\":\"\",\"root\":\"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421\",\"index\":{\"asset_id\":\"PTN\",\"index\":207},\"extra\":\"\",\"creation_time\":\"2019-05-08T16:40:26.287749602+08:00\"},\"transactions\":[],\"unit_hash\":\"0x1e24811ad751a4440bad841273ee50300de7fc82bcef285e919d629e21386e4e\",\"unit_size\":244}"
 }
 ```
