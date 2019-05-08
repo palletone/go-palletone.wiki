@@ -183,3 +183,60 @@ http://123.126.106.82:8545
     "result": "{\"unit_header\":{\"parents_hash\":[\"0xbe04c91b0fc9cbf7d67cba8c17b1220bb0c8415abf03f4228205e9961bb4990f\"],\"mediator_address\":\"P1JPcfVtDp1LbvPKqZPF781s8yqtfoBKCYA\",\"mediator_pubkey\":\"02413a0d474ed4cbcf89a969e1e0dca79ae9ec620afeb39676cf350e6a33204680\",\"mediator_sign\":\"bf22f941d81ea6009931d1ddb26827f5b01d69f771753b18b1759840ae60bf4a0d8c5c35ffc6281b4579cb6fa3d186b1fcb32c24f57eae43dd965f32abd2115900\",\"groupSign\":\"64b347008d822b185b4b524d65893a9ad9e432dae5ee2ec94a7fa6975fd9f31e74acff0da5b98cf81d84151b0556376072aa25201aac93a08706bc76859ce741\",\"groupPubKey\":\"\",\"root\":\"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421\",\"index\":{\"asset_id\":\"PTN\",\"index\":207},\"extra\":\"\",\"creation_time\":\"2019-05-08T16:40:26.287749602+08:00\"},\"transactions\":[],\"unit_hash\":\"0x1e24811ad751a4440bad841273ee50300de7fc82bcef285e919d629e21386e4e\",\"unit_size\":244}"
 }
 ```
+
+3:查询地址的交易历史
+首先在配置文件中使能该功能，具体位置为
+ptn-config.toml 中
+[Dag]配置项下，使能
+```
+AddrTxsIndex = true
+```
+需要指出的是，此处默认是不使能的，使能后，需要重新启动gptn才会生效。并且仅记录使能且重启之后的交易，之前的交易不做记录。
+
+RPC 请求格式为：
+```
+{"jsonrpc":"2.0","method":"wallet_getAddrTxHistory","params":["P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm"],"id":1}
+
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        {
+            "tx_hash": "0xc4d08b7b812a5d9e7ded6575ba4bf1f111e84d57c4e8c1194ea4ee6063e28230",
+            "tx_size": 364,
+            "payment": {
+                "inputs": [
+                    {
+                        "txid": "0xcea081feb800da28aabaf1e964f06cbaed8dfc72558439bdff0a22e42e0978c9",
+                        "message_index": 0,
+                        "out_index": 1,
+                        "unlock_script": "1a88d8fff9f6e69680059e7df1a176f60c9b9597437fb73a83228abdb673da5f47a51725b399d05495a6bac366c1b9ae1ee4a3326e330b02eabff022578bd67e01 02c06e485a0cbccfcdc18dafa91af89865388cc8f14b52c10ec472498edda687fe",
+                        "from_address": "P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "amount": 100000000000,
+                        "asset": "PTN",
+                        "to_address": "P1GDBkAAGktTDTPRUeAZE1KT7HcL3eZ46zc",
+                        "lock_script": "OP_DUP OP_HASH160 a6d7d8d67fe54e0da4480fe4708f649c80006d44 OP_EQUALVERIFY OP_CHECKSIG"
+                    },
+                    {
+                        "amount": 663100000000,
+                        "asset": "PTN",
+                        "to_address": "P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm",
+                        "lock_script": "OP_DUP OP_HASH160 c3651067bd81a5974773184c5004a462ad9765c8 OP_EQUALVERIFY OP_CHECKSIG"
+                    }
+                ],
+                "locktime": 12
+            },
+            "data": {
+                "main_data": "http://www.bejson.com",
+                "extra_data": "P1GDBkAAGktTDTPRUeAZE1KT7HcL3eZ46zc"
+            },
+            "invoke_request": null,
+            "timestamp": "2019-05-08 17:18:12 +0800 CST"
+        }
+    ]
+}
+```
