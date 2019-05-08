@@ -26,7 +26,6 @@ APP_CONTRACT_INVOKE
 APP_CONTRACT_STOP
 APP_SIGNATURE
 APP_DATA
-OP_MEDIATOR_CREATE
 APP_ACCOUNT_UPDATE
 APP_UNKNOW = 99
 APP_CONTRACT_TPL_REQUEST = 100
@@ -74,30 +73,77 @@ const (
 )
 type Hash [HashLength]byte
  ```
-其中Asset为：
+## Asset资产（通证）
+其中Asset也就是我们说的Token通证，由两个16字节的Byte数组组成：
  ```
 type Asset struct {
-    //AssetId 资产类别,前26bit是symbol的base36编码，27-29是Symbol编码后字节长度，30-32bit为AssetType，剩下的是Txid的前12字节
-    AssetId AssetId `json:"asset_id"`
-    UniqueId UniqueId `json:"unique_id"` // every token has its unique id
-    //ChainId uint64 `json:"chain_id"` // main chain id or sub-chain id,read from toml config NetworkId
+    AssetId [16]Byte
+    UniqueId [16]Byte
 }
  ```
- ```
-const (
-    ID_LENGTH = 16
-)
-type AssetId [ID_LENGTH]byte
-type UniqueId [ID_LENGTH]byte
-type UniqueIdType byte
-  ```
+ #### AssetId为资产的主要ID
+ AssetId中包含了：
+ * 资产符号（只允许数字或大写字母，最多5个字符）
+ * 资产类型（0同质化通证、1非同质化通证、2投票通证）
+ * 小数位数（最多支持18位）
+ * UniqueID的类型（0无UniqueID，1序列，2UUID，3自定义，4ASCII码）
+ * AssetId唯一标识
+ 
+ 要将这么多信息包含到16字节中，采用了以下的编码方法：
+ 第一个字节0-2位表示符号的长度，3-5位表示资产类型，6-7位结合上后面的3字节，总共26Bit用于存储资产符号的Base36编码。
+ 第4字节，前3位表示UniqueID的类型，后面5位表示小数位数。
+ 从第5字节开始，都是AssetID的唯一标识。
+ 
+ PalletOne主网通证定义为：PTN，同质化通证，8位小数，无UniqueID，AssetID全是0。所以其AssetId对于的十六进制就是：
+ >0x400082bb080000000000000000000000
+ 
+ 因为是同质化通证，UniqueID也全是0，所以完整的PTN Asset Hex为：
+ >0x400082bb08000000000000000000000000000000000000000000000000000000
+ #### UniqueId为非同质化通证的唯一标识
+### Asset的显示
+对于PalletOne的平台通证PTN，直接显示为PTN。而对于其他自定义的同质化通证，则显示为：
+>[通证符号]+[小数位数的base36编码][（资产类型左移3位+UniqueID类型）构造了1字节，再进行base36编码][AssetId唯一标识的base36编码]
+
+如果是非同质化通证，那么其显示格式为：
+>[AssetId字符串]-[UniqueId字符串]
+
+其中UniqueId字符串根据在AssetId中UniqueID类型的不同而不同。
+1. 序列，显示为整数
+2. UUID，显示标准的UUID字符串，也就是%x-%x-%x-%x-%x格式
+3. 自定义，显示为十六进制，不需要0x开头
+4. ASCII码,显示对于的ASCII字符
  
 # 二：创建交易
-创建交易可以按照上述说明，在全节点构造交易结构体。
+
+## 2.1 查询UTXO
+
+## 2.2 构造交易对象
+### 2.2.1 构造支付对象
+#### 构造锁定脚本
+#### 构造手续费
+### 2.2.2 构造附加数据对象
+### 2.2.3 构造合约调用请求对象
+### 2.2.4 构造超级节点投票对象
+## 2.3 交易对象的序列化
+因为Message有不同的类型，无法直接对Tx进行rlp编码，所以需要先对每条Message进行rlp编码，然后重新构造新的TxTemp对象，该对象结构如下：
+```
+type TxTemp struct {
+	TxMessages []messageTemp
+}
+type messageTemp struct {
+	App  MessageType
+	Data []byte //rlp编码后的Message
+}
+```
+构造好新的TxTemp后再次进行rlp编码，即可得到交易的序列化结果。
+## 2.4 rpc构造交易（开发用）
+创建交易可以按照上述说明，在全节点构造交易结构体。为了开发方便，
 也可以使用rpc ，向已有节点发起请求，生成交易。
+这种方法不适合用于钱包的生产环境。
+
 例如，通过postman ，发起以下请求：
 http://123.126.106.82:8545(PTN测试网节点)
- ```
+ ```json
 {"jsonrpc":"2.0","method":"wallet_createRawTransaction","params":["P1JPJGCQ46z6Y9YTewbwqKaVjXdaGwXA6ST","P1BK1R54Zp9bCPz7e7xT3bQbUHeqA2CbnWA",5,1],"id":1}
   ```
 得到结果形如：
@@ -155,7 +201,7 @@ signedHex 即为签名之后的交易字符串，之后的广播交易将使用�
 可以调用如下RPC接口，广播交易。示例如下：
 http://123.126.106.82:8545
 其中params字段为签名结果字符串。
- ```
+ ```json
 {"jsonrpc":"2.0","method":"wallet_sendRawTransaction","params":["f90150a06a155e25b6b72e19e700e26a8a5d8fd66348a49bb6369eb6afcbef41446171a6f9012cf9012980b90125f90122f88cf88ae3a0b11a08725aa65de6f60f4739a516470ef68398d5d0042d503786c521c86b19cb8080b86340e19567e417e6f29a811ca1016beef52ee828941f0b000014498aa66225577969452ae325d6557ea08a7e439315c6599c7f76f1d5c4d8fd816e1919f56e5e56b62103219fe309fe05c95b5515e58dc8937493e0c1da9bbde5e27459e6597c0059a47180f891f846870e35fa931a00009976a91405bb920e316e46f9b639ae3a9f5a130d2cf6386188ace39000000000000000000000000000000000900000000000000000000000000000000080f84788014a670164e6ec009976a91456be6e395cfa5aecf66338814560e95f23ff4dd188ace3900000000000000000000000000000000090000000000000000000000000000000008080"],"id":1}
  ```
 广播后，将得到一个 common.Hash 字符串，为该交易的txid。如果为全0 ，则表示广播错误，否则表示广播成功。
@@ -163,7 +209,7 @@ http://123.126.106.82:8545
 # 五:区块相关RPC接口
 
 ## 1：查询当前区块高度
-```
+```json
 {"jsonrpc":"2.0","method":"dag_headUnitNum","params":[],"id":1}
 
 {
@@ -174,7 +220,7 @@ http://123.126.106.82:8545
 ```
 
 ## 2：根据区块高度查询交易
-```
+```json
 {"jsonrpc":"2.0","method":"dag_getUnitByNumber","params":["207"],"id":1}
 
 {
@@ -194,7 +240,7 @@ AddrTxsIndex = true
 需要指出的是，此处默认是不使能的，使能后，需要重新启动gptn才会生效。并且仅记录使能且重启之后的交易，之前的交易不做记录。
 
 RPC 请求格式为：
-```
+``` json
 {"jsonrpc":"2.0","method":"wallet_getAddrTxHistory","params":["P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm"],"id":1}
 
 {
