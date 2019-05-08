@@ -115,32 +115,37 @@ if err != nil {
 }
 ```
 
-```
 得到原始transcation后，对每一个input 计算hash.
- ```
+
+```
 hashforsign, err := tokenengine.CalcSignatureHash(mtx, tokenengine.SigHashAll, int(input.MessageIndex), int(input.OutIndex), nil)
- ```
+```
+
 其中,mtx为transcation，input.MessageIndex 为该input 的MessageIndex，input.OutIndex为该input的OutIndex。
 tokenengine.SigHashAll 和BTC 对签名类型的定义一致，为0x1.
 tokenengine.CalcSignatureHash 和BTC中的定义一致，可参考。
 之后就可以使用私钥对hash签名：
- ```
+
+```
 signature, _ := crypto.Sign(hash.Bytes(), prvKey)
- ```
+```
+
 获取签名后，进而获取锁定脚本
- ```
+
+```
 sign := tokenengine.GenerateP2PKHUnlockScript(signature[0:64], pubKeyBytes)
 sigScript  :=  hexutil.Encode(sign)
 input.SignatureScript = sigScript 
- ```
+```
 完成签名字段的赋值后,进行rlp编码和转换成字符串，例如：
- ```
+
+```
 mtxbt, err := rlp.EncodeToBytes(tx)
 if err != nil {
     return ptnjson.SignRawTransactionResult{}, err
 }
 signedHex := hex.EncodeToString(mtxbt)
- ```
+```
 signedHex 即为签名之后的交易字符串，之后的广播交易将使用其作为参数。
  
 三:广播交易
