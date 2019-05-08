@@ -50,15 +50,17 @@ type Input struct {
     Extra []byte `json:"extra" rlp:"nil"` 
     PreviousOutPoint *OutPoint `json:"pre_outpoint"`
 }
- ```
+
 type Output struct {
     Value uint64 `json:"value,string"`
     PkScript []byte `json:"pk_script"`
     Asset *Asset `json:"asset"`
 }
 
+```
 其中：OutPoint 为
- ```
+
+```
 type OutPoint struct {
     TxHash common.Hash `json:"txhash"` // reference Utxo struct key field
     MessageIndex uint32 `json:"message_index"` // message index in transaction
