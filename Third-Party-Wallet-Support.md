@@ -116,7 +116,20 @@ type Asset struct {
 # 二：创建交易
 
 ## 2.1 查询UTXO
+```
+根据地址查询UTXO
+{"jsonrpc":"2.0","method":"dag_getAddrUtxos","params":["P1Pn45yitddV7qL9EXhPKCkiqkqDjj2mEEn"],"id":1}
 
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "{\"item\":\"address_utxos\",\"info\":[{\"txid\":\"0xe4e024bdf9c3c650f6feed3836c8d5e6e48fd5cd196270d7e3b147e2dd329213\",\"message_index\":0,\"out_index\":1,\"amount\":99999989900000000,\"asset\":\"PTN\",\"pk_script_hex\":\"0x76a914f9d80fbaaf56c4fadead8c5ab135600610eb1aae88ac\",\"pk_script_string\":\"OP_DUP OP_HASH160 f9d80fbaaf56c4fadead8c5ab135600610eb1aae OP_EQUALVERIFY OP_CHECKSIG\",\"create_time\":\"2019-05-09T11:00:42+08:00\",\"lock_time\":0,\"flag_status\":\"normal\",\"coin_days\":0,\"amount_with_interest\":99999989900000000}]}"
+}
+
+获取所有UTXO
+{"jsonrpc":"2.0","method":"dag_getAllUtxos","params":[""],"id":1}
+
+```
 ## 2.2 构造交易对象
 ### 2.2.1 构造支付对象
 #### 构造锁定脚本
