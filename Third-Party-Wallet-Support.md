@@ -148,6 +148,7 @@ common.ScriptHash           payToScriptHashScript(addr.Bytes())
 common.ContractHash         payToContractHash(addr.Bytes())
 ```
 构造之后的锁定脚本，被放在output中的PkScript 字段
+
 #### 构造手续费
 创建交易时，应当且必须制定交易费用，作为对出块节点的奖励。选择UTXO 时，总的输出数量，应当是包含手续费之后的数值。
 ```
