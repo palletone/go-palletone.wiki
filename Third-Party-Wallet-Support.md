@@ -176,7 +176,40 @@ textPayload.ExtraData = []byte("ExtraData")
 mtx.TxMessages = append(mtx.TxMessages, modules.NewMessage(modules.APP_DATA, textPayload))
 ```
 ### 2.2.3 构造合约调用请求对象
+用户钱包发起的合约调用申请结构体为
+```
+type ContractInstallRequestPayload struct {
+	TplName        string        `json:"tpl_name"`
+	TplDescription string        `json:"tpl_description"`
+	Path           string        `json:"install_path"`
+	Version        string        `json:"tpl_version"`
+	Abi            string        `json:"abi"`
+	Language       string        `json:"language"`
+	AddrHash       []common.Hash `json:"addr_hash"`
+}
+```
+golang语言赋值语句如下：
+
+```
+msgReq := &modules.Message{
+		App: modules.APP_CONTRACT_TPL_REQUEST,
+		Payload: &modules.ContractInstallRequestPayload{
+			TplName:        tplName,
+			Path:           path,
+			Version:        version,
+			AddrHash:       addrHash,
+			TplDescription: description,
+			Abi:            abi,
+			Language:       language,
+		},
+	}
+```
+之后将该结构体附加到整体的transcation 中
+```
+mtx.TxMessages = append(mtx.TxMessages, modules.NewMessage(modules.APP_CONTRACT_TPL_REQUEST, msgReq))
+```
 ### 2.2.4 构造超级节点投票对象
+
 ## 2.3 交易对象的序列化
 因为Message有不同的类型，无法直接对Tx进行rlp编码，所以需要先对每条Message进行rlp编码，然后重新构造新的TxTemp对象，该对象结构如下：
 ```
