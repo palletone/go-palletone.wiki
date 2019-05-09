@@ -264,8 +264,16 @@ http://123.126.106.82:8545
 ```
 ## 3：根据区块高度区间查询交易
 本接口共三个参数，第一个参数表示起始区块高度，第二个参数表示结束区块高度，第三个参数表示区间范围。
-
+例如：
+```
 {"jsonrpc":"2.0","method":"dag_getUnitsByIndex","params":[1,2,"ptn"],"id":1}
+
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "{\"item\":\"units\",\"info\":[{\"unit_header\":{\"parents_hash\":[\"0xbd3c2d1c85308fb88ed64d5a1701ece0b4f4b2e17eb7a0f9373989840d94880a\"],\"mediator_address\":\"P163w4Pq4bLaCrqqWzkKNz5VrpWKKfAmp3K\",\"mediator_pubkey\":\"033c59b3e31386cd87a109e6b21aee5b2ba3c54fdcb1156c6233f566b5728ec416\",\"mediator_sign\":\"d90b21a0a21377e7c0a79e0faf73e4c2b27aaed99ff9671802e9e0660c89b44d61e65a45f5c350506b110e817fe978388996f829f6a403665a2883c2fe97a45401\",\"groupSign\":\"1538650ad1b7c211b35093444015ed7f18898b287a2f626150f23f736b1f7dda4f554e48bef36ebbdd3762ff1b6d0fad4c744172b0cf688da99b4584ca8eeb67\",\"groupPubKey\":\"\",\"root\":\"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421\",\"index\":{\"asset_id\":\"PTN\",\"index\":1},\"extra\":\"\",\"creation_time\":\"2019-05-09T15:59:27.22682237+08:00\"},\"transactions\":[],\"unit_hash\":\"0xa833fe12309981dea3407d36a479aeafbd77eb6ad2b1535b76022f07d9ae4b76\",\"unit_size\":243},{\"unit_header\":{\"parents_hash\":[\"0xa833fe12309981dea3407d36a479aeafbd77eb6ad2b1535b76022f07d9ae4b76\"],\"mediator_address\":\"P1BT2zNbZyXQW3kgJjqGJ9ucN4JEVbd9dKk\",\"mediator_pubkey\":\"03c803b0605278c299998d64b602ded6d8c88c898b1ba889a9e464c93e4cb6f0a4\",\"mediator_sign\":\"e75c9851c464dbd70bf86a8ec3d20a7cc6f915818177ea0eb888d00db5a228ba017eaaba68df5a4af3d3576f64a2ca3a9f76d16962dfac0f7d424b2f10f9dede01\",\"groupSign\":\"1a82510a34a593580b8d05358eb680266f14924ffea851f3fe229c12a44369df5b73ef6967bb6678cae0b43e0a050df7e2928f53711eb65da4440334cd1dcb73\",\"groupPubKey\":\"\",\"root\":\"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421\",\"index\":{\"asset_id\":\"PTN\",\"index\":2},\"extra\":\"\",\"creation_time\":\"2019-05-09T15:59:27.226844027+08:00\"},\"transactions\":[],\"unit_hash\":\"0xdf9708300d28e2b1379d025a5b029290f9cc3d972565b5e12c02b290d70b8cb5\",\"unit_size\":243}]}"
+}
+```
 
 ## 4:查询地址的交易历史
 首先在配置文件中使能该功能，具体位置为
