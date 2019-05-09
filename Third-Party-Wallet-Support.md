@@ -237,7 +237,6 @@ msg := &modules.Message{
 ```
 mtx.TxMessages = append(mtx.TxMessages, modules.NewMessage(modules.APP_ACCOUNT_UPDATE, msg))
 ```
-签名交易并广播交易。
 
 ## 2.3 交易对象的序列化
 因为Message有不同的类型，无法直接对Tx进行rlp编码，所以需要先对每条Message进行rlp编码，然后重新构造新的TxTemp对象，该对象结构如下：
