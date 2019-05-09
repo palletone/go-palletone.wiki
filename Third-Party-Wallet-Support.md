@@ -139,7 +139,20 @@ type Asset struct {
 
 ### 2.2.1 构造支付对象
 #### 构造锁定脚本
+PTN 构造锁定脚本的方式类似与比特币，都使用类Forth脚本语言编写的脚本。
+锁定脚本是一个放在一个输出值上的“障碍”，同时它明确了今后花费这笔输出的条件。由于锁定脚本往往含有一个公钥（即比特币地址），在历史上它曾被称作一个脚本公钥代码。
+构造锁定脚本之前，会先判断地址类型。PTN目前支持三种地址类型，其和构造锁定脚本使用的函数分别为：
+```
+common.PublicKeyHash        payToPubKeyHashScript(addr.Bytes())
+common.ScriptHash           payToScriptHashScript(addr.Bytes())
+common.ContractHash         payToContractHash(addr.Bytes())
+```
+构造之后的锁定脚本，被放在output中的PkScript 字段
 #### 构造手续费
+创建交易时，应当且必须制定交易费用，作为对出块节点的奖励。选择UTXO 时，总的输出数量，应当是包含手续费之后的数值。
+```
+daoAmount := ptnjson.Ptn2Dao(amount.Add(fee))
+```
 ### 2.2.2 构造附加数据对象
 ### 2.2.3 构造合约调用请求对象
 ### 2.2.4 构造超级节点投票对象
@@ -248,8 +261,9 @@ http://123.126.106.82:8545
     "result": "{\"unit_header\":{\"parents_hash\":[\"0xbe04c91b0fc9cbf7d67cba8c17b1220bb0c8415abf03f4228205e9961bb4990f\"],\"mediator_address\":\"P1JPcfVtDp1LbvPKqZPF781s8yqtfoBKCYA\",\"mediator_pubkey\":\"02413a0d474ed4cbcf89a969e1e0dca79ae9ec620afeb39676cf350e6a33204680\",\"mediator_sign\":\"bf22f941d81ea6009931d1ddb26827f5b01d69f771753b18b1759840ae60bf4a0d8c5c35ffc6281b4579cb6fa3d186b1fcb32c24f57eae43dd965f32abd2115900\",\"groupSign\":\"64b347008d822b185b4b524d65893a9ad9e432dae5ee2ec94a7fa6975fd9f31e74acff0da5b98cf81d84151b0556376072aa25201aac93a08706bc76859ce741\",\"groupPubKey\":\"\",\"root\":\"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421\",\"index\":{\"asset_id\":\"PTN\",\"index\":207},\"extra\":\"\",\"creation_time\":\"2019-05-08T16:40:26.287749602+08:00\"},\"transactions\":[],\"unit_hash\":\"0x1e24811ad751a4440bad841273ee50300de7fc82bcef285e919d629e21386e4e\",\"unit_size\":244}"
 }
 ```
+## 3：根据区块高度区间查询交易
 
-## 3:查询地址的交易历史
+## 4:查询地址的交易历史
 首先在配置文件中使能该功能，具体位置为
 ptn-config.toml 中
 [Dag]配置项下，使能
