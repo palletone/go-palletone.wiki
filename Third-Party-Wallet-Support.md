@@ -210,6 +210,35 @@ mtx.TxMessages = append(mtx.TxMessages, modules.NewMessage(modules.APP_CONTRACT_
 ```
 ### 2.2.4 构造超级节点投票对象
 
+投票类型结构体为：
+```
+type AccountStateUpdatePayload struct {
+	WriteSet []ContractWriteSet `json:"write_set"`
+}
+其中 ContractWriteSet为:
+type ContractWriteSet struct {
+	IsDelete bool
+	Key      string
+	Value    []byte
+}
+```
+构造新的msg
+```
+accountUpdate := &modules.AccountStateUpdatePayload{
+		[]modules.ContractWriteSet{writeVote},
+	}
+msg := &modules.Message{
+		App:     modules.APP_ACCOUNT_UPDATE,
+		Payload: accountUpdate,
+	}
+```
+构造PaymentPayload消息类型，可能是手续费或者其他转账交易。
+将msg附加到基础交易之后
+```
+mtx.TxMessages = append(mtx.TxMessages, modules.NewMessage(modules.APP_ACCOUNT_UPDATE, msg))
+```
+签名交易并广播交易。
+
 ## 2.3 交易对象的序列化
 因为Message有不同的类型，无法直接对Tx进行rlp编码，所以需要先对每条Message进行rlp编码，然后重新构造新的TxTemp对象，该对象结构如下：
 ```
