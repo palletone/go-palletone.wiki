@@ -155,6 +155,26 @@ common.ContractHash         payToContractHash(addr.Bytes())
 daoAmount := ptnjson.Ptn2Dao(amount.Add(fee))
 ```
 ### 2.2.2 构造附加数据对象
+已golang 语言为例，DataPayload 类型定义为：
+```
+type DataPayload struct {
+	MainData  []byte `json:"main_data"`
+	ExtraData []byte `json:"extra_data"`
+}
+```
+定义新的DataPayload 类型
+```
+textPayload := new(modules.DataPayload)
+```
+之后对其进行赋值：
+```
+textPayload.MainData = []byte("MainData")
+textPayload.ExtraData = []byte("ExtraData")
+```
+将其附加到整体的transcation 中：
+```
+mtx.TxMessages = append(mtx.TxMessages, modules.NewMessage(modules.APP_DATA, textPayload))
+```
 ### 2.2.3 构造合约调用请求对象
 ### 2.2.4 构造超级节点投票对象
 ## 2.3 交易对象的序列化
