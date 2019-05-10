@@ -151,6 +151,8 @@ common.ContractHash         payToContractHash(addr.Bytes())
 
 #### 构造手续费
 创建交易时，应当且必须制定交易费用，作为对出块节点的奖励。选择UTXO 时，总的输出数量，应当是包含手续费之后的数值。
+例如，amount 为交易输出token数量，Add 方法将fee 和amount 求和，得到最终要输出的amount，并转换成以dao为单位。
+例如在gopallet 中，使用以下语句完成上述步骤：
 ```
 daoAmount := ptnjson.Ptn2Dao(amount.Add(fee))
 ```
@@ -224,6 +226,17 @@ type ContractWriteSet struct {
 ```
 构造新的msg
 ```
+VOTED_MEDIATORS  = "VotedMediators"
+msb, err := rlp.EncodeToBytes(mediators)
+if err != nil {
+	return nil, 0, err
+}
+
+writeVote := modules.ContractWriteSet{
+	false,
+	VOTED_MEDIATORS,
+	msb,
+}
 accountUpdate := &modules.AccountStateUpdatePayload{
 		[]modules.ContractWriteSet{writeVote},
 	}
