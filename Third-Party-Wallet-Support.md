@@ -317,11 +317,15 @@ sig[64] = v
 return sig, nil
 ```
 获取签名后，进而获取锁定脚本
-
 ```
-sign := tokenengine.GenerateP2PKHUnlockScript(signature[0:64], pubKeyBytes)
-sigScript  :=  hexutil.Encode(sign)
+unlock := tokenengine.GenerateP2PKHUnlockScript(signature[0:64], pubKeyBytes)
+sigScript  :=  hexutil.Encode(unlock)
 input.SignatureScript = sigScript 
+```
+其中，tokenengine.GenerateP2PKHUnlockScript 返回解锁脚本，主要代码如下：
+```
+unlock, _ := txscript.NewScriptBuilder().AddData(sign).AddData(pubKey).Script()
+return unlock
 ```
 完成签名字段的赋值后,进行rlp编码和转换成字符串，例如：
 
