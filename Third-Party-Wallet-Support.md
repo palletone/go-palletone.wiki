@@ -304,7 +304,18 @@ tokenengine.CalcSignatureHash 和BTC中的定义一致，可参考。
 ```
 signature, _ := crypto.Sign(hash.Bytes(), prvKey)
 ```
+其中，crypto.Sign函数使用"github.com/btcsuite/btcd/btcec"中的比特币签名算法，主要部分为：
 
+```
+sig, err := btcec.SignCompact(btcec.S256(), (*btcec.PrivateKey)(prv), hash, false)
+if err != nil {
+	return nil, err
+}
+v := sig[0] - 27
+copy(sig, sig[1:])
+sig[64] = v
+return sig, nil
+```
 获取签名后，进而获取锁定脚本
 
 ```
