@@ -5,7 +5,7 @@
 
 ### 1. 成为活跃mediator
 
-关于如何成为活跃Mediator，请参考[链接](https://github.com/palletone/go-palletone/wiki/How-to-become-an-active-mediator.cn)
+关于如何成为活跃Mediator，请参考[链接](https://github.com/palletone/go-palletone/wiki/Howto-become-an-active-mediator.cn)
 
 完成以上步骤之后，可在console中，通过如下命令查看自己是否在活跃mediator列表中：
 
@@ -23,7 +23,18 @@ Address = "P1xxxx" # mediator账户地址
 Password = "password" # mediator账户密码
 InitPrivKey = "3u5iudJqaz4dSaKNiANT8U44fheksubQvaQ8BzhWTke4" # mediator群签名初始私钥
 InitPubKey = "ageMx8CsPfRdU8LoSnh6DTaQ123tfYJ73VB3UQWZbyG3SGbQTeCrbBWxjd3y9cW9SnF15xNDdDmheftoE9D2iM2yBFr43m84AeQzCbiyN45JGGveUprHEUBWbLGFK1sVf8w3mGKktJgwboatjScPdqBGqGpHg9RjZkPE7GT87j9Zge6"  # mediator群签名初始公钥
-``` 
+```
+
+并修改如下配置：
+
+```bash
+[MediatorPlugin]
+EnableProducing = true
+EnableStaleProduction = false
+EnableConsecutiveProduction = false
+RequiredParticipation = 0
+EnableGroupSigning = false
+```
 
 保存以上配置，然后重启gptn程序；
 
