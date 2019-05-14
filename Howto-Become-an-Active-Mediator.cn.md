@@ -8,7 +8,7 @@
 
 ### 1. 环境准备
 
-编译好gptn，并启动：
+编译好gptn[[链接]](https://github.com/palletone/go-palletone/wiki/Install-and-build)，并启动：
 
 ```bash
 $ cd ptn-work
