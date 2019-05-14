@@ -131,4 +131,3 @@ $ ./gptn attach
 ```bash
 > mediator.listActives
 ```
-
