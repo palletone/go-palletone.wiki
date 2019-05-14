@@ -3,6 +3,8 @@
 1. 成为活跃mediator；
 2. 修改配置文件，重启gptn；
 
+**注：**保证本节点为全节点运行。
+
 ### 1. 成为活跃mediator
 
 关于如何成为活跃Mediator，请参考[链接](https://github.com/palletone/go-palletone/wiki/Howto-become-an-active-mediator.cn)
