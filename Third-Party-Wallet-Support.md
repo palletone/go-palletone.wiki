@@ -75,16 +75,19 @@ type Hash [HashLength]byte
  ```
 ## PTN 地址
 相关结构体如下：
+ ```
 const (
 	AddressLength = 21 //byte[0:20] is hash160, byte[20] is AddressType
 )
 
 type Address [AddressLength]byte
-
+ ```
 得到pubKeyHash以后，使用以下算法得到地址：
+ ```
 var a Address
 addrStr := "P" + base58.CheckEncode(pubKeyHash, byte(0))
 a = BytesToAddress([]byte(addrStr))
+ ```
 
 
 ## Asset资产（通证）
