@@ -7,7 +7,7 @@
 
 ### 1. 成为活跃mediator
 
-关于如何成为活跃Mediator，请参考[链接](https://github.com/palletone/go-palletone/wiki/Howto-become-an-active-mediator.cn)
+关于如何成为活跃Mediator，请参考 [链接](https://github.com/palletone/go-palletone/wiki/Howto-become-an-active-mediator.cn)
 
 完成以上步骤之后，可在console中，通过如下命令查看自己是否在活跃mediator列表中：
 
