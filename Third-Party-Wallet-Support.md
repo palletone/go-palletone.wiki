@@ -337,16 +337,20 @@ copy(sig, sig[1:])
 sig[64] = v
 return sig, nil
 ```
-获取签名后，进而获取锁定脚本
+获取签名后，将hashtype 附加到signature的最后一个字节：
 ```
-unlock := tokenengine.GenerateP2PKHUnlockScript(signature[0:64], pubKeyBytes)
-sigScript  :=  hexutil.Encode(unlock)
+sign  =  append(sign, byte(hashType))
+```
+
+进而获取压栈脚本，并赋值给签名字段：
+
+```
+sigScript, _ := txscript.NewScriptBuilder().AddData(sign).AddData(pubKey).Script()
 input.SignatureScript = sigScript 
 ```
-其中，tokenengine.GenerateP2PKHUnlockScript 返回解锁脚本，主要代码如下：
+其中，pubKey 由私钥获取：
 ```
-unlock, _ := txscript.NewScriptBuilder().AddData(sign).AddData(pubKey).Script()
-return unlock
+pubKey := privKey.PublicKey
 ```
 完成签名字段的赋值后,进行rlp编码和转换成字符串，例如：
 
