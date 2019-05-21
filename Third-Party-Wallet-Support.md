@@ -327,16 +327,6 @@ signature, _ := crypto.Sign(hash.Bytes(), prvKey)
 ```
 其中，crypto.Sign函数使用"github.com/btcsuite/btcd/btcec"中的比特币签名算法，主要部分为：
 
-```
-sig, err := btcec.SignCompact(btcec.S256(), (*btcec.PrivateKey)(prv), hash, false)
-if err != nil {
-	return nil, err
-}
-v := sig[0] - 27
-copy(sig, sig[1:])
-sig[64] = v
-return sig, nil
-```
 获取签名后，将hashtype 附加到signature的最后一个字节：
 ```
 sign  =  append(sign, byte(hashType))
@@ -352,12 +342,15 @@ input.SignatureScript = sigScript
 ```
 pubKey := privKey.PublicKey
 ```
-完成签名字段的赋值后,进行rlp编码和转换成字符串，例如：
-
+完成签名字段的赋值后,将整个tx进行json 序列化，之后进行rlp编码和转换成字符串，例如：
 ```
-mtxbt, err := rlp.EncodeToBytes(tx)
+bytetxjson, err := json.Marshal(mtx)
 if err != nil {
-    return ptnjson.SignRawTransactionResult{}, err
+	return "", err
+}
+mtxbt, err := rlp.EncodeToBytes(bytetxjson)
+if err != nil {
+	return "", err
 }
 signedHex := hex.EncodeToString(mtxbt)
 ```
