@@ -325,7 +325,7 @@ tokenengine.CalcSignatureHash 和BTC中的定义一致，可参考。
 ```
 signature, _ := crypto.Sign(hash.Bytes(), prvKey)
 ```
-其中，crypto.Sign函数使用"github.com/btcsuite/btcd/btcec"中的比特币签名算法，主要部分为：
+其中，crypto.Sign函数使用"github.com/btcsuite/btcd/btcec"中的比特币签名算法。
 
 获取签名后，将hashtype 附加到signature的最后一个字节：
 ```
