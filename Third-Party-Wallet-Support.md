@@ -373,7 +373,8 @@ mtxHex := hex.EncodeToString(mtxbt)
 
 第二种：将整个tx进行json 序列化，之后进行rlp编码和转换成字符串，例如：
 ```
-bytetxjson, err := json.Marshal(mtx)
+txJson ,err := tx2JsonTemp(tx)
+bytetxjson, err := json.Marshal(txJson)
 if err != nil {
 	return "", err
 }
@@ -383,6 +384,7 @@ if err != nil {
 }
 signedHex := hex.EncodeToString(mtxbt)
 ```
+其中，tx2JsonTemp参考dag/modules/transcation_json.go中对应函数。
 signedHex 即为签名之后的交易字符串，之后的广播交易将使用其作为参数。
 这种编码处理后，使用wallet_sendRawTransaction 作为广播交易的方式。
 
