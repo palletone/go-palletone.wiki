@@ -317,11 +317,14 @@ if err != nil {
 hashforsign, err := tokenengine.CalcSignatureHash(mtx, tokenengine.SigHashAll, int(input.MessageIndex), int(input.OutIndex), nil)
 ```
 
-其中,mtx为transcation，input.MessageIndex 为该input 的MessageIndex，input.OutIndex为该input的OutIndex。
+其中,mtx为transcation
+input.MessageIndex 为该input 的MessageIndex
+input.OutIndex为该input的OutIndex
 tokenengine.SigHashAll 和BTC 对签名类型的定义一致，为0x1.
 tokenengine.CalcSignatureHash 和BTC中的定义一致，可参考。
 具体计算签名方式可参考palletone代码,路径为 tokenengine/internal/txscript/sign.go
-主要步骤为：
+
+注意以下几点为：
 1：拷贝交易结构体，对PaymentPayload做相应处理。其他message类型不动。
 2:计算相应的msgindex和outindex 时，签名字段不变，否则清空签名字段。
 3:对拷贝后的tx 进行rlp编码，之后对其进行crypto.Keccak256(msg) 处理，得到hash运算结果。
