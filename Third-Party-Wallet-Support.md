@@ -301,17 +301,7 @@ b903047b224d7367436f756e74223a312c22436572744964223a2230222c225061796d656e74223a
 这是对未签名交易transcation结构体转换成json后，进行的rlp编码，又转换成字符串的结果。
 
 # 三:交易签名
-钱包得到原始交易结构体后，首先进行解析。
-将字符串转换成byte数组， 再将byte数组解析到具体的transcation结构，例如：
-```
-tx := &Transaction{}
-err = json.Unmarshal([]byte(txJson), tx)
-if err != nil {
-    return "", err
-}
-```
-
-得到原始transcation后，对每一个input 计算hash.
+钱包自行构造transcation后，对每一个input 计算hash.
 
 ```
 hashforsign, err := tokenengine.CalcSignatureHash(mtx, tokenengine.SigHashAll, int(input.MessageIndex), int(input.OutIndex), nil)
