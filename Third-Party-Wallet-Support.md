@@ -329,7 +329,8 @@ tokenengine.CalcSignatureHash 和BTC中的定义一致，可参考。
 
 具体计算签名方式可参考palletone代码,路径为 tokenengine/internal/txscript/sign.go
 
-注意以下几点为：
+注意以下几点:
+
 1:拷贝交易结构体，对PaymentPayload做相应处理。其他message类型不动。
 
 2:计算相应的msgindex和outindex 时，签名字段不变，否则清空签名字段。
