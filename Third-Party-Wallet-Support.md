@@ -295,6 +295,29 @@ msg := &modules.Message{
 mtx.TxMessages = append(mtx.TxMessages, modules.NewMessage(modules.APP_ACCOUNT_UPDATE, msg))
 ```
 
+例如：
+从地址P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE发送 100 PTN 到 P12N918eQnxbWj8Yvtz33RDLn3xdCea3u85"
+手续费为1PTN，最终构造的原始交易json格式如下：
+```
+{"messages":[{"app":0,"payload":{"inputs":[{"signature_script":"dqkUp3T7EPUBwDUYveKgRMawSux/Fk+IrA==","extra":"","pre_outpoint":{"txhash":"0x2b049d7aedd25523ffb1d161c957b6cf44f82cad61a77d6036023d4334a0f888","message_index":0,"out_index":1}}],"outputs":[{"value":"10000000000","pk_script":"dqkUDveKey6q31s94CwTm2jgvSdwT5aIrA==","asset":"PTN"},{"value":"98999979600000000","pk_script":"dqkUp3T7EPUBwDUYveKgRMawSux/Fk+IrA==","asset":"PTN"}],"lock_time":0}}],"cert_id":null,"Illegal":false}
+```
+这笔交易的hash 值是
+```
+7a941d0a62568488e7eda84ae416adc65bfe9afd3a3121bc6abe76923bb45e23
+```
+私钥签名结果是：
+```
+3045022100d234dc6062ee10825a26141ee5ae570740051d6eea5eab620991deb88c87554e02203324adeb9865c15e25ec5b742918c177e529930693ee3ffccef9dfc1cccd8d20
+```
+加上签名类型是：
+```
+3045022100d234dc6062ee10825a26141ee5ae570740051d6eea5eab620991deb88c87554e02203324adeb9865c15e25ec5b742918c177e529930693ee3ffccef9dfc1cccd8d2001
+```
+加入压栈脚本结果是：
+```
+483045022100d234dc6062ee10825a26141ee5ae570740051d6eea5eab620991deb88c87554e02203324adeb9865c15e25ec5b742918c177e529930693ee3ffccef9dfc1cccd8d200121037474ba4c4d5d30e2129404a2a2af4a538f574bd34afa97f17304dced10a23649
+```
+将压栈脚本赋值给signature_script,既是签名后的交易结构体，进行序列化之后，即可广播。
 ## 2.3 交易对象的序列化
 因为Message有不同的类型，无法直接对Tx进行rlp编码，所以需要先对每条Message进行rlp编码，然后重新构造新的TxTemp对象，该对象结构如下：
 ```
@@ -307,6 +330,10 @@ type messageTemp struct {
 }
 ```
 构造好新的TxTemp后再次进行rlp编码，即可得到交易的序列化结果。
+上述交易经过rlp序列化，并且转换成16进制字符串的结果为：
+```
+f90132f9012ff9012c80b90128f90125f893f891b86b483045022100d234dc6062ee10825a26141ee5ae570740051d6eea5eab620991deb88c87554e02203324adeb9865c15e25ec5b742918c177e529930693ee3ffccef9dfc1cccd8d200121037474ba4c4d5d30e2129404a2a2af4a538f574bd34afa97f17304dced10a2364980a02b049d7aedd25523ffb1d161c957b6cf44f82cad61a77d6036023d4334a0f8888001f88df8438502540be4009976a9140ef78a7b2eaadf5b3de02c139b68e0bd27704f9688ace290400082bb0800000000000000000000009000000000000000000000000000000000f84688015fb7f4f8d434009976a914a774fb10f501c03518bde2a044c6b04aec7f164f88ace290400082bb080000000000000000000000900000000000000000000000000000000080
+```
 ## 2.4 rpc构造交易（开发用）
 创建交易可以按照上述说明，在全节点构造交易结构体。为了开发方便，
 也可以使用rpc ，向已有节点发起请求，生成交易。
