@@ -74,22 +74,42 @@ const (
 type Hash [HashLength]byte
  ```
 ## PTN 地址
-相关结构体如下：
+假设已经通过以下接口，获取到私钥：
+```
+ecdsa.GenerateKey(S256(), rand.Reader)
+```
+此方法来自："crypto/ecdsa"
+
+例如获取到的私钥为：
+hex格式： 92770582b04e776679e12e0ccb7c7dcc212fe4bc8e1fb6a8f2dc2542094b1466
+WIF格式： L28RHfCGRwKs9YPENubKc8UneVvwBvrB71kEAhTL5wo1oM6FdqG5
+压缩格式 ：037474ba4c4d5d30e2129404a2a2af4a538f574bd34afa97f17304dced10a23649
+以hex格式为例，通过以下步骤获取pubKeyHash，进而获取地址：
+privKeyBytes, _ := hex.DecodeString("92770582b04e776679e12e0ccb7c7dcc212fe4bc8e1fb6a8f2dc2542094b1466")
+privKey, _ := crypto.ToECDSA(privKeyBytes)
+pubKey := privKey.PublicKey
+pubKeyBytes := crypto.CompressPubkey(&pubKey)
+pubKeyHash := crypto.Hash160(pubKeyBytes)
+
+地址定义如下：
  ```
 const (
-	AddressLength = 21 //byte[0:20] is hash160, byte[20] is AddressType
+    AddressLength = 21 //byte[0:20] is hash160, byte[20] is AddressType
 )
-
 type Address [AddressLength]byte
  ```
+
 得到pubKeyHash以后，使用以下算法得到地址：
+
  ```
 var a Address
 addrStr := "P" + base58.CheckEncode(pubKeyHash, byte(0))
-a = BytesToAddress([]byte(addrStr))
+aByte = BytesToAddress([]byte(addrStr))
  ```
-
-
+其中，addrStr是地址的字符串格式，对应上述私钥，得到的地址为：
+```
+P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE
+```
 ## Asset资产（通证）
 其中Asset也就是我们说的Token通证，由两个16字节的Byte数组组成：
  ```
