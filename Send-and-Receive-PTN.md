@@ -1,8 +1,8 @@
 
 There are three steps to sending PTN
-1：Create a trading
-2：signature trading
-3：broadcast trading
+1：Create a Transaction
+2：sign the Transaction
+3：broadcast the signed Transaction
 Follow the steps below.
 
 # Console method call：
@@ -11,7 +11,7 @@ Parameter format: send address, receive address, quantity, handling fee. For exa
 > wallet.createRawTransaction( from, to ,amount ,fee)
 
 For example:
-> wallet.createRawTransaction("P1H4uUec5di1wCm8pKGLPxhXM6s7xVutKs9","P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd",100,10)
+> wallet.createRawTransaction("P1H4uUec5di1wCm8pKGLPxhXM6s7xVutKs9","P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd",100,1)
  
 
 After signing the wallet, the transaction is broadcast to the PTN network:
