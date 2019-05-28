@@ -98,12 +98,18 @@ WIF格式： L28RHfCGRwKs9YPENubKc8UneVvwBvrB71kEAhTL5wo1oM6FdqG5
 ```
 privKeyBytes, _ := hex.DecodeString("92770582b04e776679e12e0ccb7c7dcc212fe4bc8e1fb6a8f2dc2542094b1466")
 privKey, _ := crypto.ToECDSA(privKeyBytes)
+//获取公钥
 pubKey := privKey.PublicKey
+//获取压缩公钥
 pubKeyBytes := crypto.CompressPubkey(&pubKey)
+//Hash160的计算方式为先对公钥进行SHA-256哈希计算，然后再对结果进行RIPEMD-160哈希计算
 pubKeyHash := crypto.Hash160(pubKeyBytes)
 var aByte Address
+//使用base58对公钥hash进行编码，首字节硬编码为"P"
 addrStr := "P" + base58.CheckEncode(pubKeyHash, byte(0))
+
 aByte = BytesToAddress([]byte(addrStr))
+
 ```
 其中，addrStr是地址的字符串格式，对应上述私钥，得到的对应地址为：
 ```
