@@ -374,7 +374,7 @@ tokenengine.CalcSignatureHash 和BTC中的定义一致，可参考。
 2:计算相应的msgindex和outindex 时，签名字段不变，否则清空签名字段。
 
 3:对拷贝后的tx 进行rlp编码，之后对其进行crypto.Keccak256(msg) 处理，得到hash运算结果。
-这笔交易的hash 值是
+上述交易(从地址P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE发送 100 PTN 到 P12N918eQnxbWj8Yvtz33RDLn3xdCea3u85") 的hash 值是
 ```
 7a941d0a62568488e7eda84ae416adc65bfe9afd3a3121bc6abe76923bb45e23
 ```
