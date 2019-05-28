@@ -393,6 +393,12 @@ signature, _ := crypto.Sign(hash.Bytes(), prvKey)
 ```
 其中，crypto.Sign函数使用"github.com/btcsuite/btcd/btcec"中的比特币签名算法。
 
+为了在开发时确认签名结果是否正确，给出一个对字符串签名的实例。
+例如，用地址P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE的私钥对字符串 "abcd"进行签名，结果为：
+```
+0x3045022100f5da1a2b80bb21df106d278d4b8697f63bdd1174676cefd5c07ca66b989713350220526e2ebab082c3d7ef550fa377bfcec72139bc8204fcd593fd0a9b22702605de
+```
+
 获取签名后，将hashtype 附加到signature的最后一个字节：
 ```
 sign  =  append(sign, byte(hashType))
