@@ -369,9 +369,9 @@ tokenengine.CalcSignatureHash 和BTC中的定义一致，可参考。
 
 注意以下几点:
 
-1:拷贝交易结构体，对PaymentPayload做相应处理。其他message类型不动。
+1:拷贝交易结构体，对PaymentPayload部分字段需要做相应处理；其他message类型不做处理，保持原值。
 
-2:计算相应的msgindex和outindex 时，签名字段不变，否则清空签名字段。
+2:计算相应的msgindex和outindex时，将对应输入的UTXO的锁定脚本赋值给签名字段。
 
 3:对拷贝后的tx 进行rlp编码，之后对其进行crypto.Keccak256(msg) 处理，得到hash运算结果。
 上述交易(从地址P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE发送 100 PTN 到 P12N918eQnxbWj8Yvtz33RDLn3xdCea3u85") 的hash 值是
