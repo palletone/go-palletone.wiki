@@ -20,10 +20,6 @@ Use the POST method to send the following bodydata to the server address and por
 > {"jsonrpc":"2.0","method":"wallet_transferPTN","params":["P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE","P1KngL4CVV2aW65ybUZp9PvicrAeHGpcqXF",12,1],"id":1}
 
 
-The signature action is completed by the wallet. The wallet port function has been implemented in the unit test, so we can simulate the action of wallet signature.
-find walletapi_test.api ,TestSignHash function，Assign the contents of the result above to test. Note: the private key is also modified accordingly.
-Run the test sample to get the signed transaction string.
-
 The result looks like this
 > {
 "jsonrpc": "2.0",
