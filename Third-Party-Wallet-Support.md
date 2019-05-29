@@ -332,6 +332,14 @@ type messageTemp struct {
 }
 ```
 构造好新的TxTemp后再次进行rlp编码，即可得到交易的序列化结果。
+//RLP编码有Bug，在struct引用了空指针后，Decode会报错。所以rlp编码时将paymentpayload 类型中的 Input 扁平化处理
+type inputTemp struct {
+	SignatureScript []byte
+	Extra           []byte
+	TxHash          common.Hash // reference Utxo struct key field
+	MessageIndex    uint32      // message index in transaction
+	OutIndex        uint32
+}
 上述交易(从地址P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE发送 100 PTN 到 P12N918eQnxbWj8Yvtz33RDLn3xdCea3u85")
 经过rlp序列化，并且转换成16进制字符串的结果为：
 ```
