@@ -115,6 +115,9 @@ aByte = BytesToAddress([]byte(addrStr))
 ```
 P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE
 ```
+
+需要说明的是，PTN地址有三种，单签以P1开头，多签以P3开头，合约地址以PC开头。
+
 ## Asset资产（通证）
 其中Asset也就是我们说的Token通证，由两个16字节的Byte数组组成：
  ```
@@ -187,13 +190,15 @@ type Asset struct {
 #### 构造锁定脚本
 PTN 构造锁定脚本的方式类似与比特币，都使用类Forth脚本语言编写的脚本。
 锁定脚本是一个放在一个输出值上的“障碍”，同时它明确了今后花费这笔输出的条件。由于锁定脚本往往含有一个公钥（即比特币地址），在历史上它曾被称作一个脚本公钥代码。
-构造锁定脚本之前，会先判断地址类型。PTN目前支持三种地址类型，其和构造锁定脚本使用的函数分别为：
+构造锁定脚本之前，会先判断地址类型。PTN目前支持三种地址类型，单签，多签和合约地址，分别对应不同的构造锁定脚本的方式。
+对应关系为：
 ```
 common.PublicKeyHash        payToPubKeyHashScript(addr.Bytes())
 common.ScriptHash           payToScriptHashScript(addr.Bytes())
 common.ContractHash         payToContractHash(addr.Bytes())
 ```
-构造之后的锁定脚本，被放在output中的PkScript 字段
+具体参见tokenengine/internal/txscript/standard.go 中PayToAddrScript 函数。
+
 
 #### 构造手续费
 创建交易时，应当且必须制定交易费用，作为对出块节点的奖励。选择UTXO 时，总的输出数量，应当是包含手续费之后的数值。
