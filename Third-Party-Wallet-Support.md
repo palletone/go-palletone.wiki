@@ -566,3 +566,9 @@ RPC 请求格式为：
     ]
 }
 ```
+
+## 5:转账PRC20 资产
+参数格式为：Token资产ID (用getBalance可以查询到)，from地址，to地址，Token数量，手续费(PTN)，附加消息。地址解锁密码通过最后一个参数传输，这里举例为1
+```
+{"jsonrpc":"2.0","method":"wallet_transferToken","params":["WZY+10RS9E4O64C054ZWLRF","P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE","P1KngL4CVV2aW65ybUZp9PvicrAeHGpcqXF","5","1","hello","1"],"id":1}
+```
