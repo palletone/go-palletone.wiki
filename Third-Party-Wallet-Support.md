@@ -593,10 +593,12 @@ RPC 请求格式为：
     ]
 }
 ```
-## 6:查询是否投票
+## 7:查询是否投票
+```
 {"jsonrpc":"2.0","method":"mediator_getVoted","params":["P1HkCtq1vmAej8V3retqzUBFkvVDdSCFB9V"],"id":1}
 {
     "jsonrpc": "2.0",
     "id": 1,
     "result": []
 }
+```
