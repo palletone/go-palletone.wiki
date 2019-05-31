@@ -12,7 +12,7 @@
 完成以上步骤之后，可在console中，通过如下命令查看自己是否在活跃mediator列表中：
 
 ```bash
-> mediator.getActives()
+> mediator.listActives
 ```
 
 ### 2. 生产单元
