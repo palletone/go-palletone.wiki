@@ -82,7 +82,7 @@ $ ./gptn attach
 可在console，通过如下命令查看mediator缴纳保证金的总额：
 
 ```bash
-> mediator.checkDeposit("P1xxxx")
+> mediator.getDeposit("P1xxxx")
 ```
 
 可在console，通过如下命令查看是否在mediator列表中：
