@@ -479,7 +479,7 @@ http://123.126.106.82:8545
  ```
 广播后，将得到一个 common.Hash 字符串，为该交易的txid。如果为全0 ，则表示广播错误，否则表示广播成功。
 
-# 五:区块相关RPC接口
+# 五:相关RPC接口
 
 ## 1：查询当前区块高度
 ```json
@@ -576,4 +576,20 @@ RPC 请求格式为：
 参数格式为：Token资产ID (用getBalance可以查询到)，from地址，to地址，Token数量，手续费(PTN)，附加消息。地址解锁密码通过最后一个参数传输，这里举例为1
 ```
 {"jsonrpc":"2.0","method":"wallet_transferToken","params":["WZY+10RS9E4O64C054ZWLRF","P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE","P1KngL4CVV2aW65ybUZp9PvicrAeHGpcqXF","5","1","hello","1"],"id":1}
+```
+
+## 6:获取mediator 列表
+```
+{"jsonrpc":"2.0","method":"mediator_listAll","params":[],"id":1}
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        "P1JvSGZSZA3T7zuVzzpyovsXgeyaYbs3cG8",
+        "P1DPjugRkYX6iPWcYsGP2JC6tM6KCv6bg35",
+        "P1DYaXsLaTdKzteyx8wKnkbNfca8tyJYMLA",
+        "P1EGK87ShMDtZg2Pkib1kfCULsKy71ftPAF",
+        "P1HkCtq1vmAej8V3retqzUBFkvVDdSCFB9V"
+    ]
+}
 ```
