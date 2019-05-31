@@ -593,7 +593,19 @@ RPC 请求格式为：
     ]
 }
 ```
-## 7:查询是否投票
+## 7:查询投票结果及是否投票
+查询投票结果：
+```
+{"jsonrpc":"2.0","method":"mediator_listVoteResults","params":[""],"id":1}
+{
+  P1DPjugRkYX6iPWcYsGP2JC6tM6KCv6bg35: 0,
+  P1DYaXsLaTdKzteyx8wKnkbNfca8tyJYMLA: 0,
+  P1EGK87ShMDtZg2Pkib1kfCULsKy71ftPAF: 0,
+  P1HkCtq1vmAej8V3retqzUBFkvVDdSCFB9V: 0,
+  P1JvSGZSZA3T7zuVzzpyovsXgeyaYbs3cG8: 0
+}
+```
+查询某地址之前给那些地址投了票
 ```
 {"jsonrpc":"2.0","method":"mediator_getVoted","params":["P1HkCtq1vmAej8V3retqzUBFkvVDdSCFB9V"],"id":1}
 {
