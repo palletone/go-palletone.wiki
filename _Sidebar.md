@@ -14,7 +14,7 @@ Getting started
 * [Restoring your account](https://github.com/palletone/go-palletone/wiki/Restoring-your-account)
 * [Deposit contract](https://github.com/palletone/go-palletone/wiki/Deposit-contract)
 
-* [Howto Become an Active Mediator](https://github.com/palletone/go-palletone/wiki/Howto-Become-an-Active-Mediator.cn)
+* [Howto Become a Mediator](https://github.com/palletone/go-palletone/wiki/Howto-Become-a-Mediator.cn)
 * [Howto Run a Unit-producing Mediator](https://github.com/palletone/go-palletone/wiki/Howto-Run-a-Unit-producing-Mediator.cn)
 
 Developer Tools
