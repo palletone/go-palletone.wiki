@@ -75,6 +75,12 @@ EnableGroupSigning = false
 > mediator.listActives
 ```
 
+或者，直接查看本mediator是否活跃：
+
+```bash
+> mediator.isActive("P1xxx")
+```
+
 ### 5. 查看节点是否生产单元
 
 可在console中通过如下命令，查看mediator的相关信息：
