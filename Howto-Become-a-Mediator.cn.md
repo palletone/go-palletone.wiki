@@ -1,13 +1,12 @@
-本文档演示在palletone测试链中，如何从一个普通账户成为活跃mediator，大概需要如下4步：
+本文档演示在palletone测试链中，如何从一个普通账户成为mediator，大概需要如下4步：
 
 1. 创建一个账户，以及准备足够的测试币；
 2. 申请成为一个mediator；
 3. 缴纳成为mediator的保证金；
-4. 投票上一步创建的mediator；
 
 ### 1. 环境准备
 
-编译好gptn [链接](https://github.com/palletone/go-palletone/wiki/Install-and-build)，并启动：
+编译好 gptn [链接](https://github.com/palletone/go-palletone/wiki/Install-and-build)，并启动：
 
 ```bash
 $ cd ptn-work
@@ -85,6 +84,8 @@ $ ./gptn attach
 > mediator.getDeposit("P1xxxx")
 ```
 
+### 5. 查看是否成为 mediator
+
 可在console，通过如下命令查看是否在mediator列表中：
 
 ```bash
@@ -95,38 +96,4 @@ $ ./gptn attach
 
 ```bash
 > mediator.getInfo("P1xxxx")
-```
-
-### 5. 投票为活跃mediator
-
-在console中，可通过如下命令设置自己投票的mediator（多个，可以自己给自己投票）,：
-
-```bash
-> mediator.vote("P1xxxx", ["P1xxxx","P1xxxx"])
-```
-
-**提示：** 以上命令说明：
-* 第1个参数是账户地址（也可以是mediator）；
-* 第2个参数是mediator地址；
-
-可通过如下命令，查看指定账户已经给哪些mediator投票：
-
-```bash
-> mediator.getVoted("P1xxxx")
-```
-
-### 6. 查看是否成为活跃Mediator
-
-可通过如下命令，下一次mediator投票统计的时间：
-
-```bash
-> mediator.getNextUpdateTime()
-```
-
-一旦过了统计时间，只要mediator的得票数量，排在前n位，就能成为活跃mediator。
-
-可在console中，通过如下命令查看自己是否在活跃mediator列表中：
-
-```bash
-> mediator.listActives
 ```
