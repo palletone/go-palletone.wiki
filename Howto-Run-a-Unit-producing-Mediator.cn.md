@@ -1,18 +1,19 @@
-本文档演示，如何让一个活跃mediator生产单元，大概需要如下2步：
+本文档演示，如何让一个 mediator 生产单元，大概需要如下3步：
 
 1. 成为活跃mediator；
 2. 修改配置文件，重启gptn；
+3. 投票成为活跃 mediator；
 
 **注：** 保证本节点为全节点运行。
 
-### 1. 成为活跃mediator
+### 1. 成为 mediator
 
-关于如何成为活跃Mediator，请参考 [链接](https://github.com/palletone/go-palletone/wiki/Howto-become-an-active-mediator.cn)
+关于如何成为 Mediator，请参考 [链接](https://github.com/palletone/go-palletone/wiki/Howto-become-a-mediator.cn)
 
-完成以上步骤之后，可在console中，通过如下命令查看自己是否在活跃mediator列表中：
+完成以上步骤之后，可在console中，通过如下命令查看自己是否在 mediator 列表中：
 
 ```bash
-> mediator.listActives
+> mediator.isInList("P1xxxx")
 ```
 
 ### 2. 生产单元
@@ -40,10 +41,9 @@ EnableGroupSigning = false
 
 保存以上配置，然后重启gptn程序；
 
-
 ### 3. 投票为活跃mediator
 
-在console中，可通过如下命令设置自己投票的mediator（多个，可以自己给自己投票）,：
+在console中，可通过如下命令设置自己投票的mediator（多个，可以自己给自己投票）, **也可以拉票，让其他节点给本节点投票** ：
 
 ```bash
 > mediator.vote("P1xxxx", ["P1xxxx","P1xxxx"])
@@ -59,7 +59,7 @@ EnableGroupSigning = false
 > mediator.getVoted("P1xxxx")
 ```
 
-### 4. 查看是否成为活跃Mediator
+### 4. 查看是否成为活跃 Mediator
 
 可通过如下命令，下一次mediator投票统计的时间：
 
@@ -74,7 +74,6 @@ EnableGroupSigning = false
 ```bash
 > mediator.listActives
 ```
-
 
 ### 5. 查看节点是否生产单元
 
