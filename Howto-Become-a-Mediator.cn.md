@@ -97,3 +97,9 @@ $ ./gptn attach
 ```bash
 > mediator.getInfo("P1xxxx")
 ```
+
+也可通过查看地址是否在mediator的候选列表中：
+
+```bash
+> mediator.listAll()
+```
