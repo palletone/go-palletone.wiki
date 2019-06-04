@@ -1,6 +1,6 @@
 本文档演示，如何让一个 mediator 生产单元，大概需要如下3步：
 
-1. 成为活跃mediator；
+1. 成为 mediator；
 2. 修改配置文件，重启gptn；
 3. 投票成为活跃 mediator；
 
