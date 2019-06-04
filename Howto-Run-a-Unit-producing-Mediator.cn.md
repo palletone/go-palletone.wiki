@@ -40,11 +40,51 @@ EnableGroupSigning = false
 
 保存以上配置，然后重启gptn程序；
 
+
+### 3. 投票为活跃mediator
+
+在console中，可通过如下命令设置自己投票的mediator（多个，可以自己给自己投票）,：
+
+```bash
+> mediator.vote("P1xxxx", ["P1xxxx","P1xxxx"])
+```
+
+**提示：** 以上命令说明：
+* 第1个参数是账户地址（也可以是mediator）；
+* 第2个参数是mediator地址；
+
+可通过如下命令，查看指定账户已经给哪些mediator投票：
+
+```bash
+> mediator.getVoted("P1xxxx")
+```
+
+### 4. 查看是否成为活跃Mediator
+
+可通过如下命令，下一次mediator投票统计的时间：
+
+```bash
+> mediator.getNextUpdateTime()
+```
+
+一旦过了统计时间，只要mediator的得票数量，排在前n位，就能成为活跃mediator。
+
+可在console中，通过如下命令查看自己是否在活跃mediator列表中：
+
+```bash
+> mediator.listActives
+```
+
+
+### 5. 查看节点是否生产单元
+
 可在console中通过如下命令，查看mediator的相关信息：
 
 ```bash
 > mediator.getInfo("P1xxx")
 ```
+
+查看 mediator 的 lastConfirmedUnitNum 编号是否更新；
 
 可在gptn程序的输出日志中，查看mediator的单元生产信息：
 
