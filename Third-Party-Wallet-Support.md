@@ -299,6 +299,7 @@ msg := &modules.Message{
 		Payload: accountUpdate,
 	}
 ```
+其中APP_ACCOUNT_UPDATE 值为7
 构造PaymentPayload消息类型，可能是手续费或者其他转账交易。
 将msg附加到基础交易之后
 ```
