@@ -278,7 +278,7 @@ type ContractWriteSet struct {
 构造新的msg
 ```
 VOTED_MEDIATORS  = "VotedMediators"
-var mediators map[string "Address"]bool
+var mediators map[string]bool //例如：mediators = {"P11xxx":true, "P12xxxx":true}
 // map 元素个数最大值不能超过通过api ptn_getChainParameters 获取的配置
 // maxMediatorCount: 30   (默认值为30)
         msb, err := json.Marshal(mediators)
