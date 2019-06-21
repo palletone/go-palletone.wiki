@@ -278,10 +278,13 @@ type ContractWriteSet struct {
 构造新的msg
 ```
 VOTED_MEDIATORS  = "VotedMediators"
-msb, err := rlp.EncodeToBytes(mediators)
-if err != nil {
-	return nil, 0, err
-}
+var mediators map[string "Address"]bool
+// map 元素个数最大值不能超过通过api ptn_getChainParameters 获取的配置
+// maxMediatorCount: 30   (默认值为30)
+        msb, err := json.Marshal(mediators)
+	if err != nil {
+		return nil, 0, err
+	}
 
 writeVote := modules.ContractWriteSet{
 	false,
