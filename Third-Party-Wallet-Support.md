@@ -577,7 +577,28 @@ RPC 请求格式为：
 ```
 
 ## 5:转账PRC20 资产
-参数格式为：Token资产ID (用getBalance可以查询到)，from地址，to地址，Token数量，手续费(PTN)，附加消息。地址解锁密码通过最后一个参数传输，这里举例为1
+构造PRC20的转账transaction时，需要构造两个message，一个是ptn的message0，一个是token的message1。
+当二者任一币种余额不足时，构造交易失败。
+具体的构造方法，参考internal/ptnapi/walletapi.go 下的
+buildRawTransferTx
+核心代码如下：
+```
+        //构造转移Token的Message1
+        //从dag中查询可用的token utxo
+	utxosToken, err := SelectUtxoFromDagAndPool(dbUtxos, poolTxs, from, tokenId)
+	if err != nil {
+		return nil, nil, fmt.Errorf("Select utxo err")
+	}
+	tokenAmount := ptnjson.JsonAmt2AssetAmt(tokenAsset, amount)
+        //创建Payment，包括使用贪心算法选择UTXO
+	pay2, usedUtxo2, err := createPayment(fromAddr, toAddr, tokenAmount, 0, utxosToken)
+	if err != nil {
+		return nil, nil, err
+	}
+	tx.TxMessages = append(tx.TxMessages, modules.NewMessage(modules.APP_PAYMENT, pay2))
+
+```
+RPC 请求时，参数格式为：Token资产ID (用getBalance可以查询到)，from地址，to地址，Token数量，手续费(PTN)，附加消息。地址解锁密码通过最后一个参数传输，这里举例为1
 ```
 {"jsonrpc":"2.0","method":"wallet_transferToken","params":["WZY+10RS9E4O64C054ZWLRF","P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE","P1KngL4CVV2aW65ybUZp9PvicrAeHGpcqXF","5","1","hello","1"],"id":1}
 ```
