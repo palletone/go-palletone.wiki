@@ -281,26 +281,28 @@ VOTED_MEDIATORS  = "VotedMediators"
 var mediators map[string]bool //例如：mediators = {"P11xxx":true, "P12xxxx":true}
 // map 元素个数最大值不能超过通过api ptn_getChainParameters 获取的配置
 // maxMediatorCount: 30   (默认值为30)
-        msb, err := json.Marshal(mediators)
-	if err != nil {
-		return nil, 0, err
+
+	msb, err := json.Marshal(mediators)
+
+	writeVote := modules.AccountStateWriteSet{
+		IsDelete: false,
+		Key:      constants.VOTED_MEDIATORS,
+		Value:    msb,
 	}
 
-writeVote := modules.ContractWriteSet{
-	false,
-	VOTED_MEDIATORS,
-	msb,
-}
-accountUpdate := &modules.AccountStateUpdatePayload{
-		[]modules.ContractWriteSet{writeVote},
+	accountUpdate := &modules.AccountStateUpdatePayload{
+		WriteSet: []modules.AccountStateWriteSet{writeVote},
 	}
-msg := &modules.Message{
+
+	msg := &modules.Message{
 		App:     modules.APP_ACCOUNT_UPDATE,
 		Payload: accountUpdate,
 	}
 ```
 其中APP_ACCOUNT_UPDATE 值为7
+
 构造PaymentPayload消息类型，可能是手续费或者其他转账交易。
+
 将msg附加到基础交易之后
 ```
 mtx.TxMessages = append(mtx.TxMessages, modules.NewMessage(modules.APP_ACCOUNT_UPDATE, msg))
