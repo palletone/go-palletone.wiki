@@ -579,7 +579,9 @@ RPC 请求格式为：
 ```
 
 ## 5:转账PRC20 资产
-构造PRC20的转账transaction时，需要构造两个message，一个是ptn的message0，一个是token的message1。
+构造PRC20的转账transaction时，需要构造两个message，
+一个是ptn的message0，SUM(input)-SUM(output)用于支付转账手续费；
+一个是token的message1，SUM(input)==SUM(output)。
 当二者任一币种余额不足时，构造交易失败。
 具体的构造方法，参考internal/ptnapi/walletapi.go 下的
 buildRawTransferTx
