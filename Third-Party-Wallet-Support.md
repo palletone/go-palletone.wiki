@@ -623,7 +623,13 @@ RPC 请求时，参数格式为：Token资产ID (用getBalance可以查询到)�
 ```
 其中
 Symbol表示token简称
-TokenType表示token类型
+TokenType表示token类型  1表示PRC20   2 表示PRC721  3 表示投票   4 表示系统投票。
+Status 表示状态   0 表示正常   其他值为异常，预留
+CreateAddr  表示创建地址
+TotalSupply 表示总供应量
+SupplyAddr  表示增发地址
+AssetID 表示资产ID，+ 号后面第一位数字表示精度，1-9 表示1-9位精度，a-i 表示10-18位精度
+
 ## 6:获取mediator 列表
 ```
 {"jsonrpc":"2.0","method":"mediator_listAll","params":[],"id":1}
