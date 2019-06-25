@@ -607,6 +607,23 @@ RPC 请求时，参数格式为：Token资产ID (用getBalance可以查询到)�
 {"jsonrpc":"2.0","method":"wallet_transferToken","params":["WZY+10RS9E4O64C054ZWLRF","P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE","P1KngL4CVV2aW65ybUZp9PvicrAeHGpcqXF","5","1","hello","1"],"id":1}
 ```
 
+当构造转账交易时，可能需要获取到当前所有token 的列表，或者某一token的详细信息。可通过如下RPC接口获取：
+获取所有token信息
+```
+{"jsonrpc":"2.0","method":"wallet_getAllTokenInfo","params":[""],"id":1}
+```
+获取单一token信息
+```
+{"jsonrpc":"2.0","method":"wallet_getOneTokenInfo","params":["XBK"],"id":1}
+```
+
+需要说明的是，当获取到token的详细信息后，例如：
+```
+{\"Symbol\":\"WZ1Y\",\"TokenType\":1,\"Status\":0,\"CreateAddr\":\"P1HgK6DLFKt6bvb69LNGMX3er5irBLPUb3b\",\"TotalSupply\":10000,\"SupplyAddr\":\"P17cehjcw1vws24eW8JKny4NVTRqPf27TAV\",\"AssetID\":\"WZ1Y+2088XGP3AVAJQLEYP4O\"}"
+```
+其中
+Symbol表示token简称
+TokenType表示token类型
 ## 6:获取mediator 列表
 ```
 {"jsonrpc":"2.0","method":"mediator_listAll","params":[],"id":1}
