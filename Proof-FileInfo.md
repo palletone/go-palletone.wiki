@@ -102,6 +102,87 @@ getFileInfoByTxid
 支持文件多次上链
 
 
+## 存入存证内容和附加字段
+
+createProofOfExistenceTx使用POST 方法，
+
+参数定义
+
+> P15P5oHLjvoqMHKXjcV2joHYanTnMBDrZzG   交易发起方地址 （实际部署后将账户地址告知）
+>
+> 存证    存证内容（string）
+>
+> 附加信息  附加字段,随存证内容一同上链（string）
+>
+> A         存证的引用标识符，可根据此标识查询存证信息（string）
+>
+> 1         区块链标识（固定值）
+>
+> id：1        区块链内部标记（固定值）
+
+```json
+{"jsonrpc":"2.0","method":"wallet_createProofOfExistenceTx","params":["P15P5oHLjvoqMHKXjcV2joHYanTnMBDrZzG","存证","附加信息","A","1"],"id":1}
+```
+
+返回结果
+
+> result为 这笔交易的哈希值(transactionHash)
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xa6512e3b72fd388fe5fb656136535c5daa33ecc0641c26452e5001083d5c4d29"
+}
+```
+
+getProofOfExistencesByRef
+
+参数格式()
+
+```json
+{"jsonrpc":"2.0","method":"wallet_getProofOfExistencesByRef","params":["A"],"id":1}
+```
+
+> A         存证的引用标识符，可根据此标识查询存证信息（string）
+
+返回结果
+
+> unit_hash  区块哈希值
+>
+> tx_id  交易哈希值
+>
+> timestamp  时间戳
+>
+> main_data  主要存证内容
+>
+> extradata  附加字段
+>
+> reference  存证的引用标识符
+>
+> 备注:如果用户多次进行上链可返回每次上链区块信息内容
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        {
+            "main_data": "存证",
+            "extra_data": "附加信息",
+            "reference": "A",
+            "tx_id": "0xa6512e3b72fd388fe5fb656136535c5daa33ecc0641c26452e5001083d5c4d29",
+            "unit_hash": "0x01c4d5dd92305305ce459a432930cae511cda1f5e2b1b903a182b6a59dde67bd",
+            "timestamp": "2019-06-26T14:36:22+08:00"
+        }
+    ]
+}
+```
+
+
+
+文件多次上链返回结果
+
 
 
 
