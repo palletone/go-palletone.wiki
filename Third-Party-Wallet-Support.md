@@ -356,10 +356,12 @@ type inputTemp struct {
 ```
 f90132f9012ff9012c80b90128f90125f893f891b86b483045022100d234dc6062ee10825a26141ee5ae570740051d6eea5eab620991deb88c87554e02203324adeb9865c15e25ec5b742918c177e529930693ee3ffccef9dfc1cccd8d200121037474ba4c4d5d30e2129404a2a2af4a538f574bd34afa97f17304dced10a2364980a02b049d7aedd25523ffb1d161c957b6cf44f82cad61a77d6036023d4334a0f8888001f88df8438502540be4009976a9140ef78a7b2eaadf5b3de02c139b68e0bd27704f9688ace290400082bb0800000000000000000000009000000000000000000000000000000000f84688015fb7f4f8d434009976a914a774fb10f501c03518bde2a044c6b04aec7f164f88ace290400082bb080000000000000000000000900000000000000000000000000000000080
 ```
-## 2.4 rpc构造交易（开发用）
-创建交易可以按照上述说明，在全节点构造交易结构体。为了开发方便，
-也可以使用rpc ，向已有节点发起请求，生成交易。
-这种方法不适合用于钱包的生产环境。
+## 2.4 rpc构造交易（请注意，本接口仅限开发时使用，用于比对交易是否构造正确。）
+创建交易可以按照上述说明，在钱包端构造交易结构体。
+为了开发方便，也可以使用rpc，向已有节点发起请求，生成交易。
+（这种方法不适用于钱包的生产环境。）
+（这种方法不适用于钱包的生产环境。）
+（这种方法不适用于钱包的生产环境。）
 
 例如，通过postman ，发起以下请求：
 PTN测试网节点
@@ -488,6 +490,7 @@ http://123.126.106.82:8545
 # 五:相关RPC接口
 
 ## 1：查询当前区块高度
+【本接口可以被钱包用于生产环境】
 ```json
 {"jsonrpc":"2.0","method":"dag_headUnitNum","params":[],"id":1}
 
@@ -499,6 +502,7 @@ http://123.126.106.82:8545
 ```
 
 ## 2：根据区块高度查询交易
+【本接口可以被钱包用于生产环境】
 ```json
 {"jsonrpc":"2.0","method":"dag_getUnitByNumber","params":["207"],"id":1}
 
@@ -509,6 +513,7 @@ http://123.126.106.82:8545
 }
 ```
 ## 3：根据区块高度区间查询交易
+【本接口可以被钱包用于生产环境】
 本接口共三个参数，第一个参数表示起始区块高度，第二个参数表示结束区块高度，第三个参数表示资产类型。
 例如：
 ```
@@ -522,6 +527,7 @@ http://123.126.106.82:8545
 ```
 
 ## 4:查询地址的交易历史
+【本接口可以被钱包用于生产环境】
 首先在配置文件中使能该功能，具体位置为
 ptn-config.toml 中
 [Dag]配置项下，使能
@@ -606,13 +612,16 @@ RPC 请求时，参数格式为：Token资产ID (用getBalance可以查询到)�
 ```
 {"jsonrpc":"2.0","method":"wallet_transferToken","params":["WZY+10RS9E4O64C054ZWLRF","P1GGRyzx38osMCbuqBALq57E5W4kpejnEKE","P1KngL4CVV2aW65ybUZp9PvicrAeHGpcqXF","5","1","hello","1"],"id":1}
 ```
+【本接口wallet_transferToken不可被钱包用于生产环境】
 
 当构造转账交易时，可能需要获取到当前所有token 的列表，或者某一token的详细信息。可通过如下RPC接口获取：
 获取所有token信息
+【本接口wallet_getAllTokenInfo可以被钱包用于生产环境】
 ```
 {"jsonrpc":"2.0","method":"wallet_getAllTokenInfo","params":[""],"id":1}
 ```
 获取单一token信息
+【本接口wallet_getAllTokenInfo可以被钱包用于生产环境】
 ```
 {"jsonrpc":"2.0","method":"wallet_getOneTokenInfo","params":["XBK"],"id":1}
 ```
@@ -638,6 +647,7 @@ AssetID 表示资产ID，+ 号后面第一位数字表示精度，1-9 表示1-9�
 
 
 ## 6:获取mediator 列表
+【本接口可以被钱包用于生产环境】
 ```
 {"jsonrpc":"2.0","method":"mediator_listAll","params":[],"id":1}
 {
@@ -654,6 +664,7 @@ AssetID 表示资产ID，+ 号后面第一位数字表示精度，1-9 表示1-9�
 ```
 ## 7:查询投票结果及是否投票
 查询投票结果：
+【本接口可以被钱包用于生产环境】
 ```
 {"jsonrpc":"2.0","method":"mediator_listVoteResults","params":[""],"id":1}
 {
@@ -665,6 +676,7 @@ AssetID 表示资产ID，+ 号后面第一位数字表示精度，1-9 表示1-9�
 }
 ```
 查询某地址之前给那些地址投了票
+【本接口可以被钱包用于生产环境】
 ```
 {"jsonrpc":"2.0","method":"mediator_getVoted","params":["P1HkCtq1vmAej8V3retqzUBFkvVDdSCFB9V"],"id":1}
 {
