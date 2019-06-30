@@ -20,7 +20,7 @@ $ ./gptn
 $ ./gptn attach
 ```
 
-### 2. 账户和测试币
+### 2. 账户和ptn代币
 
 * 在console中创建账户：
 
@@ -30,7 +30,7 @@ $ ./gptn attach
 
 请牢记自己账户的密码，并保存好keystore。
 
-* 向管理员领取测试币：[Getting PTNs from PalletOne's Testnet Faucet](https://github.com/palletone/go-palletone/wiki/Getting-PTNs-from-PalletOne's-Testnet-Faucet)
+* 关于如何获取ptn代币，请咨询项目方；
 
 ### 3. 申请成为mediator
 
