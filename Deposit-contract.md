@@ -73,7 +73,7 @@ Start the./ GPTN program first，Enter the console client by issuing the command
 ## The operations that you want to be a Contract Developer node
 节点地址:P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh
 
-### 节点直接交付规定保证金数量即可进入Contract Developer节点候选列表，1 0000 0000 dao
+### 节点直接交付规定保证金数量即可进入Contract Developer节点列表，1 0000 0000 dao
 ### The node directly delivers the specified amount of margin to enter the list of Contract Developer node candidates，1 0000 0000 dao
 >contract.depositContractInvoke("P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","100000000","10",["DeveloperPayToDepositContract"])
 
@@ -81,11 +81,11 @@ Start the./ GPTN program first，Enter the console client by issuing the command
 ### Check deposit account information
 >contract.depositContractQuery(["GetNodeBalance","P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh"])
 
-### 节点查看是否在候选列表中
+### 节点查看是否在列表中
 ### The node checks to see if it is in the candidate list
->contract.depositContractQuery(["IsInDeveloperCandidateList","P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh"])
+>contract.depositContractQuery(["IsInDeveloperList","P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh"])
 
-### 节点申请退出候选列表
+### 节点申请退出列表
 ### The node requests to exit the candidate list
 >contract.depositContractInvoke("P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh","P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh","0","10",["DeveloperApplyQuit"])
 
