@@ -53,16 +53,16 @@ $ ./gptn attach
 最后，创建mediator对象， 在console中：
 
 ```bash
-> mediator.apply({applyInfo: "{公司名称:某公司，宣传网站:www.abc.com}", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx"})
+> mediator.apply({applyInfo: "某节点; www.abc.com", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx"})
 ```
 
 **提示：** 以上命令说明：
 * account：是准备成为mediator的账户地址；
 * initPubKey： mediator的群签名所需要的初始公钥；
 * node: mediator的节点的node信息，用于mediator节点互连；
-* applyInfo： 申请成为mediator，提供的一下信息，和宣传资料；
+* applyInfo： 申请成为mediator，提供的信息和宣传资料；
 
-然后告知基金会（项目方）审批，可在console中通过如下命令查看是否批准成功：
+然后告知基金会（项目方）审批，可在console中通过如下命令查看是否批准成功(optional)：
 
 ```bash
 > mediator.isApproved("P1xxxx")
@@ -78,7 +78,7 @@ $ ./gptn attach
 > mediator.payDeposit("P1xxxx", 2000)
 ```
 
-可在console，通过如下命令查看mediator缴纳保证金的总额：
+可在console，通过如下命令查看mediator缴纳保证金的总额(optional)：
 
 ```bash
 > mediator.getDeposit("P1xxxx")
@@ -92,13 +92,13 @@ $ ./gptn attach
 > mediator.isInList("P1xxxx")
 ```
 
-在console中，通过如下命令查看mediator的详细信息：
+在console中，通过如下命令查看mediator的详细信息(optional)：
 
 ```bash
 > mediator.getInfo("P1xxxx")
 ```
 
-也可通过查看地址是否在mediator的候选列表中：
+也可通过查看地址是否在mediator的候选列表中(optional)：
 
 ```bash
 > mediator.listAll()
