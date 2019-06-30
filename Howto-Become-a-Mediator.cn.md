@@ -40,7 +40,7 @@ $ ./gptn attach
 > mediator.dumpInitDKS()
 ```
 
-请牢记以上公私钥，以备后用。
+请牢记以上公私钥，以备后用，尤其是群签名私钥不要泄露给他人。
 
 * 接下来获取mediator节点的node信息，可在console通过如下命令获取：
 
@@ -48,7 +48,7 @@ $ ./gptn attach
 > admin.nodeInfo.pnode
 ```
 
-修改其中的ip地址为外网ip。
+得到 node 信息，如： "pnode://xxxxx@[::]:30303"
 
 最后，创建mediator对象， 在console中：
 
@@ -59,7 +59,7 @@ $ ./gptn attach
 **提示：** 以上命令的参数说明：
 * account：是准备成为mediator的账户地址；
 * initPubKey： mediator的群签名所需要的初始公钥；
-* node: mediator的节点的node信息，用于mediator节点互连；
+* node: mediator的节点的node信息，用于mediator节点互连。修改其中的ip地址为外网ip，例如："pnode://xxxxx@127.0.0.1:30303"；
 * applyInfo： 申请成为mediator，提供的信息和宣传资料；
 
 然后告知基金会（项目方）审批，可在console中通过如下命令查看是否批准成功(optional)：
@@ -102,4 +102,10 @@ $ ./gptn attach
 
 ```bash
 > mediator.listAll()
+```
+
+**注：**操作过程中需要解锁账户：
+
+```bash
+> personal.unlockAccount("P1xxx")
 ```
