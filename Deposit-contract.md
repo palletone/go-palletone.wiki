@@ -4,6 +4,70 @@ Mediator 、 Jury and Contract Developer Candidate's margin is operated through 
 
 Start the./ GPTN program first，Enter the console client by issuing the command./gptn attach
 
+## 想成为Mediator节点的相关操作：P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq
+
+### 节点申请加入超级节点
+contract.depositContractInvoke("P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq","P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq","0","10",["ApplyBecomeMediator","{\"applyInfo\": \"{公司名称:互链云网（北京）科技有限公司,公司邮箱:contract@palletone,key:value}\", \"account\":\"P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq\", \"initPubKey\":\"2SvBCoCHWA8Zg2Q8v2onmaTeZj6YmWLbp6mzoCZeDwiUcmuqFwd8fZXCfdmEhTodbWaSJ8T7MvjQiZkn4S9VTQnKDrEkETt84Sr58vmjVdhdXNjjzqn8j6oHzvduxGo4UjWB66wd1GFXKoz5XD8hcPDzCyGVqZLjb7wu2pkJxeG1Mt3\", \"node\":\"pnode://a18ea75c80aa99eee8e3840a62d9a3dc6c7ccfbd271d53365034009ca10d8423c6381999cf649b92b497a1f0cef3539f92fc222737faf9af7ce31dace3b360ae@127.0.0.1:30303\"}"])
+
+### 节点查看自己的信息
+mediator.getInfo("P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq")
+
+### 节点查看是否在申请列表中
+contract.depositContractQuery(["IsInBecomeList","P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq"])
+
+### 申请完后，需等待基金会的审批结果，可随时查看是否在审批同意列表中
+contract.depositContractQuery(["IsInAgreeList","P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq"])
+
+### 如果节点已经在审批同意列表中，则即可交付规定保证金数量进入超级节点候选列表，50 0000 0000 dao
+contract.depositContractInvoke("P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","5000000000","10",["MediatorPayToDepositContract"])
+
+### 查看保证金账户信息
+contract.depositContractQuery(["GetMediatorDeposit","P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq"])
+
+### 节点查看是否在候选列表中
+contract.depositContractQuery(["IsInMediatorCandidateList","P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq"])
+
+### 候选节点申请退出候选列表
+contract.depositContractInvoke("P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq","P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq","0","10",["MediatorApplyQuit"])
+
+### 节点查看是否在申请退出列表中
+contract.depositContractQuery(["IsInQuitList","P1NDwXW5pNtgCn1qgAN9Kxz3RKeP6rrz8xq"])
+
+
+## 想成为Jury节点的相关操作:P12p9Yh9EHVWWUzwtLYqj6FD9FjMn4Sjxen
+
+### 节点直接交付规定保证金数量即可进入Jury节点候选列表，10 0000 0000 dao
+contract.depositContractInvoke("P12p9Yh9EHVWWUzwtLYqj6FD9FjMn4Sjxen","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","1000000000","10",["JuryPayToDepositContract"])
+
+### 节点查看保证金账户信息
+contract.depositContractQuery(["GetNodeBalance","P12p9Yh9EHVWWUzwtLYqj6FD9FjMn4Sjxen"])
+
+### 节点查看是否在候选列表中
+contract.depositContractQuery(["IsInJuryCandidateList","P12p9Yh9EHVWWUzwtLYqj6FD9FjMn4Sjxen"])
+
+### 节点申请退出候选列表
+contract.depositContractInvoke("P12p9Yh9EHVWWUzwtLYqj6FD9FjMn4Sjxen","P12p9Yh9EHVWWUzwtLYqj6FD9FjMn4Sjxen","0","10",["JuryApplyQuit"])
+
+### 节点查看是否在申请退出列表中
+contract.depositContractQuery(["IsInQuitList","P12p9Yh9EHVWWUzwtLYqj6FD9FjMn4Sjxen"])
+
+## 想成为Contract Developer节点的相关操作:P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh
+
+### 节点直接交付规定保证金数量即可进入Jury节点候选列表，1 0000 0000 dao
+contract.depositContractInvoke("P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","100000000","10",["DeveloperPayToDepositContract"])
+
+### 节点查看保证金账户信息
+contract.depositContractQuery(["GetNodeBalance","P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh"])
+
+### 节点查看是否在候选列表中
+contract.depositContractQuery(["IsInDeveloperCandidateList","P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh"])
+
+### 节点申请退出候选列表
+contract.depositContractInvoke("P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh","P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh","0","10",["DeveloperApplyQuit"])
+
+### 节点查看是否在申请退出列表中
+contract.depositContractQuery(["IsInQuitList","P1B13A5UV1a9n5LvfzShGCrXNtH4yoiAAjh"])
+
 ### Mediator:
 To join the Mediator pool, applicants first have to submit an application, which needs to be approved by the foundation.
 Interface call:
