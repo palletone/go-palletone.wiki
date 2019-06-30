@@ -43,7 +43,24 @@ EnableGroupSigning = false
 
 ### 3. 投票为活跃mediator
 
-在console中，可通过如下命令设置自己投票的mediator（多个，可以自己给自己投票）, **也可以拉票，让其他节点给本节点投票** ：
+投票之前，需要质押相应的PTN，用作投票数量统计，可通过如下命令质押ptn：
+
+```bash
+> contract.ccinvoketx("P1xxxx","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","500000","10","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM",["PledgeDeposit"])
+```
+
+**提示：** 以上命令的参数说明：
+* 第1个参数：要质押ptn的账户地址；
+* 第3个参数：要质押ptn的数量，单位dao；
+* 第4个参数：本次操作的手续费，单位dao；
+
+可通过如下命令，查询账户质押的ptn数量(optional)：
+
+```bash
+> contract.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM",["QueryPledgeStatusByAddr","P1xxxx"])
+```
+
+在console中，可通过如下命令设置自己投票的mediator（若干个，可以自己给自己投票）, **也可以拉票，让其他节点给本节点投票** ：
 
 ```bash
 > mediator.vote("P1xxxx", ["P1xxxx","P1xxxx"])
@@ -53,7 +70,7 @@ EnableGroupSigning = false
 * 第1个参数是账户地址（也可以是mediator）；
 * 第2个参数是mediator地址；
 
-可通过如下命令，查看指定账户已经给哪些mediator投票：
+可通过如下命令，查看指定账户已经给哪些mediator投票(optional)：
 
 ```bash
 > mediator.getVoted("P1xxxx")
@@ -67,18 +84,18 @@ EnableGroupSigning = false
 > mediator.getNextUpdateTime()
 ```
 
-一旦过了统计时间，只要mediator的得票数量，排在前n位，就能成为活跃mediator。
+一旦过了换届时间，只要mediator的得票数量，排在前n位，就能成为活跃mediator。
 
-可在console中，通过如下命令查看自己是否在活跃mediator列表中：
-
-```bash
-> mediator.listActives
-```
-
-或者，直接查看本mediator是否活跃：
+可在console中，直接查看本mediator是否活跃：
 
 ```bash
 > mediator.isActive("P1xxx")
+```
+
+或者，通过如下命令查看自己是否在活跃mediator列表中(optional)：
+
+```bash
+> mediator.listActives
 ```
 
 ### 5. 查看节点是否生产单元
@@ -91,7 +108,7 @@ EnableGroupSigning = false
 
 查看 mediator 的 lastConfirmedUnitNum 编号是否更新；
 
-可在gptn程序的输出日志中，查看mediator的单元生产信息：
+也可在gptn程序的输出日志中，查看mediator的单元生产信息：
 
 ```bash
 Generated unit 6bxxdd…04xxb6 #1234 @2018-12-29 16:37:30 signed by P1xxxx
