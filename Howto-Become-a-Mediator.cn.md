@@ -56,7 +56,7 @@ $ ./gptn attach
 > mediator.apply({applyInfo: "某节点; www.abc.com", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx"})
 ```
 
-**提示：** 以上命令说明：
+**提示：** 以上命令的参数说明：
 * account：是准备成为mediator的账户地址；
 * initPubKey： mediator的群签名所需要的初始公钥；
 * node: mediator的节点的node信息，用于mediator节点互连；
@@ -70,7 +70,7 @@ $ ./gptn attach
 
 ### 4. 交付保证金
 
-申请通过后，需要交付保证金，2000PTN以上，才能正式成为mediator；
+申请通过后，需要交付保证金50PTN，才能正式成为mediator；
 
 可在console，通过如下命令交付保证金：
 
