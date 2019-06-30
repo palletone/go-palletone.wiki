@@ -75,7 +75,7 @@ $ ./gptn attach
 可在console，通过如下命令交付保证金：
 
 ```bash
-> mediator.payDeposit("P1xxxx", 2000)
+> mediator.payDeposit("P1xxxx", 50)
 ```
 
 可在console，通过如下命令查看mediator缴纳保证金的总额(optional)：
