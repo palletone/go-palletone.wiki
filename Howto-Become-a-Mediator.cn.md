@@ -104,7 +104,7 @@ $ ./gptn attach
 > mediator.listAll()
 ```
 
-**注：**操作过程中需要解锁账户：
+**注：** 操作过程中需要解锁账户：
 
 ```bash
 > personal.unlockAccount("P1xxx")
