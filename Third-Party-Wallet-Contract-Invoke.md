@@ -1,4 +1,12 @@
 ## 合约调用交易的模型
+###合约交易的结构
+    对于普通的交易，客户端只构造包含一条message的transcation包含用户解锁其UTXO的签名，HashType为All。不包含合约类型的message。
+    而对于合约交易而言，则需要构造至少包含两条message的transcation。第一条为转移token的message，后续为合约调用的message。
+    具体有多少条Msg不确定，但是在Msg0的签名时，HashType决定了客户端发现的Request有多少条Msg。用户发起Request后，可以根据这个Request算出一个RequestID，然后陪审团执行后，可能会产生Contract Token的转出，也可能产生RWSet的变化，这些Msg附加到用户发起的Request后面，构成了完整的Tx，根据该新Tx可以计算出最终的TxId。
+
+###合约执行结果的签名
+    如果合约执行结果包含了Contract内部持有的Token的转出，那么陪审团需要对该解锁脚本进行签名。
+如果合约执行结果只包含读写集RWSet，不包含Token的转移，那么需要新建一个SignMsg，该Msg就是陪审团多个成员对Request+RWSet的签名结果。
 
 ## 合约的查询
 ### 合约调用请求是否被执行的查询
