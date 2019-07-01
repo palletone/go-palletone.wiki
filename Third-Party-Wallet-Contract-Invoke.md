@@ -11,6 +11,8 @@
 
     如果合约执行结果包含了Contract内部持有的Token的转出，那么陪审团需要对该解锁脚本进行签名。如果合约执行结果只包含读写集RWSet，不包含Token的转移，那么需要新建一个SignMsg，该Msg就是陪审团多个成员对Request+RWSet的签名结果。
 
+###HashType的扩展
+如果是普通交易，仍然沿用BTC的HashType定义，该HashType<10  如果HashType>10,那么 HashType-10表示该签名对应的Msg条数。也就意味着一个Tx，最多包含245条Msg，如果多余245条，则验证不通过。
 
 ## 合约的查询
 ### 合约调用请求是否被执行的查询
