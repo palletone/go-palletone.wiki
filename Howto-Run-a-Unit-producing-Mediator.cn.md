@@ -39,7 +39,7 @@ RequiredParticipation = 0
 EnableGroupSigning = false
 ```
 
-保存以上配置，然后重启gptn程序；
+**保存以上配置，然后重启gptn程序；重启程序后，需重新启动console，连接gptn程序**
 
 ### 3. 投票为活跃mediator
 
@@ -67,8 +67,8 @@ EnableGroupSigning = false
 ```
 
 **提示：** 以上命令说明：
-* 第1个参数是账户地址（也可以是mediator）；
-* 第2个参数是mediator地址；
+* 第1个参数是账户地址（也可以是mediator），投票账户；
+* 第2个参数是mediator地址，被投的账户；
 
 可通过如下命令，查看指定账户已经给哪些mediator投票(optional)：
 
