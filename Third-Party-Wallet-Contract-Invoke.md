@@ -69,7 +69,7 @@ type ContractInvokeRequestPayload struct {
 第二个创币的message，   类型为  APP_CONTRACT_INVOKE_REQUEST
 首先创建合约message，并在创建基础交易message之后，将其附加到后面。
 合约message创建方法例如：
-    ```
+```
     msgReq := &modules.Message{
 		App: modules.APP_CONTRACT_INVOKE_REQUEST,
 		Payload: &modules.ContractInvokeRequestPayload{
@@ -78,10 +78,13 @@ type ContractInvokeRequestPayload struct {
 			Timeout:    timeout,
 		},
 	}
-    ```
+```
+
 其中args 为创币参数，建议格式为：
+```
 ["createToken", "create test description","jze","1","1000","P1EDfmkRcREb2BBdbi1g96U1VCBLvFNAMPr"]]
-依次为：方法名，token描述，token符号(全局唯一，不能超过5个字符，0-9a-z，不区分大小写)，小数最小精度(最大18)，token初始总量(最小精度)，增发地址(增发调用的地址，为空则不能增发)
+```
+参数依次为：方法名，token描述，token符号(全局唯一，不能超过5个字符，0-9a-z，不区分大小写)，小数最小精度(最大18)，token初始总量(最小精度)，增发地址(增发调用的地址，为空则不能增发)
 
 之后创建基础交易，可参考普通交易创建方式，其中参数包括 
 ：from地址，to地址，PTN数量(单位：Dao)，手续费(单位：Dao)
