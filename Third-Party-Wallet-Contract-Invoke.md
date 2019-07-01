@@ -12,7 +12,14 @@
     如果合约执行结果包含了Contract内部持有的Token的转出，那么陪审团需要对该解锁脚本进行签名。如果合约执行结果只包含读写集RWSet，不包含Token的转移，那么需要新建一个SignMsg，该Msg就是陪审团多个成员对Request+RWSet的签名结果。
 
 ###HashType的扩展
+
 如果是普通交易，仍然沿用BTC的HashType定义，该HashType<10  如果HashType>10,那么 HashType-10表示该签名对应的Msg条数。也就意味着一个Tx，最多包含245条Msg，如果多余245条，则验证不通过。
+
+###合约的ID以及初始化
+
+对于系统合约，我们写死了每个系统合约的ID。合约ID（合约地址）是一个20字节的byte数组，以保证金为例，我们规定0x1为保证金合约的地址，转换为字符串为：
+PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM
+对于用户合约，用户发起了部署合约的请求（ContractDeployRequest），截取该RequestID的后20位作为ContractId。Mediator在收到合约部署请求CDR后，会分配陪审团，并将陪审团成员的公钥，满足签名的数量等记入StateDB。陪审员在收到区块信息，得知自己是某合约的陪审团成员时，会创建合约容器实例，并调用Init函数，产生RWSet，产生新的Tx。
 
 ## 合约的查询
 ### 合约调用请求是否被执行的查询
