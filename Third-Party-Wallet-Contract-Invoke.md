@@ -5,8 +5,13 @@
 而对于合约交易而言，则需要构造至少包含两条message的transcation。
 * 第一条为转移PTN的PaymentPayload message，
 * 第二条（最后一条）为合约调用的ContractInvokeRequestPayload message。
+
 一般的合约调用就2条Message，但是如果要转移自定义Token到合约时，则需要3条Message，甚至更多，总之保证ContractInvokeRequestPayload是最后一条。
 ```
+type Message struct {
+	App     byte   //(APP_CONTRACT_INVOKE_REQUEST = 102)
+	Payload []byte //ContractInvokeRequestPayload对象RLP序列化后的结果
+}
 type ContractInvokeRequestPayload struct {
 	ContractId []byte    // 合约ID，20字节
 	Args       [][]byte // 要调用的合约函数名和参数列表，第0个是函数名，后面的都是传入该函数的参数，无论函数名还是参数，本质上都是string的数组
@@ -27,10 +32,10 @@ type ContractInvokeRequestPayload struct {
 
 ```
 {
-"jsonrpc":"2.0",
-"method":"dag_getTxHashByReqId",
-"params":["APP计算出的RequestID"],
-"id":1
+    "jsonrpc":"2.0",
+    "method":"dag_getTxHashByReqId",
+    "params":["APP计算出的RequestID"],
+    "id":1
 }
 ```
 如果返回结果形如：
@@ -112,9 +117,14 @@ contract.ccinvoketx("P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1AhinG2L56otnRAaUn68
 ### 查询我的质押状态
 调用gptn提供的API：
 ```
-{"jsonrpc":"2.0","method":"contract_ccquery","params":[
+{
+    "jsonrpc":"2.0",
+    "method":"contract_ccquery",
+    "params":[
 	"PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM",["QueryPledgeStatusByAddr","P1XXX你要查询的地址"],0
-],"id":1}
+    ],
+    "id":1
+}
 ```
 返回结果如下：
 ```
@@ -128,6 +138,7 @@ contract.ccinvoketx("P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1AhinG2L56otnRAaUn68
 ### 质押提币
 * Message0为自己转给自己PTN，Input-Output为手续费,
 * Message1中调用合约PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM，函数名为“PledgeWithdraw”，参数1个，为提币金额（Dao）的字符串。
+
 如果用户希望提取全部的质押PTN和分红，那么提币金额为：“all”，如果不是全部提取，则是具体的金额（Dao）的数字字符串。
 ## 投票合约
 ### 发起新投票
