@@ -17,9 +17,11 @@
 
 ###合约的ID以及初始化
 
-    对于系统合约，我们写死了每个系统合约的ID。合约ID（合约地址）是一个20字节的byte数组，以保证金为例，我们规定0x1为保证金合约的地址，转换为字符串为：   
-PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM  
-对于用户合约，用户发起了部署合约的请求（ContractDeployRequest），截取该RequestID的后20位作为ContractId。   Mediator在收到合约部署请求CDR后，会分配陪审团，并将陪审团成员的公钥，满足签名的数量等记入StateDB。   陪审员在收到区块信息，得知自己是某合约的陪审团成员时，会创建合约容器实例，并调用Init函数，产生RWSet，产生新的Tx。
+    对于系统合约，我们写死了每个系统合约的ID。合约ID（合约地址）是一个20字节的byte数组，以保证金为例，我们规定0x1为保证金合约的地址，转换为字符串为：PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM 
+
+    对于用户合约，用户发起了部署合约的请求（ContractDeployRequest），截取该RequestID的后20位作为ContractId。   Mediator在收到合约部署请求CDR后，会分配陪审团，并将陪审团成员的公钥，满足签名的数量等记入StateDB。
+
+    陪审员在收到区块信息，得知自己是某合约的陪审团成员时，会创建合约容器实例，并调用Init函数，产生RWSet，产生新的Tx。
 
 ###合约的锁定与解锁脚本
 
