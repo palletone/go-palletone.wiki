@@ -33,7 +33,7 @@
 
     当遇到OP_JURY_REDEEM_EQUAL时，
     如果是用户合约：合约地址和Version出栈，然后查询StateDB，根据合约ID和RedeemVersion，找到对应的陪审团公钥列表和需要多少个签名，从而构造出Jury的RedeemScript，然后判断查询出的Redeem和解锁脚本中的Redeem是否相同。
-如果是系统合约：合约地址和Version出栈，直接返还True。
+    如果是系统合约：合约地址和Version出栈，直接返还True。
 
 
 ## 合约的查询
