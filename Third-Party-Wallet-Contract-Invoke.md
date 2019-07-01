@@ -25,14 +25,14 @@
 
 ###合约的锁定与解锁脚本
 
-锁定脚本
-扩展OP_CODE，增加OP_JURY_REDEEM_EQUAL，则锁定脚本为：20字节合约地址+OP_JURY_REDEEM_EQUAL
+    锁定脚本
+    扩展OP_CODE，增加OP_JURY_REDEEM_EQUAL，则锁定脚本为：20字节合约地址+OP_JURY_REDEEM_EQUAL
 
-解锁脚本
-解锁脚本为：Sig1，Sig2，Sig3，（3 ，PK1，PK2，PK3，PK4，4，CHECKMULTISIG），RedeemVersion
+    解锁脚本
+    解锁脚本为：Sig1，Sig2，Sig3，（3 ，PK1，PK2，PK3，PK4，4，CHECKMULTISIG），RedeemVersion
 
-当遇到OP_JURY_REDEEM_EQUAL时，
-如果是用户合约：合约地址和Version出栈，然后查询StateDB，根据合约ID和RedeemVersion，找到对应的陪审团公钥列表和需要多少个签名，从而构造出Jury的RedeemScript，然后判断查询出的Redeem和解锁脚本中的Redeem是否相同。
+    当遇到OP_JURY_REDEEM_EQUAL时，
+    如果是用户合约：合约地址和Version出栈，然后查询StateDB，根据合约ID和RedeemVersion，找到对应的陪审团公钥列表和需要多少个签名，从而构造出Jury的RedeemScript，然后判断查询出的Redeem和解锁脚本中的Redeem是否相同。
 如果是系统合约：合约地址和Version出栈，直接返还True。
 
 
