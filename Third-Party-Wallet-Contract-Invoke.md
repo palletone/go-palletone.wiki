@@ -94,6 +94,11 @@ contract.ccinvoketx("P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1AhinG2L56otnRAaUn68
 ```
 
 ### 同质化通证的增发
+增发和初始化发行都是调用相同的合约，转移token的部分完全一致，需要from地址，to地址，PTN数量(单位：Dao)，手续费(单位：Dao)。区别在于调用合约时的方法名不同，增发使用的是supplyToken，后跟参数为：
+方法名(supplyToken)，token符号(全局唯一)，增发数量
+```
+["supplyToken", "zxl","1000"]
+```
 ### 同质化通证的增发权转移
 ## PRC721合约
 ### 非同质化通证创币
