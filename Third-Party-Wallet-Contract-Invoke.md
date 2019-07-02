@@ -118,6 +118,28 @@ type ContractInvokeRequestPayload struct {
 ```
 ## PRC721合约
 ### 非同质化通证创币
+  非同质化通证创币合约地址为: PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq
+  创币合约涉及到的参数为：
+  from地址，to地址，PTN数量(Dao)，手续费(Dao)，合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq)，方法名(createToken)，token名字，token符号(全局唯一，不能超过5个字符，0-9a-z，不区分大小写)，token类型(1:Seqence,2:UDID,3:Custom,4:Ascii)，token初始总量(最大1000，不够请进行增发调用)，token信息(格式说明详见下述)，增发地址(为空：都可以增发，不为空：仅增发地址可以增发) 
+
+  建议参数组织顺序为：
+ "from地址","to地址","PTN数量(Dao)","手续费(Dao)","合约IDPCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["方法名","token描述"， "token名字","token符号","token类型","token初始总量","token信息","增发地址"]
+  例如：    "P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["createToken", "zxl test description","cat1","1","5","[{\"TokenID\":\"\",\"MetaData\":\"metadata1\"},{\"TokenID\":\"\",\"MetaData\":\"metadata2\"},{\"TokenID\":\"\",\"MetaData\":\"metadata3\"},{\"TokenID\":\"\",\"MetaData\":\"metadata4\"},{\"TokenID\":\"\",\"MetaData\":\"metadata5\"}]","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS"]
+
+其中token信息格式为Json格式字符串，形如：
+[{\"TokenID\":\"tokenIDHex1\",\"MetaData\":\"metadata1\"},...]
+
+token类型目前支持4种，
+1类型 表示token ID从1顺序递增，
+2类型表示token ID随机产生UDID，
+3类型由用户自定义(十六进制展示)，
+4类型Ascii码字符串(相对于3类型，展示友好)；
+
+tokenID(i)代表用户输入的一系列的token信息。
+其中，TokenID对应tokenID，1类型、23类型填空即可，3类型的格式为长度32的十六进制字符串，4类型的格式为长度为16的字符串，MetaData对应token的详细信息，例如，[{\"TokenID\":\"00000000000000000000000000000001\",\"MetaData\":\"metadata1\"}，{\"TokenID\":\"00000000000000000000000000000002\",\"MetaData\":\"metadata2\"}] 
+表示用户输入的2个tokenID和对应的MetaData。
+  
+  
 ### 非同质化通证的增发
 ### 非同质化通证的增发权转移
 ## 质押挖矿合约
