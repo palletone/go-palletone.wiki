@@ -259,7 +259,9 @@ from地址，to地址，销毁地址(必须填这个地址，其他无效 P11111
 涉及到的参数为
 合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd)，方法名(getVoteResult)，Token资产ID(用getBalance可以看到)
 RPC调用方式为：
+```
 {"jsonrpc":"2.0","method":"contract_ccquery","params":["PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd",["getVoteResult", "VOTE+02T2AE41XCGGL70XTM3"]],"id":1}
+```
 
 
 ### 查看我的投票历史记录
