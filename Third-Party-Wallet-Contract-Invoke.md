@@ -245,6 +245,13 @@ from地址(必须为创币调用中的增发地址，如果已转移过增发权
 如果用户希望提取全部的质押PTN和分红，那么提币金额为：“all”，如果不是全部提取，则是具体的金额（Dao）的数字字符串。
 ## 投票合约
 ### 发起新投票
+投票所涉及的参数列表为：
+from地址，to地址，销毁地址(必须填这个地址，其他无效 P1111111111111111111114oLvT2 )，PTN数量(Dao)，手续费(Dao)，Token资产ID(用getBalance可以看到)，投票数量(必须和投票请求数量一致)，合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，方法名(support)，投票请求(格式说明详见下述)
+例如：
+```
+("P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3","P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3","P1111111111111111111114oLvT2","100","1","VOTE+02T2AE41XCGGL70XTM3","2","PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd",["support", "[{\"TopicIndex\":1,\"SelectIndexs\":[1,2]},{\"TopicIndex\":2,\"SelectIndexs\":[1,2]}]"])
+```
+
 ### 参与投票
 ### 查看投票结果
 ### 查看我的投票历史记录
