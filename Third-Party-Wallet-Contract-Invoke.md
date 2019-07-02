@@ -93,9 +93,9 @@ type ContractInvokeRequestPayload struct {
 
 之后创建基础交易，可参考普通交易创建方式，其中参数包括 
 ：from地址，to地址，PTN数量(单位：Dao)，手续费(单位：Dao)
-建议的合约创币参数格式为：
+整体的来讲，建议的合约创币参数格式为：
 ```
-contract.ccinvoketx("P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","1000","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["createToken", "create  description","zxl","1","1000","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ"])
+"P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","1000","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["createToken", "create  description","zxl","1","1000","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ"]
 ```
 
 ### 同质化通证的增发
