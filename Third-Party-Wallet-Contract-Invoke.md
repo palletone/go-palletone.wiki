@@ -131,7 +131,10 @@ type ContractInvokeRequestPayload struct {
 ```
 "P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["createToken", "zxl test description","cat1","1","5","[{\"TokenID\":\"\",\"MetaData\":\"metadata1\"},{\"TokenID\":\"\",\"MetaData\":\"metadata2\"},{\"TokenID\":\"\",\"MetaData\":\"metadata3\"},{\"TokenID\":\"\",\"MetaData\":\"metadata4\"},{\"TokenID\":\"\",\"MetaData\":\"metadata5\"}]","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS"]
 ```
-其中token信息格式为Json格式字符串，形如：
+其中token信息格式为Json格式字符串
+
+形如：
+
 ```
 [{\"TokenID\":\"tokenIDHex1\",\"MetaData\":\"metadata1\"},...]
 ```
@@ -147,7 +150,10 @@ token类型目前支持4种
 4类型Ascii码字符串(相对于3类型，展示更友好)
 
 tokenID(i)代表用户输入的一系列的token信息。
-其中，TokenID对应tokenID，1类型、23类型填空即可，3类型的格式为长度32的十六进制字符串，4类型的格式为长度为16的字符串，MetaData对应token的详细信息，例如：
+其中，TokenID对应tokenID，1类型、23类型填空即可，3类型的格式为长度32的十六进制字符串，4类型的格式为长度为16的字符串，MetaData对应token的详细信息。
+
+例如：
+
 ```
 [{\"TokenID\":\"00000000000000000000000000000001\",\"MetaData\":\"metadata1\"}，{\"TokenID\":\"00000000000000000000000000000002\",\"MetaData\":\"metadata2\"}] 
 ```
@@ -158,6 +164,7 @@ tokenID(i)代表用户输入的一系列的token信息。
 ### 非同质化通证的增发
    
    参数列表为: from地址(根据创币调用中的增发地址判断，为空：都可以增发，不为空：仅增发地址可以增发；如果已转移过增发权，则是转移后的增发地址)，to地址，PTN数量(Dao)，手续费(Dao)，合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq)，方法名(supplyToken)，token符号(全局唯一)，增发数量(最大1000)，token信息(格式说明详见下述)
+
 例如：
 ```
 "P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["supplyToken", "cat1","5","[{\"TokenID\":\"\",\"MetaData\":\"metadata6\"},{\"TokenID\":\"\",\"MetaData\":\"metadata7\"},{\"TokenID\":\"\",\"MetaData\":\"metadata8\"},{\"TokenID\":\"\",\"MetaData\":\"metadata9\"},{\"TokenID\":\"\",\"MetaData\":\"metadata10\"}]"]
@@ -167,7 +174,10 @@ tokenID(i)代表用户输入的一系列的token信息。
 ```
 [{\"TokenID\":\"tokenIDHex1\",\"MetaData\":\"metadata1\"}
 ```
-tokenID(i)代表用户输入的一系列的token信息，其中，TokenID对应tokenID，1类型、23类型填空即可，3类型的格式为长度32的十六进制字符串，4类型的格式为长度为16的字符串，MetaData对应token的详细信息，例如，
+
+tokenID(i)代表用户输入的一系列的token信息，其中，TokenID对应tokenID，1类型、23类型填空即可，3类型的格式为长度32的十六进制字符串，4类型的格式为长度为16的字符串，MetaData对应token的详细信息。
+
+例如，
 ```
 [{\"TokenID\":\"00000000000000000000000000000001\",\"MetaData\":\"metadata1\"},{\"TokenID\":\"00000000000000000000000000000002\",\"MetaData\":\"metadata2\"}]
 ```
