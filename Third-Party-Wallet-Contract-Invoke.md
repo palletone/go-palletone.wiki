@@ -93,9 +93,14 @@ type ContractInvokeRequestPayload struct {
 
 之后创建基础交易，可参考普通交易创建方式，其中参数包括 
 ：from地址，to地址，PTN数量(单位：Dao)，手续费(单位：Dao)
+
 整体的来讲，建议的合约创币参数格式为：
 ```
-"P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","1000","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["createToken", "create  description","zxl","1","1000","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ"]
+"from address","to address","PTN amount","fee","合约地址（固定）"，[合约参数"方法名称"，"合约描述"，"PRC20资产名称","小数最小精度"，"初始资产总量"，"增发地址"]
+
+例如：
+
+"P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1EDfmkRcREb2BBdbi1g96U1VCBLvFNAMPr","1000","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["createToken", "create  description","zxl","1","1000","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ"]
 ```
 
 ### 同质化通证的增发
