@@ -156,7 +156,32 @@ tokenID(i)代表用户输入的一系列的token信息。
   
   
 ### 非同质化通证的增发
+   
+   参数列表为: from地址(根据创币调用中的增发地址判断，为空：都可以增发，不为空：仅增发地址可以增发；如果已转移过增发权，则是转移后的增发地址)，to地址，PTN数量(Dao)，手续费(Dao)，合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq)，方法名(supplyToken)，token符号(全局唯一)，增发数量(最大1000)，token信息(格式说明详见下述)
+例如：
+```
+"P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["supplyToken", "cat1","5","[{\"TokenID\":\"\",\"MetaData\":\"metadata6\"},{\"TokenID\":\"\",\"MetaData\":\"metadata7\"},{\"TokenID\":\"\",\"MetaData\":\"metadata8\"},{\"TokenID\":\"\",\"MetaData\":\"metadata9\"},{\"TokenID\":\"\",\"MetaData\":\"metadata10\"}]"]
+```
+
+其中， token信息格式为Json格式字符串，
+```
+[{\"TokenID\":\"tokenIDHex1\",\"MetaData\":\"metadata1\"}
+```
+tokenID(i)代表用户输入的一系列的token信息，其中，TokenID对应tokenID，1类型、23类型填空即可，3类型的格式为长度32的十六进制字符串，4类型的格式为长度为16的字符串，MetaData对应token的详细信息，例如，
+```
+[{\"TokenID\":\"00000000000000000000000000000001\",\"MetaData\":\"metadata1\"},{\"TokenID\":\"00000000000000000000000000000002\",\"MetaData\":\"metadata2\"}]
+```
+表示用户输入的2个tokenID和对应的MetaData；
+
 ### 非同质化通证的增发权转移
+转移增发权参数列表为：
+from地址(必须为创币调用中的增发地址，如果已转移过增发权，则是转移后的增发地址，其他地址不能增发)，to地址，PTN数量(单位：Dao)，手续费(单位：Dao)，合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，方法名(changeSupplyAddr)，token符号(全局唯一)，新的增发地址
+建议的参数组织格式为：
+"from地址","to地址","PTN数量（Dao)","手续费(单位：Dao)","合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)",["方法名(changeSupplyAddr)", "token符号","新的增发地址"]
+例如：
+```
+"P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","P1FhYmcn3fgMuqLb8S2z4kavnAJcJXVstic","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["changeSupplyAddr", "zxl","P1JZE3fNzG4jG7bh1iAc7mTHmfM7xpQCd5D"]
+```
 ## 质押挖矿合约
 质押挖矿合约地址为：PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM，对应Hex为：0x0000000000000000000000000000000000000001
 ### 质押PTN
