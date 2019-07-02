@@ -95,11 +95,11 @@ type ContractInvokeRequestPayload struct {
 ：from地址，to地址，PTN数量(单位：Dao)，手续费(单位：Dao)
 
 整体的来讲，建议的合约创币参数格式为：
-```
 "from address","to address","PTN amount","fee","合约地址（固定）"，[合约参数"方法名称"，"合约描述"，"PRC20资产名称","小数最小精度"，"初始资产总量"，"增发地址"]
 
-例如：
 
+例如：
+```
 "P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1EDfmkRcREb2BBdbi1g96U1VCBLvFNAMPr","1000","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["createToken", "create  description","zxl","1","1000","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ"]
 ```
 
@@ -124,8 +124,10 @@ type ContractInvokeRequestPayload struct {
 
   建议参数组织顺序为：
  "from地址","to地址","PTN数量(Dao)","手续费(Dao)","合约IDPCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["方法名","token描述"， "token名字","token符号","token类型","token初始总量","token信息","增发地址"]
-  例如：    "P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["createToken", "zxl test description","cat1","1","5","[{\"TokenID\":\"\",\"MetaData\":\"metadata1\"},{\"TokenID\":\"\",\"MetaData\":\"metadata2\"},{\"TokenID\":\"\",\"MetaData\":\"metadata3\"},{\"TokenID\":\"\",\"MetaData\":\"metadata4\"},{\"TokenID\":\"\",\"MetaData\":\"metadata5\"}]","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS"]
-
+  例如：    
+```
+"P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["createToken", "zxl test description","cat1","1","5","[{\"TokenID\":\"\",\"MetaData\":\"metadata1\"},{\"TokenID\":\"\",\"MetaData\":\"metadata2\"},{\"TokenID\":\"\",\"MetaData\":\"metadata3\"},{\"TokenID\":\"\",\"MetaData\":\"metadata4\"},{\"TokenID\":\"\",\"MetaData\":\"metadata5\"}]","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS"]
+```
 其中token信息格式为Json格式字符串，形如：
 [{\"TokenID\":\"tokenIDHex1\",\"MetaData\":\"metadata1\"},...]
 
