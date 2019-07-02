@@ -110,6 +110,9 @@ type ContractInvokeRequestPayload struct {
 ["supplyToken", "zxl","1000"]
 ```
 ### 同质化通证的增发权转移
+增发权转移和初始化发行都是调用相同的合约，转移token的部分完全一致，需要from地址，to地址，PTN数量(单位：Dao)，手续费(单位：Dao)。区别在于调用合约时的方法名不同，增发权转移使用的是changeSupplyAddr，后跟参数为：
+方法名(supplyToken)，token符号(全局唯一)，增发数量
+["changeSupplyAddr", "zxl","P1JZE3fNzG4jG7bh1iAc7mTHmfM7xpQCd5D"]
 ## PRC721合约
 ### 非同质化通证创币
 ### 非同质化通证的增发
