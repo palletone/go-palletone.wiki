@@ -132,7 +132,9 @@ type ContractInvokeRequestPayload struct {
 "P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["createToken", "zxl test description","cat1","1","5","[{\"TokenID\":\"\",\"MetaData\":\"metadata1\"},{\"TokenID\":\"\",\"MetaData\":\"metadata2\"},{\"TokenID\":\"\",\"MetaData\":\"metadata3\"},{\"TokenID\":\"\",\"MetaData\":\"metadata4\"},{\"TokenID\":\"\",\"MetaData\":\"metadata5\"}]","P16XD13zpqZdafLR7zmEh4HXHCyMborSNeS"]
 ```
 其中token信息格式为Json格式字符串，形如：
+```
 [{\"TokenID\":\"tokenIDHex1\",\"MetaData\":\"metadata1\"},...]
+```
 
 token类型目前支持4种
 
@@ -146,8 +148,9 @@ token类型目前支持4种
 
 tokenID(i)代表用户输入的一系列的token信息。
 其中，TokenID对应tokenID，1类型、23类型填空即可，3类型的格式为长度32的十六进制字符串，4类型的格式为长度为16的字符串，MetaData对应token的详细信息，例如：
-
+```
 [{\"TokenID\":\"00000000000000000000000000000001\",\"MetaData\":\"metadata1\"}，{\"TokenID\":\"00000000000000000000000000000002\",\"MetaData\":\"metadata2\"}] 
+```
 
 表示用户输入的2个tokenID和对应的MetaData。
   
