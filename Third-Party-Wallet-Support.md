@@ -583,8 +583,17 @@ RPC 请求格式为：
     ]
 }
 ```
+## 5:根据交易hash查询交易
+根据交易hash查询具体的交易内容
+```
+{"jsonrpc":"2.0","method":"dag_getTxByHash","params":["0x4b6c6e9d9df89e4dc4d2be210b7d5660fd79b6ac4494861990e013d9230676d9"],"id":1}
 
-## 5:转账PRC20 资产
+结果形如：
+"{\"item\":\"transaction_info\",\"info\":{\"tx_hash\":\"0x4b6c6e9d9df89e4dc4d2be210b7d5660fd79b6ac4494861990e013d9230676d9\",\"tx_size\":313,\"payment\":[{\"inputs\":[{\"txid\":\"0xe7ad53e2f339e89e451c0c15bb6751cf7f0feaefbbb1ea34d3a806e464f2842a\",\"message_index\":0,\"out_index\":1,\"unlock_script\":\"3045022100b9087d7e4027bd86c5fb8b8ebb9542d887e35ca2d0bd384193b5701cf8af5d7102207c61586b51c819b5213cd8e60317060a0f5b58835472768a7c370503e4d2ca9601 03cf6ee3ea1f218e3d0ea95e3df2ba1ba9043899e066812c7c1cfd1829bc67f27a\",\"from_address\":\"P1EDfmkRcREb2BBdbi1g96U1VCBLvFNAMPr\"}],\"outputs\":[{\"amount\":300000000000000,\"asset\":\"PTN\",\"to_address\":\"P15f3pTULyrteHLWYtfHRbaWPtuXF1yZWXY\",\"lock_script\":\"OP_DUP OP_HASH160 3312a98690f7c603d5740f8be95447b5689a4405 OP_EQUALVERIFY OP_CHECKSIG\"},{\"amount\":98596999199997998,\"asset\":\"PTN\",\"to_address\":\"P1EDfmkRcREb2BBdbi1g96U1VCBLvFNAMPr\",\"lock_script\":\"OP_DUP OP_HASH160 90fefdd7bf6400dd70666341ff09ad789281a5e2 OP_EQUALVERIFY OP_CHECKSIG\"}],\"locktime\":0,\"number\":0}],\"fee\":100000000,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":null,\"contract_stop\":null,\"signature\":null,\"install_request\":null,\"deploy_request\":null,\"invoke_request\":null,\"stop_request\":null,\"unit_hash\":\"0x69db629bc509132a715574c9aa260533433b899265f4af21a5359de805c4cf0b\",\"unit_height\":239201,\"timestamp\":\"2019-07-08T16:14:21+08:00\",\"tx_index\":1},\"hex\":\"\"}"
+```
+其中列出了交易的发送地址和接收地址
+
+## 6:转账PRC20 资产
 构造PRC20的转账transaction时，需要构造两个message，
 一个是ptn的message0，SUM(input)-SUM(output)用于支付转账手续费；
 一个是token的message1，SUM(input)==SUM(output)。
@@ -646,7 +655,7 @@ SupplyAddr  表示增发地址
 AssetID 表示资产ID，+ 号后面第一位数字表示精度，1-9 表示1-9位精度，a-i 表示10-18位精度
 
 
-## 6:获取mediator 列表
+## 7:获取mediator 列表
 【本接口可以被钱包用于生产环境】
 ```
 {"jsonrpc":"2.0","method":"mediator_listAll","params":[],"id":1}
@@ -662,7 +671,7 @@ AssetID 表示资产ID，+ 号后面第一位数字表示精度，1-9 表示1-9�
     ]
 }
 ```
-## 7:查询投票结果及是否投票
+## 8:查询投票结果及是否投票
 查询投票结果：
 【本接口可以被钱包用于生产环境】
 ```
