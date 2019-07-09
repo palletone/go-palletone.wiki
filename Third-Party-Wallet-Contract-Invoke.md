@@ -262,7 +262,9 @@ RPC调用方式为：
 ```
 {"jsonrpc":"2.0","method":"contract_ccquery","params":["PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd",["getVoteResult", "VOTE+02T2AE41XCGGL70XTM3"]],"id":1}
 ```
-
-
+### 查看下一次换届时间
+```
+{"jsonrpc":"2.0","method":"mediator_getNextUpdateTime","params":[""],"id":1}
+```
 ### 查看我的投票历史记录
 ## 代币转网合约
