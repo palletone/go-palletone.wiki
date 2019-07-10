@@ -140,9 +140,12 @@ type ContractInvokeRequestPayload  struct {
 
 增发和初始化发行都是调用相同的合约，转移token的部分完全一致，需要from地址，to地址，PTN数量(单位：Dao)，手续费(单位：Dao)
 
-```json
-"P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1EDfmkRcREb2BBdbi1g96U1VCBLvFNAMPr","1000","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["supplyToken", "zxl","1000"]
-```
+{
+"jsonrpc":"2.0",
+"method":"contract_ccinvoketxPass",
+"params":["P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","10","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["createToken", "lk test description","dog4","1","1000","P1CNcSt9D2XiuL33T14hA8Ux4xkBPWaFEv8"], "1", 120, ""],
+"id":1
+}
 
 > supplyToken           方法名(调用合约时的方法名不同)
 >
