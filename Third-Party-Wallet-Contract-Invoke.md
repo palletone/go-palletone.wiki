@@ -125,7 +125,7 @@ type ContractInvokeRequestPayload struct {
   from地址，to地址，PTN数量(Dao)，手续费(Dao)，合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq)，方法名(createToken)，token名字，token符号(全局唯一，不能超过5个字符，0-9a-z，不区分大小写)，token类型(1:Seqence,2:UDID,3:Custom,4:Ascii)，token初始总量(最大1000，不够请进行增发调用)，token信息(格式说明详见下述)，增发地址(为空：都可以增发，不为空：仅增发地址可以增发) 
 
   建议参数组织顺序为：
-  "from地址","to地址","PTN数量(Dao)","手续费(Dao)","合约IDPCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["方法名","token描述"， "token名字","token符号","token类型","token初始总量","token信息","增发地址"]
+  "from地址","to地址","PTN数量(Dao)","手续费(Dao)","合约IDPCGTta3M4t3yXu8uRgkKvaWd2d8DRijspoq",["方法名","token描述"， "token符号","token类型","token初始总量","token信息","增发地址"]
   
   例如：    
 ```
