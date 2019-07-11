@@ -361,25 +361,6 @@ tokenID(i)代表用户输入的一系列的token信息，其中，TokenID对应t
 
 ## 质押挖矿合约
 
-质押挖矿前需要解锁账户，才能质押PTN
-
-### 解锁PTN
-
-```json
-{
-"jsonrpc":"2.0",
-"method":"personal_unlockAccount",
-"params":["P1CNcSt9D2XiuL33T14hA8Ux4xkBPWaFEv8","1",600000000],
-	"id":1
-}
-```
-
-> 解锁地址  P1CNcSt9D2XiuL33T14hA8Ux4xkBPWaFEv8
->
-> 密码          1
->
-> 解锁时间    600000000
-
 ### 质押PTN
 
 ```json
@@ -538,11 +519,7 @@ Token转账：Token资产ID(用getBalance可以看到)，from地址，to地址�
 {"jsonrpc":"2.0","method":"contract_ccquery","params":["PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd",["getVoteResult", "VOTE+02T2AE41XCGGL70XTM3"]],"id":1}
 ```
 
-### 查看下一次换届时间
 
-```json
-{"jsonrpc":"2.0","method":"mediator_getNextUpdateTime","params":[""],"id":1}
-```
 
 ### 查看我的投票历史记录
 
