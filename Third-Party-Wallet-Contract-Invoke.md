@@ -414,14 +414,63 @@ tokenID(i)代表用户输入的一系列的token信息，其中，TokenID对应t
 
 ### 发起新投票
 
-投票所涉及的参数列表为： from地址，to地址，销毁地址(必须填这个地址，其他无效 P1111111111111111111114oLvT2 )，PTN数量(Dao)，手续费(Dao)，Token资产ID(用getBalance可以看到)，投票数量(必须和投票请求数量一致)，合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，方法名(support)，投票请求(格式说明详见下述) 例如：
+发起新投票，参数格式与创币合约相似，但是没有token符号定义，自动生成VOTE  Token 
+
+```json
+{"jsonrpc":"2.0","method":"contract_ccinvokeToken","params":["P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3","P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3","100","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd",["createToken", "zxl test description","1","1000","2019-03-02 20:00:00","[{\"TopicTitle\":\"vote your love blockchain\",\"SelectOptions\":[\"ptn0\",\"btc0\",\"eth0\",\"eos0\"],\"SelectMax\":2},{\"TopicTitle\":\"vote your hate blockchain\",\"SelectOptions\":[\"ptn1\",\"btc1\",\"eth1\",\"eos1\"],\"SelectMax\":2}]"],"id":1}
+```
+
+> from地址   P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3
+>
+> to地址       P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3
+>
+> PTN数量(Dao)       100
+>
+> 手续费(Dao)     1
+>
+> 合约ID      PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd(固定)
+>
+> 方法名      createToken
+>
+> token名字   zxl test description
+>
+> 投票类型(暂时没有真正作用，"1"即可)
+>
+> token初始总量(即选票数量)    1000
+>
+> 投票结束时间(UTC时间，格式 2019-03-02 20:00:00 )
+>
+> 投票内容(格式说明详见下述)
+>
+> 投票内容的格式为Json格式字符串， [{\"TopicTitle\":\"vote topic title\",\"SelectOptions\":[\"item1\",\"item2\",\"item3\",...],\"SelectMax\":M},...] ，TopicTitle代表投票标题，SelectOptions代表一堆选项即item的开始， SelectMax代表最多选几项，可以有多个投票议题，例如，[{\"TopicTitle\":\"vote your love blockchain\",\"SelectOptions\":[\"ptn0\",\"btc0\",\"eth0\",\"eos0\"],\"SelectMax\":2},{\"TopicTitle\":\"vote the best blockchain\",\"SelectOptions\":[\"ptn1\",\"btc1\",\"eth1\",\"eos1\"],\"SelectMax\":2}] 表示两个投票，第一个的选项为 ptn0、btc0、eth0、eos0，最多选两个，第二个投票类似，不再解释。
+
+### 参与投票
+
+把票转给投票人，然后投票人去投票
+
+Token转账：Token资产ID(用getBalance可以看到)，from地址，to地址，Token数量，手续费(PTN)，备注
+
+```json
+{
+"jsonrpc":"2.0",
+"method":"ptn_transferToken",
+"params":["VOTE+02T2AE41XCGGL70XTM3","P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3","P1CbmPRvSeWXDgN8wZECWUVujirEaxynB8K","1", "1", "Hello Palletone", "1", 120],
+"id":1
+}
+```
+
+
+
+
+
+参与投票所涉及的参数列表为： from地址，to地址，销毁地址(必须填这个地址，其他无效 P1111111111111111111114oLvT2 )，PTN数量(Dao)，手续费(Dao)，Token资产ID(用getBalance可以看到)，投票数量(必须和投票请求数量一致)，合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43)，方法名(support)，投票请求(格式说明详见下述) 例如：
 
 ```json
 {"jsonrpc":"2.0","method":"contract_ccinvokeToken","params":["P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3","P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3","P1111111111111111111114oLvT2","100","1","VOTE+02T2AE41XCGGL70XTM3","2","PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd",["support", "[{\"TopicIndex\":1,\"SelectIndexs\":[1,2]},{\"TopicIndex\":2,\"SelectIndexs\":[1,2]}]"]],"id":1}
 
 ```
 
->  from地址   P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3
+> from地址   P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3
 >
 > to地址       P1EyTvr6ExY4JUDRp4Ks267FoSrs1gFAbB3
 >
@@ -433,16 +482,13 @@ tokenID(i)代表用户输入的一系列的token信息，其中，TokenID对应t
 >
 > Token资产ID(用getBalance可以看到)     VOTE+02T2AE41XCGGL70XTM3
 >
-> 合约ID      PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43(固定)
+> 合约ID      PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd(固定)
 >
 > 方法名    support
 >
 > 投票请求(格式说明详见下述)
 >
 > 投票请求的格式为Json格式字符串，[{"TopicIndex":topicIndex1,"SelectIndexs":[itemIndex1,selIndex2,...]} ,...] ，TopicIndex代表一堆投票的索引(创建的那些议题对应的索引，整数，从1开始)， SelectIndexs代表该次投票的选项索引(某个投票的选项对应的索引，整数，从1开始)；每一个议题是一个投票请求，每个议题需要支付一个投票token，可以同时对多个议题投票，例如，[{"TopicIndex":1,"SelectIndexs":[1,2]},{"TopicIndex":2,"SelectIndexs":[1,2}] 表示两个投票请求，即同时对两个议题投票，第一个议题投票的选项为 1、2，第二个类似。注意：投票数量必须和投票请求数量一致,否则投票无效，并且token被消耗
-
-### 参与投票
-
 ### 查看投票结果
 
 本功能可以使用RPC方式调用 涉及到的参数为 合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd)，方法名(getVoteResult)，Token资产ID(用getBalance可以看到) RPC调用方式为：
