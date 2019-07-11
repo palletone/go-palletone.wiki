@@ -361,9 +361,51 @@ tokenID(i)代表用户输入的一系列的token信息，其中，TokenID对应t
 
 ## 质押挖矿合约
 
-质押挖矿合约地址为：PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM，对应Hex为：0x0000000000000000000000000000000000000001
+质押挖矿前需要解锁账户，才能质押PTN
+
+### 解锁PTN
+
+```json
+{
+"jsonrpc":"2.0",
+"method":"personal_unlockAccount",
+"params":["P1CNcSt9D2XiuL33T14hA8Ux4xkBPWaFEv8","1",600000000],
+	"id":1
+}
+```
+
+> 解锁地址  P1CNcSt9D2XiuL33T14hA8Ux4xkBPWaFEv8
+>
+> 密码          1
+>
+> 解锁时间    600000000
 
 ### 质押PTN
+
+```json
+{
+    "jsonrpc":"2.0",
+    "method":"contract_ccinvoketx",
+    "params":[
+"P1CNcSt9D2XiuL33T14hA8Ux4xkBPWaFEv8","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","1234","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM",["PledgeDeposit"],"1",""
+    ],
+    "id":1
+}
+```
+
+> 质押地址  P1CNcSt9D2XiuL33T14hA8Ux4xkBPWaFEv8
+>
+> 质押挖矿合约地址为：PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM   Hex为：          0x0000000000000000000000000000000000000001
+>
+> 质押数量   1234
+>
+> 手续费      1
+>
+> 方法名      PledgeDeposit
+>
+> 密码    1
+>
+> 预留字符串   "" 即可
 
 - Message0中将想质押的PTN数转账到合约地址PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM,
 - Message1中调用合约PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM，函数名为“PledgeDeposit”，无参数。
@@ -402,7 +444,6 @@ tokenID(i)代表用户输入的一系列的token信息，其中，TokenID对应t
 > OtherAmount                    其他质押金额（Dao
 >
 > 钱包显示时需要转换Dao为PTN
-
 ### 质押提币
 
 - Message0为自己转给自己PTN，Input-Output为手续费,
