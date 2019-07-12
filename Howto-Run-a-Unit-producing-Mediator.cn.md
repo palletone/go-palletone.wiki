@@ -46,18 +46,18 @@ EnableGroupSigning = false
 投票之前，需要质押相应的PTN，用作投票数量统计，可通过如下命令质押ptn：
 
 ```bash
-> contract.ccinvoketx("P1xxxx","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","500000","10","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM",["PledgeDeposit"])
+> contract.depositContractInvoke("P1xxxx","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","10000","1",["PledgeDeposit"])
 ```
 
 **提示：** 以上命令的参数说明：
 * 第1个参数：要质押ptn的账户地址；
-* 第3个参数：要质押ptn的数量，单位dao；
+* 第3个参数：要质押ptn的数量，单位dao，1 ptn = 10^8 dao；
 * 第4个参数：本次操作的手续费，单位dao；
 
 可通过如下命令，查询账户质押的ptn数量(optional)：
 
 ```bash
-> contract.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM",["QueryPledgeStatusByAddr","P1xxxx"])
+> contract.depositContractQuery(["QueryPledgeStatusByAddr","P1xxxx"])
 ```
 
 在console中，可通过如下命令设置自己投票的mediator（若干个，可以自己给自己投票）, **也可以拉票，让其他节点给本节点投票** ：
