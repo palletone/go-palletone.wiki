@@ -464,7 +464,7 @@ tokenID(i)代表用户输入的一系列的token信息，其中，TokenID对应t
 >
 > 投票内容(格式说明详见下述)
 >
-> 投票内容的格式为Json格式字符串， [{\"TopicTitle\":\"vote topic title\",\"SelectOptions\":[\"item1\",\"item2\",\"item3\",...],\"SelectMax\":M},...] ，TopicTitle代表投票标题，SelectOptions代表一堆选项即item的开始， SelectMax代表最多选几项，可以有多个投票议题，例如，[{\"TopicTitle\":\"vote your love blockchain\",\"SelectOptions\":[\"ptn0\",\"btc0\",\"eth0\",\"eos0\"],\"SelectMax\":2},{\"TopicTitle\":\"vote the best blockchain\",\"SelectOptions\":[\"ptn1\",\"btc1\",\"eth1\",\"eos1\"],\"SelectMax\":2}] 表示两个投票，第一个的选项为 ptn0、btc0、eth0、eos0，最多选两个，第二个投票类似，不再解释。
+> 投票内容的格式为Json格式字符串， [{\"TopicTitle\":\"vote topic title\",\"SelectOptions\":[\"item1\",\"item2\",\"item3\",...],\"SelectMax\":M},...] ；一个投票议题的组成：TopicTitle代表投票标题，SelectOptions代表一堆选项即item的开始， SelectMax代表最多选几项；一个投票Token可以有多个投票议题，例如，[{\"TopicTitle\":\"vote your love blockchain\",\"SelectOptions\":[\"ptn0\",\"btc0\",\"eth0\",\"eos0\"],\"SelectMax\":2},{\"TopicTitle\":\"vote the best blockchain\",\"SelectOptions\":[\"ptn1\",\"btc1\",\"eth1\",\"eos1\"],\"SelectMax\":2}] 表示两个投票，第一个的选项为 ptn0、btc0、eth0、eos0，最多选两个，第二个投票类似，不再解释。
 
 ### 参与投票
 
@@ -510,7 +510,7 @@ Token转账：Token资产ID(用getBalance可以看到)，from地址，to地址�
 >
 > 投票请求(格式说明详见下述)
 >
-> 投票请求的格式为Json格式字符串，[{"TopicIndex":topicIndex1,"SelectIndexs":[itemIndex1,selIndex2,...]} ,...] ，TopicIndex代表一堆投票的索引(创建的那些议题对应的索引，整数，从1开始)， SelectIndexs代表该次投票的选项索引(某个投票的选项对应的索引，整数，从1开始)；每一个议题是一个投票请求，每个议题需要支付一个投票token，可以同时对多个议题投票，例如，[{"TopicIndex":1,"SelectIndexs":[1,2]},{"TopicIndex":2,"SelectIndexs":[1,2}] 表示两个投票请求，即同时对两个议题投票，第一个议题投票的选项为 1、2，第二个类似。注意：投票数量必须和投票请求数量一致,否则投票无效，并且token被消耗
+> 投票请求的格式为Json格式字符串，[{"TopicIndex":topicIndex1,"SelectIndexs":[itemIndex1,selIndex2,...]} ,...] ，TopicIndex代表一堆投票的索引(创建的那些议题对应的索引，整数，从1开始)， SelectIndexs代表该次投票的选项索引(某个投票的选项对应的索引，整数，从1开始)；每一个议题是一个投票请求，每个议题需要支付一个投票token；多个议题投票需要支付多个同样的投票token，即可以同时对多个议题投票，例如，[{"TopicIndex":1,"SelectIndexs":[1,2]},{"TopicIndex":2,"SelectIndexs":[1,2}] 表示两个投票请求，即同时对两个议题投票，第一个议题投票的选项为 1、2，第二个类似。注意：投票数量必须和投票请求数量一致,否则投票无效，并且token被消耗
 ### 查看投票结果
 
 本功能可以使用RPC方式调用 涉及到的参数为 合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd)，方法名(getVoteResult)，Token资产ID(用getBalance可以看到) RPC调用方式为：
