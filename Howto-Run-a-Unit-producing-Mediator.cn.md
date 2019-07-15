@@ -106,7 +106,7 @@ EnableGroupSigning = false
 > mediator.getInfo("P1xxx")
 ```
 
-查看 mediator 的 lastConfirmedUnitNum 编号是否更新；
+查看 mediator 的 `lastConfirmedUnitNum` 编号是否更新；
 
 也可在gptn程序的输出日志中，查看mediator的单元生产信息：
 
