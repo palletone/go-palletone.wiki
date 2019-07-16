@@ -305,13 +305,6 @@
 - 参数说明
 - 返回值说明
 
-### personal.ecRecover       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### personal.getListWallets  
 
 - API 说明
