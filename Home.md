@@ -9,3 +9,5 @@ Welcome to the go-palletone wiki!
 * [Howto Become a Mediator](https://github.com/palletone/go-palletone/wiki/Howto-Become-a-Mediator.cn)
 
 * [Howto Run a Unit-producing Mediator](https://github.com/palletone/go-palletone/wiki/Howto-Run-a-Unit-producing-Mediator.cn)
+
+* [API Document](https://github.com/palletone/go-palletone/wiki/API-Document)
