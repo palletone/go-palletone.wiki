@@ -433,13 +433,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.valueOf              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### admin.addPeer              
 
 - API 说明
@@ -455,20 +448,6 @@
 - 返回值说明
 
 ### admin.getCorsInfo          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.hasOwnProperty       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.propertyIsEnumerable 
 
 - API 说明
 - 函数定义
@@ -510,13 +489,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.isPrototypeOf        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### admin.removePeer           
 
 - API 说明
@@ -525,13 +497,6 @@
 - 返回值说明
 
 ### admin.startRPC             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.toLocaleString       
 
 - API 说明
 - 函数定义
@@ -580,13 +545,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.toString  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ## 4.DAG rpc接口
 
 ### dag.getCommon              
@@ -611,13 +569,6 @@
 - 返回值说明
 
 ### dag.getUnitByHash          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.hasOwnProperty         
 
 - API 说明
 - 函数定义
@@ -722,13 +673,6 @@
 - 参数说明
 - 返回值说明
 
-### dag.toLocaleString         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### dag.getAddrUtxos           
 
 - API 说明
@@ -771,13 +715,6 @@
 - 参数说明
 - 返回值说明
 
-### dag.toString               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### dag.getAllTokenInfo        
 
 - API 说明
@@ -807,20 +744,6 @@
 - 返回值说明
 
 ### dag.getUnstableUnits       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.isPrototypeOf          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.valueOf                
 
 - API 说明
 - 函数定义
@@ -862,13 +785,6 @@
 - 参数说明
 - 返回值说明
 
-### dag.propertyIsEnumerable  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ## 5.Mediator rpc接口
 
 ### mediator.apply                
@@ -885,21 +801,7 @@
 - 参数说明
 - 返回值说明
 
-### mediator.hasOwnProperty       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.isPrototypeOf        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.lookup### mediator.nfo   
+### mediator.lookupmediatorInfo   
 
 - API 说明
 - 函数定义
@@ -907,13 +809,6 @@
 - 返回值说明
 
 ### mediator.startProduce         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.valueOf              
 
 - API 说明
 - 函数定义
@@ -990,20 +885,6 @@
 - 参数说明
 - 返回值说明
 
-### mediator.propertyIsEnumerable 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.toLocaleString       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### mediator.withdrawDeposit      
 
 - API 说明
@@ -1040,13 +921,6 @@
 - 返回值说明
 
 ### mediator.quit                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.toString  
 
 - API 说明
 - 函数定义
@@ -1101,20 +975,6 @@
   reference  存证的引用标识符
   ```
 
-### wallet.isPrototypeOf               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### wallet.toString                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### wallet.createProofOfExistenceTx    
 
 - API 说明:创建交易构建存证信息
@@ -1160,13 +1020,6 @@ id：1 区块链内部标记（固定值）
   ```
 
 ### wallet.getPtnTestCoin              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### wallet.propertyIsEnumerable        
 
 - API 说明
 - 函数定义
@@ -1270,27 +1123,6 @@ id：1 区块链内部标记（固定值）
   reference 存证的引用标识符
   ```
 
-### wallet.hasOwnProperty              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### wallet.toLocaleString              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### wallet.valueOf
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ## 7.Contract rpc接口
 
 ### contract.ccdeploy                      
@@ -1335,12 +1167,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### contract.propertyIsEnumerable          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### contract.ccdeploytx                    
 
@@ -1419,13 +1245,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-###  contract.hasOwnProperty                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### contract.sysConfig
 
 - API 说明
@@ -1462,20 +1281,6 @@ id：1 区块链内部标记（固定值）
 - 返回值说明
 
 ###  contract.nfoByAddr         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.isPrototypeOf                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.toLocaleString                
 
 - API 说明
 - 函数定义
@@ -1524,13 +1329,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### contract.toString                      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### contract.ccinvokeToken                 
 
 - API 说明
@@ -1560,13 +1358,6 @@ id：1 区块链内部标记（固定值）
 - 返回值说明
 
 ### contract.              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.valueOf  
 
 - API 说明
 - 函数定义
@@ -1604,13 +1395,6 @@ id：1 区块链内部标记（固定值）
 - 返回值说明
 
 ### debug.stopGoTrace                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.valueOf                     
 
 - API 说明
 - 函数定义
@@ -1687,13 +1471,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### debug.toLocaleString              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### debug.vmodule                     
 
 - API 说明
@@ -1723,13 +1500,6 @@ id：1 区块链内部标记（固定值）
 - 返回值说明
 
 ### debug.setHead                     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.toString                    
 
 - API 说明
 - 函数定义
@@ -1786,13 +1556,6 @@ id：1 区块链内部标记（固定值）
 - 返回值说明
 
 ### debug.getModifiedAccountsByNumber 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.propertyIsEnumerable        
 
 - API 说明
 - 函数定义
@@ -1862,13 +1625,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### debug.hasOwnProperty              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### debug.queryDbByPrefix             
 
 - API 说明
@@ -1897,12 +1653,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### debug.isPrototypeOf               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### debug.saveCommon                  
 
@@ -1963,21 +1713,7 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### isPrototypeOf        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### personal             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### toLocaleString       
 
 - API 说明
 - 函数定义
@@ -2040,19 +1776,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### propertyIsEnumerable 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### toString             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### Boolean              
 
@@ -2146,13 +1869,6 @@ id：1 区块链内部标记（固定值）
 - 返回值说明
 
 ### debug                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### hasOwnProperty       
 
 - API 说明
 - 函数定义
@@ -2293,13 +2009,6 @@ id：1 区块链内部标记（固定值）
 - 返回值说明
 
 ### setInterval          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### valueOf              
 
 - API 说明
 - 函数定义
