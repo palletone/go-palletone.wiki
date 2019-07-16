@@ -1113,17 +1113,42 @@
 
 ### wallet.getFileInfoByFileHash       
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：根据存证文件哈希查询存证信息
+
+- 函数定义：getFileInfo(filehash string) (string, error)
+
+- 参数说明：文件哈希值（string）
+
+- 返回值说明：
+
+  ```
+  unithash 区块哈希值
+  unitindex 区块高度
+  parentshash 上一个区块哈希值
+  transactionhash 交易哈希值
+  timestamp 时间戳
+  filehash 文件哈希值
+  extradata 附加字段
+  ```
 
 ### wallet.getProofOfExistencesByRef   
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明:根据存证引用标识符查询存证信息
+
+- 函数定义：QueryProofOfExistenceByReference(ref string) ([]*ptnjson.ProofOfExistenceJson, error)
+
+- 参数说明：存证引用标识符（string）
+
+- 返回值说明：  
+
+  ```
+  unit_hash  区块哈希值
+  tx_id      交易哈希值
+  timestamp  时间戳
+  main_data  主要存证内容
+  extradata  附加字段
+  reference  存证的引用标识符
+  ```
 
 ### wallet.isPrototypeOf               
 
@@ -1141,10 +1166,20 @@
 
 ### wallet.createProofOfExistenceTx    
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明:创建交易构建存证信息
+- 函数定义：CreateProofTransaction( params string, password string) (common.Hash, error)
+- 参数说明：{"jsonrpc":"2.0","method":"wallet_createProofOfExistenceTx","params":["P15P5oHLjvoqMHKXjcV2joHYanTnMBDrZzG","存证","附加信息","A","1"],"id":1}
+
+```
+P15P5oHLjvoqMHKXjcV2joHYanTnMBDrZzG 交易发起方地址 
+存证 存证内容（string）
+附加信息 附加字段,随存证内容一同上链（string）
+A 存证的引用标识符，可根据此标识查询存证信息（string）
+1 区块链标识（固定值）
+id：1 区块链内部标记（固定值）
+```
+
+- 返回值说明：这笔交易的哈希值(transactionHash)
 
 ### wallet.getAddrUtxos                
 
@@ -1155,10 +1190,23 @@
 
 ### wallet.getFileInfoByTxid           
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：根据交易哈希值查询存证信息
+
+- 函数定义：getFileInfo(filehash string) (string, error)
+
+- 参数说明：文件哈希值（string）
+
+- 返回值说明：
+
+  ```
+  unithash 区块哈希值
+  unitindex 区块高度
+  parentshash 上一个区块哈希值
+  transactionhash 交易哈希值
+  timestamp 时间戳
+  filehash 文件哈希值
+  extradata 附加字段
+  ```
 
 ### wallet.getPtnTestCoin              
 
@@ -1183,10 +1231,25 @@
 
 ### wallet.createProofTransaction      
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：创建交易构建存证信息
+
+- 函数定义：CreateProofTransaction(params string, password string) (common.Hash, error)
+
+- 参数说明：
+
+  ```
+  from 交易发起方 （
+  proof 上链文件哈希值
+  extra 附加字段 随proof一同上链
+  fee 交易手续费
+  outputs 交易的输出
+  address 交易接受方（实际部署后将账户地址告知）
+  amount 转账金额
+  locktime 锁定脚本时间（固定值）
+  id 区块链内部标记（固定值）
+  ```
+
+- 返回值说明：这笔交易的哈希值(transactionHash)
 
 ### wallet.getAllTokenInfo             
 
@@ -1239,10 +1302,22 @@
 
 ### wallet.getProofOfExistencesByAsset 
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：根据token标识符查询存证信息（tranfertoken调用时添加存证信息）
+
+- 函数定义：QueryProofOfExistenceByAsset(asset string) ([]*ptnjson.ProofOfExistenceJson, error)
+
+- 参数说明：token 标识符（string）
+
+- 返回值说明：
+
+  ```
+  unit_hash 区块哈希值
+  tx_id 交易哈希值
+  timestamp 时间戳
+  main_data 主要存证内容
+  extradata 附加字段
+  reference 存证的引用标识符
+  ```
 
 ### wallet.hasOwnProperty              
 
