@@ -156,13 +156,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.constructor               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.defaultBlock              
 
 - API 说明
@@ -347,13 +340,6 @@
 - 参数说明
 - 返回值说明
 
-### personal.constructor     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### personal.getListAccounts 
 
 - API 说明
@@ -406,13 +392,6 @@
 ## 3.Admin rpc接口
 
 ### admin.addCorsPeer          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.constructor          
 
 - API 说明
 - 函数定义
@@ -609,13 +588,6 @@
 - 返回值说明
 
 ## 4.DAG rpc接口
-
-### dag.constructor            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### dag.getCommon              
 
@@ -948,13 +920,6 @@
 - 参数说明
 - 返回值说明
 
-### mediator.constructor          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### mediator.getListActives       
 
 - API 说明
@@ -1089,13 +1054,6 @@
 - 返回值说明
 
 ## 6.Wallet rpc接口
-
-### wallet.constructor                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### wallet.getAddrTxHistory            
 
@@ -1580,13 +1538,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### contract.constructor                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### contract.get
 
 - API 说明
@@ -1834,13 +1785,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### debug.constructor                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### debug.getModifiedAccountsByNumber 
 
 - API 说明
@@ -2011,12 +1955,6 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### constructor          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### encodeURIComponent   
 
