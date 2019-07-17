@@ -105,13 +105,6 @@
 ```
 
 
-### ptn.createMediatorVote        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.encodeTx                  
 
 - API 说明
@@ -120,12 +113,20 @@
 - 返回值说明
 
 
-### ptn.proofTransactionByRlptx   
+### ptn.proofTransactionByRlptx
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：在轻节点上通过交易验证数据进行SPV验证
+- 函数定义：ProofTransactionByRlptx
+- 参数说明：此参数通过在全节点上ptn.getProofTxInfoByHash命令获取
+```
+["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
+```
 - 返回值说明
+```
+成功：ok
+失败：error
+超时：timeout
+```
 
 ### ptn.syncUTXOByAddr
 
