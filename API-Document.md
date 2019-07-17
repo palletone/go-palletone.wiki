@@ -130,10 +130,15 @@
 
 ### ptn.syncUTXOByAddr
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：在轻节点上更新账户的UTXO
+- 函数定义：SyncUTXOByAddr
+- 参数说明：账户地址
 - 返回值说明
+```
+成功：ok
+失败：error
+超时：timeout
+```
 
 ## 2.Personal rpc接口
 
@@ -255,18 +260,26 @@ duration:解锁时长
 
 ### admin.addCorsPeer          
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：添加跨域节点
+- 函数定义：AddCorsPeer
+- 参数说明：
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 
 ### admin.peers                
 
-- API 说明
-- 函数定义
+- API 说明：查看当前节点的所有对端节点
+- 函数定义：PublicAdminAPI Peers
 - 参数说明
-- 返回值说明
+- 返回值说明：返回所有当前节点的对端节点
+
 
 ### admin.sleep                
 
@@ -277,47 +290,85 @@ duration:解锁时长
 
 ### admin.stopRPC              
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：停止本节点的RPC服务
+- 函数定义：PrivateAdminAPI StopRPC
+- 参数说明：无参数
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.addPeer              
 
-- API 说明
-- 函数定义
+- API 说明：添加静态节点
+- 函数定义：PrivateAdminAPI AddPeer
 - 参数说明
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.corsInfo             
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：查看本节点的跨域协议
+- 函数定义：func (api *PublicAdminAPI) CorsInfo() (*p2p.NodeInfo, error) 
+- 参数说明：无参数
 - 返回值说明
-
+```
+{
+  id: "5233abc4336f578fd36673d4b2d9961f3170c407185349ce029f58bfd1d44b32e9a180f65846fd0e5e5a618f92f4bfe15479428e2a4227cd909d43e5204f53c1",
+  ip: "0.0.0.0",
+  listenAddr: "",
+  name: "Gptn/v1.0.1-beta-d2758ff4/linux-amd64/go1.10.1",
+  pnode: "pnode://5233abc4336f578fd36673d4b2d9961f3170c407185349ce029f58bfd1d44b32e9a180f65846fd0e5e5a618f92f4bfe15479428e2a4227cd909d43e5204f53c1@0.0.0.0:0",
+  ports: {
+    discovery: 0,
+    listener: 0
+  },
+  protocols: {
+    cors: {
+      genesis: "0x4736b6e37813d376d9ba2ba1bdcfb716c20a107fa119ebe72aae0d9009156e31",
+      head: "0x7763c1b8d97c57c1a38cc488cd86ccaf4cd4717f1d06555f9dd45a4a6bb38c0f",
+      network: 1,
+      number: 181
+    }
+  }
+}
+```
 
 ### admin.addTrustedPeer       
 
-- API 说明
+- API 说明：添加可信节点
 - 函数定义
 - 参数说明
 - 返回值说明
 
 ### admin.corsPeers            
 
-- API 说明
-- 函数定义
+- API 说明：查看跨域协议下的对端节点
+- 函数定义：func (api *PublicAdminAPI) CorsPeers(protocol string) ([]*p2p.PeerInfo, error)
 - 参数说明
-- 返回值说明
+- 返回值说明：返回所有当前节点跨域协议下的对端节点
 
 
 ### admin.removePeer           
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：删除对端节点
+- 函数定义：func (api *PrivateAdminAPI) RemovePeer(url string) (bool, error)
+- 参数说明：无参数
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.startRPC             
 
@@ -343,18 +394,44 @@ duration:解锁时长
 
 ### admin.nodeInfo             
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：查看当前节点信息
+- 函数定义：func (api *PublicAdminAPI) NodeInfo() (*p2p.NodeInfo, error) 
+- 参数说明：无参数
 - 返回值说明
+```
+{
+  id: "d6250d040c3569e2f15f1dcd07f3dc0c56bc92736ecab2a57fe16a3d800fd8bbc2e52de8dacba59a0248c5982a4ebc2ed35bd63ad506d80705be681a51ee8d7d",
+  ip: "::",
+  listenAddr: "[::]:30303",
+  name: "Gptn/v1.0.0-beta-47d76baa/linux-amd64/go1.10.1",
+  pnode: "pnode://d6250d040c3569e2f15f1dcd07f3dc0c56bc92736ecab2a57fe16a3d800fd8bbc2e52de8dacba59a0248c5982a4ebc2ed35bd63ad506d80705be681a51ee8d7d@[::]:30303",
+  ports: {
+    discovery: 30303,
+    listener: 30303
+  },
+  protocols: {
+    PTN: {
+      Index: 61340,
+      genesis: "0x6365f3bc9c197b8679821b998da5ee8f88b3db67fdb023250db3d1c2ae0ab1c6",
+      head: "0x25996eabf85f42f80aa71b892d67ce8abf264ab88f9702b4e4a93454b78896c9",
+      network: 1
+    },
+    lps: {
+      Index: 61340,
+      genesis: "0x6365f3bc9c197b8679821b998da5ee8f88b3db67fdb023250db3d1c2ae0ab1c6",
+      head: "0x25996eabf85f42f80aa71b892d67ce8abf264ab88f9702b4e4a93454b78896c9",
+      network: 1
+    }
+  }
+}
+```
 
 ### admin.removeTrustedPeer    
 
-- API 说明
+- API 说明：删除可信节点
 - 函数定义
 - 参数说明
 - 返回值说明
-
 
 ## 4.DAG rpc接口
 
@@ -1004,439 +1081,485 @@ duration:解锁时长
 {}
 ```
 
+---
+---
+
 ## 5.Mediator rpc接口
+
+---
 
 ### mediator.apply                
 
 - API 说明
 
-普通节点提交相关信息，申请成为mediator节点。
+  普通节点提交相关信息，申请成为mediator节点。
 
 - 函数定义
 
-```go
-Apply(args MediatorCreateArgs) (*TxExecuteResult, error)
-```
+  ```go
+  Apply(args MediatorCreateArgs) (*TxExecuteResult, error)
+  ```
 
 - 参数说明
 
-```go
-type MediatorCreateArgs struct {
-	*modules.MediatorCreateOperation
-}
-type MediatorCreateOperation struct {
-	*core.MediatorInfoBase
-	*core.MediatorApplyInfo
-}
-type MediatorInfoBase struct {
-	AddStr     string `json:"account"`    // mediator账户地址
-	InitPubKey string `json:"initPubKey"` // mediator的初始群签名公钥
-	Node       string `json:"node"`       // mediator节点信息，包括ip和端口等
-}
-type MediatorApplyInfo struct {
-	ApplyInfo string `json:"applyInfo"` //  申请信息
-}
-```
+  ```go
+  type MediatorCreateArgs struct {
+  	*modules.MediatorCreateOperation
+  }
+  type MediatorCreateOperation struct {
+  	*core.MediatorInfoBase
+  	*core.MediatorApplyInfo
+  }
+  type MediatorInfoBase struct {
+  	AddStr     string `json:"account"`    // mediator账户地址
+  	InitPubKey string `json:"initPubKey"` // mediator的初始群签名公钥
+  	Node       string `json:"node"`       // mediator节点信息，包括ip和端口等
+  }
+  type MediatorApplyInfo struct {
+  	ApplyInfo string `json:"applyInfo"` //  申请信息
+  }
+  ```
 
 - 返回值说明
 
-```go
-type TxExecuteResult struct {
-	TxContent string      `json:"txContent"` // 交易内容
-	TxHash    common.Hash `json:"txHash"`    // 交易hash
-	TxSize    string      `json:"txSize"`    // 交易大小
-	TxFee     string      `json:"txFee"`     // 交易费用
-	Tip       string      `json:"tip"`       // 提示
-	Warning   string      `json:"warning"`   // 警告
-}
-```
+  ```go
+  type TxExecuteResult struct {
+  	TxContent string      `json:"txContent"` // 交易内容
+  	TxHash    common.Hash `json:"txHash"`    // 交易hash
+  	TxSize    string      `json:"txSize"`    // 交易大小
+  	TxFee     string      `json:"txFee"`     // 交易费用
+  	Tip       string      `json:"tip"`       // 提示
+  	Warning   string      `json:"warning"`   // 警告
+  }
+  ```
+
+---
 
 ### mediator.getInfo              
 
 - API 说明
 
-获取指定mediator的相关信息
+  获取指定mediator的相关信息
 
 - 函数定义
 
-```go
-GetInfo(addStr string) (*modules.MediatorInfo, error)
-```
+  ```go
+  GetInfo(addStr string) (*modules.MediatorInfo, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // mediator地址
-```
+  ```go
+  addStr string // mediator地址
+  ```
 
 - 返回值说明
 
-```go
-type MediatorInfo struct {
-	*core.MediatorInfoBase
-	*core.MediatorApplyInfo
-	*core.MediatorInfoExpand
-}
-type MediatorInfoExpand struct {
-	TotalMissed          uint64 `json:"totalMissed"`          // 当前mediator未能按照调度生产区块的总个数
-	LastConfirmedUnitNum uint32 `json:"lastConfirmedUnitNum"` // 当前mediator最新生产的区块编号
-	TotalVotes           uint64 `json:"totalVotes"`           // 当前mediator的总共得票数量
-}
-```
+  ```go
+  type MediatorInfo struct {
+  	*core.MediatorInfoBase
+  	*core.MediatorApplyInfo
+  	*core.MediatorInfoExpand
+  }
+  type MediatorInfoExpand struct {
+  	TotalMissed          uint64 `json:"totalMissed"`          // 当前mediator未能按照调度生产区块的总个数
+  	LastConfirmedUnitNum uint32 `json:"lastConfirmedUnitNum"` // 当前mediator最新生产的区块编号
+  	TotalVotes           uint64 `json:"totalVotes"`           // 当前mediator的总共得票数量
+  }
+  ```
+
+---
+
 ### mediator.lookupMediatorInfo   
 
 - API 说明
 
-遍历当前链所有mediator的信息
+  遍历当前链所有mediator的信息
 
 - 函数定义
 
-```go
-LookupMediatorInfo() []*modules.MediatorInfo
-```
+  ```go
+  LookupMediatorInfo() []*modules.MediatorInfo
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-mediator信息的数组
+  所有mediator的信息列表
+
+---
 
 ### mediator.startProduce         
 
 - API 说明
 
-让mediator节点开始生产区块
+  让mediator节点开始生产区块
 
 - 函数定义
 
-```go
-StartProduce() bool
-```
+  ```go
+  StartProduce() bool
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-true，表示节点之前没有生产区块，现在开始生产区块；
+  true，表示节点之前没有生产区块，现在开始生产区块；
 
-false，表示节点之前已经在生产区块，现在继续生产区块；
+  false，表示节点之前已经在生产区块，现在继续生产区块；
+
+---
 
 ### mediator.isActive             
 
 - API 说明
 
-判断指定地址是否为活跃mediator
+  判断指定地址是否为活跃mediator
 
 - 函数定义
 
-```go
-IsActive(addStr string) (bool, error)
-```
+  ```go
+  IsActive(addStr string) (bool, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // mediator地址
-```
+  ```go
+  addStr string // mediator地址
+  ```
 
 - 返回值说明
 
-true 或者 false，或者其他错误信息
+  true 或者 false，或者其他错误信息
+
+---
 
 ### mediator.listActives          
 
 - API 说明
 
-获取所有活跃mediator
+  获取所有活跃mediator
 
 - 函数定义
 
-```go
-ListActives() []string
-```
+  ```go
+  ListActives() []string
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-mediator地址数组列表
+  mediator地址数组列表
+
+---
 
 ### mediator.payDeposit           
 
 - API 说明
 
-申请mediator后，缴纳保证金
+  申请mediator后，缴纳保证金
 
 - 函数定义
 
-```go
-PayDeposit(from string, amount decimal.Decimal) (*TxExecuteResult, error)
-```
+  ```go
+  PayDeposit(from string, amount decimal.Decimal) (*TxExecuteResult, error)
+  ```
 
 - 参数说明
 
-```go
-from string // mediator地址
-amount decimal.Decimal // 缴纳保证金的额度，例如50，单位ptn
-```
+  ```go
+  from string // mediator地址
+  amount decimal.Decimal // 缴纳保证金的额度，例如50，单位ptn
+  ```
 
 - 返回值说明
+
+  交易的执行结果，或者错误信息
+
+---
 
 ### mediator.stopProduce          
 
 - API 说明
 
-让mediator节点停止生产区块
+  让mediator节点停止生产区块
 
 - 函数定义
 
-```go
-StopProduce() bool
-```
+  ```go
+  StopProduce() bool
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-true，表示节点之前在生产区块，现在停止生产区块
+  true，表示节点之前在生产区块，现在停止生产区块
 
-false，表示节点之前就停止生产区块，现在也不区块
+  false，表示节点之前就停止生产区块，现在也不区块
+
+---
 
 ### mediator.vote                 
 
 - API 说明
 
-指定账户给指定若干mediator投票
+  指定账户给指定若干mediator投票
 
 - 函数定义
 
-```go
-Vote(voterStr string, mediatorStrs []string) (*TxExecuteResult, error)
-```
+  ```go
+  Vote(voterStr string, mediatorStrs []string) (*TxExecuteResult, error)
+  ```
 
 - 参数说明
 
-```go
-voterStr string // 投票账户地址
-mediatorStrs []string // 被投的mediator地址列表
-```
+  ```go
+  voterStr string // 投票账户地址
+  mediatorStrs []string // 被投的mediator地址列表
+  ```
 
 - 返回值说明
 
-交易的执行结果，以及错误信息
+  交易的执行结果，或者错误信息
+
+---
 
 ### mediator.dumpInitDKS          
 
 - API 说明
 
-随机获取一组mediator群签名所需要的初始公私钥
+  随机获取一组mediator群签名所需要的初始公私钥
 
 - 函数定义
 
-```go
-DumpInitDKS() (res InitDKSResult)
-```
+  ```go
+  DumpInitDKS() (res InitDKSResult)
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-```go
-type InitDKSResult struct {
-	PrivateKey string `json:"private_key"` // 初始群签名私钥
-	PublicKey  string `json:"public_key"`  // 初始群签名公钥
-}
-```
+  ```go
+  type InitDKSResult struct {
+  	PrivateKey string `json:"private_key"` // 初始群签名私钥
+  	PublicKey  string `json:"public_key"`  // 初始群签名公钥
+  }
+  ```
+
+---
+
 ### mediator.getNextUpdateTime    
 
 - API 说明
 
-获取下一次链维护（包括换届）的时间
+  获取下一次链维护（包括换届）的时间
 
 - 函数定义
 
-```go
-GetNextUpdateTime() string
-```
+  ```go
+  GetNextUpdateTime() string
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-链维护时间
+  下一次链维护时间
+
+---
 
 ### mediator.isApproved           
 
 - API 说明
 
-申请成为mediator后，获取基金会的批准信息
+  申请成为mediator后，获取基金会的批准信息
 
 - 函数定义
 
-```go
-IsApproved(addStr string) (string, error)
-```
+  ```go
+  IsApproved(addStr string) (string, error)
+  ```
 
 - 参数说明
 
-指定申请mediator的地址
+  指定申请mediator的地址
 
 - 返回值说明
 
-批准信息，以及错误信息
+  批准信息，以及错误信息
+
+---
 
 ### mediator.listAll              
 
 - API 说明
 
-获取所有mediator的列表
+  获取所有mediator的列表
 
 - 函数定义
 
-```go
-ListAll() []string
-```
+  ```go
+  ListAll() []string
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-所有mediator的地址列表
+  所有mediator的地址列表
+
+---
 
 ### mediator.getDeposit           
 
 - API 说明
 
-获取指定mediator的保证金缴纳情况
+  获取指定mediator的保证金缴纳情况
 
 - 函数定义
 
-```go
-GetDeposit(addStr string) (*deposit.MediatorDeposit, error)
-```
+  ```go
+  GetDeposit(addStr string) (*deposit.MediatorDeposit, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // mediator地址
-```
+  ```go
+  addStr string // mediator地址
+  ```
 
 - 返回值说明
 
-```go
-type MediatorDeposit struct {
-	ApplyEnterTime string `json:"apply_enter_time"` // 申请加入时间
-	ApplyQuitTime  string `json:"apply_quit_time"`  // 申请退出时间
-	Status         string `json:"status"`           // 申请状态  申请、同意、退出
-	AgreeTime      string `json:"agree_time"`       // 基金会同意申请时间'
-	DepositBalance
-}
-type DepositBalance struct {
-	Balance   uint64 `json:"balance"`    // 保证金余额
-	EnterTime string `json:"enter_time"` // 交保证金的时间
-	Role      string `json:"role"`       // 角色，包括mediator、jury和developer
-}
-```
+  ```go
+  type MediatorDeposit struct {
+  	ApplyEnterTime string `json:"apply_enter_time"` // 申请加入时间
+  	ApplyQuitTime  string `json:"apply_quit_time"`  // 申请退出时间
+  	Status         string `json:"status"`           // 申请状态  申请、同意、退出
+  	AgreeTime      string `json:"agree_time"`       // 基金会同意申请时间'
+  	DepositBalance
+  }
+  type DepositBalance struct {
+  	Balance   uint64 `json:"balance"`    // 保证金余额
+  	EnterTime string `json:"enter_time"` // 交保证金的时间
+  	Role      string `json:"role"`       // 角色，包括mediator、jury和developer
+  }
+  ```
+
+---
 
 ### mediator.getVoted             
 
 - API 说明
 
-获取指定账户投票的mediator地址
+  获取指定账户投票的mediator地址
 
 - 函数定义
 
-```go
-GetVoted(addStr string) ([]string, error)
-```
+  ```go
+  GetVoted(addStr string) ([]string, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // 账户地址
-```
+  ```go
+  addStr string // 账户地址
+  ```
 
 - 返回值说明
 
-投票的mediator地址列表
+  投票的mediator地址列表
+
+---
 
 ### mediator.isInList             
 
 - API 说明
 
-判断指定地址是否是mediator
+  判断指定地址是否是mediator
 
 - 函数定义
 
-```go
-IsInList(addStr string) (bool, error)
-```
+  ```go
+  IsInList(addStr string) (bool, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // 账户地址
-```
+  ```go
+  addStr string // 账户地址
+  ```
 
 - 返回值说明
 
-true 或者 false，或者其他错误信息
+  true 或者 false，或者其他错误信息
+
+---
 
 ### mediator.listVoteResults      
 
 - API 说明
 
-获取当前所有mediator投票情况
+  获取当前所有mediator投票情况
 
 - 函数定义
 
-```go
-ListVoteResults() map[string]uint64
-```
+  ```go
+  ListVoteResults() map[string]uint64
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-每个mediator以及对应的得票数量
+  每个mediator以及对应的得票数量
+
+---
 
 ### mediator.quit                 
 
 - API 说明
 
-指定mediator申请退出列表
+  指定mediator申请退出列表
 
 - 函数定义
 
-```go
-Quit(medAddStr string) (*TxExecuteResult, error)
-```
+  ```go
+  Quit(medAddStr string) (*TxExecuteResult, error)
+  ```
 
 - 参数说明
 
-```go
-medAddStr string // mediator地址
-```
+  ```go
+  medAddStr string // mediator地址
+  ```
 
 - 返回值说明
 
-交易执行情况，或者错误信息
+  交易执行情况，或者错误信息
+
+---
+---
 
 ## 6.Wallet rpc接口
 
@@ -2380,72 +2503,44 @@ address:PTN地址
 
 ## 9.txpool rpc接口
 
-### txpool.getQueue 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### txpool.pending 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### txpool.content 
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### txpool.getStatus 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### txpool.getContent 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明: 获取交易池所有的交易列表
+- 函数定义: func Content() map[string]map[string]*RPCTransaction
+- 参数说明：
+  - 无
+- 返回值说明：
+  - pending：已打包的RPCTransaction的json详细信息
+  - queued: 未打包的PCTransaction的json详细信息
 
 ### txpool.queue
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：获取交易池中未打包交易列表
+- 函数定义：func Queue() map[common.Hash]*modules.Transaction
+- 参数说明：
+  - 无
+- 返回值说明：
+  - hash为key的map列表，内容是交易的详细信息
 
-### txpool.getInspect 
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+### txpool.pending 
 
-### txpool.inspect 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明: 获取交易池已打包的未确认交易列表
+- 函数定义：func Pending() ([]*ptnjson.TxPoolPendingJson, error)
+- 参数说明：
+  - 无
+- 返回值说明：
+  - txpoolPendingJson的列表信息
+  - error 错误信息
 
 ### txpool.status
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明: 获取交易池中的交易信息
+- 函数定义  func Status() map[string]hexutil.Uint
+- 参数说明：
+  - 无
+- 返回值说明：
+  - pending：已经打包的交易数
+  - queue：未打包的交易数
+  - orphan：孤儿交易数
 
-### txpool.getPending
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
