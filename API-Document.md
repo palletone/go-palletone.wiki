@@ -140,66 +140,116 @@
 ### personal.listAccounts    
 
 - API 说明
+列出当前所有账户
 - 函数定义
+func (s *PrivateAccountAPI) ListAccounts() []string
 - 参数说明
+无显式参数
 - 返回值说明
+列出当前节点所有账户
+
 
 ### personal.newAccount      
 
 - API 说明
+创建新账户
 - 函数定义
+func (s *PrivateAccountAPI) NewAccount(password string) (string, error)
 - 参数说明
+新账户解锁密码
 - 返回值说明
+创建结果的PTN地址
 
 ### personal.transferPtn     
 
 - API 说明
+从一个地址往另一个地址发送PTN
 - 函数定义
+func (s *PrivateAccountAPI) TransferPtn(from, to string, amount decimal.Decimal, text *string,password string) (*TxExecuteResult, error)
 - 参数说明
+from:发送地址
+to:接收地址
+amount:数量
+text:附加信息
+password:解锁密码
 - 返回值说明
+传输结果结构体
+'''
+type TxExecuteResult struct {
+  TxContent string      `json:"txContent"`
+  TxHash    common.Hash `json:"txHash"`
+  TxSize    string      `json:"txSize"`
+  TxFee     string      `json:"txFee"`
+  Tip       string      `json:"tip"`
+  Warning   string      `json:"warning"`
+}
+'''
 
 
 ### personal.importRawKey    
 
 - API 说明
+加载私钥，并创建账户
 - 函数定义
+func (s *PrivateAccountAPI) ImportRawKey(privkey string, password string) (string, error)
 - 参数说明
+privkey:hex字符串格式私钥
 - 返回值说明
+加载账户后的地址
 
 ### personal.listWallets     
 
 - API 说明
+列出当前所有钱包状态
 - 函数定义
+func (s *PrivateAccountAPI) ListWallets() []rawWallet
 - 参数说明
+无显式参数
 - 返回值说明
-
+钱包状态结构体
+'''
+type rawWallet struct {
+  URL      string             `json:"url"`
+  Status   string             `json:"status"`
+  Failure  string             `json:"failure,omitempty"`
+  Accounts []accounts.Account `json:"accounts,omitempty"`
+}
+'''
 ### personal.lockAccount     
 
 - API 说明
+锁定账户
 - 函数定义
+func (s *PrivateAccountAPI) LockAccount(addrStr string) bool 
 - 参数说明
+PTN地址
 - 返回值说明
+锁定结果，成功或者失败
 
 ### personal.openWallet      
 
 - API 说明
+打开钱包
 - 函数定义
+func (s *PrivateAccountAPI) OpenWallet(url string, passphrase *string) error
 - 参数说明
+钱包url，例如：url: "keystore:///home/pallet/go/go-palletone/build/bin/palletone/keystore/UTC--2019-07-17T07-24-39.431596141Z--P17t9CnH73LFzRLnRfL76embkWpCeS7L518"
 - 返回值说明
+打开钱包结果
 
-### personal.sign            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### personal.unlockAccount 
 
 - API 说明
+解锁账户
 - 函数定义
+func (s *PrivateAccountAPI) UnlockAccount(addrStr string, password string, duration *uint64) (bool, error)
 - 参数说明
+addrStr:PTN地址
+password:解锁密码
+duration:解锁时长
 - 返回值说明
+解锁结果，成功或失败
 
 ## 3.Admin rpc接口
 
