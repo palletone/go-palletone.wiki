@@ -550,7 +550,7 @@
 ### dag.getCommon              
 
 - API 说明：通过key获取数据的接口
-- 函数定义：GetCommon(ctx context.Context, key string) ([]byte, error)
+- 函数定义：func GetCommon(ctx context.Context, key string) ([]byte, error)
 - 请求参数：
 ```
 {
@@ -574,7 +574,7 @@
 ### dag.getCommonByPrefix      
 
 - API 说明：通过前缀查询dag数据库的接口
-- 函数定义：GetCommonByPrefix(ctx context.Context, prefix string) (string, error)
+- 函数定义：func GetCommonByPrefix(ctx context.Context, prefix string) (string, error)
 - 参数说明：
 ```
 {
@@ -598,7 +598,7 @@
 ### dag.getTxByHash          
 
 - API 说明：获取某个交易的具体信息
-- 函数定义：GetTxByHash(ctx context.Context, hashHex string) (string, error)
+- 函数定义：func GetTxByHash(ctx context.Context, hashHex string) (string, error)
 - 参数说明：
 ```
 {
@@ -622,15 +622,15 @@
 ### dag.getUnitByHash          
 
 - API 说明：获取某个hash的Unit信息
-- 函数定义：GetUnitByHash(ctx context.Context, condition string) string
+- 函数定义：func GetUnitByHash(ctx context.Context, condition string) string
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getUnitByHash",
-"params":[
-	 "0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getUnitByHash",
+    "params":[
+	     "0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216"
+	    ],
 	"id":1
 }
 ```
@@ -647,15 +647,15 @@
 ### dag.getAddrOutpoints       
 
 - API 说明：获取某个地址的所有outpoints信息
-- 函数定义：GetAddrOutpoints(ctx context.Context, addr string) (string, error) 
+- 函数定义：func GetAddrOutpoints(ctx context.Context, addr string) (string, error) 
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getAddrOutpoints",
-"params":[
-	 "P1KRsLzHFTERXB5sUbmD72EturderGFkBo6"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getAddrOutpoints",
+    "params":[
+	     "P1KRsLzHFTERXB5sUbmD72EturderGFkBo6"
+	    ],
 	"id":1
 }
 ```
@@ -671,15 +671,15 @@
 ### dag.getUnitByNumber        
 
 - API 说明：获取某个高度的unit信息
-- 函数定义：GetUnitByNumber(ctx context.Context, condition string) string
+- 函数定义：func GetUnitByNumber(ctx context.Context, condition string) string
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getUnitByNumber",
-"params":[
-	 "1"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getUnitByNumber",
+    "params":[
+	     "1"
+	    ],
 	"id":1
 }
 ```
@@ -696,14 +696,13 @@
 ### dag.stableUnitNum          
 
 - API 说明：获取当前稳定单元个数
-- 函数定义：StableUnitNum() uint64
+- 函数定义：func StableUnitNum() uint64
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_stableUnitNum",
-"params":[
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_stableUnitNum",
+    "params":[],
 	"id":1
 }
 ```
@@ -720,15 +719,15 @@
 ### dag.getFastUnitIndex       
 
 - API 说明：获取dag里某条链的最新高度信息
-- 函数定义：GetFastUnitIndex(ctx context.Context, assetid string) string
+- 函数定义：func GetFastUnitIndex(ctx context.Context, assetid string) string
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getFastUnitIndex",
-"params":[
-	 "ptn"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getFastUnitIndex",
+    "params":[
+	     "ptn"
+	    ],
 	"id":1
 }
 ```
@@ -745,15 +744,15 @@
 ### dag.getHeaderByHash        
 
 - API 说明：获取某个hash的header信息
-- 函数定义：GetHeaderByHash(ctx context.Context, condition string) (string, error)
+- 函数定义：func GetHeaderByHash(ctx context.Context, condition string) (string, error)
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getHeaderByHash",
-"params":[
-	 "0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getHeaderByHash",
+    "params":[
+	     "0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216"
+	    ],
 	"id":1
 }
 ```
@@ -770,15 +769,15 @@
 ### dag.getHeaderByNumber      
 
 - API 说明: 获取某个高度的header信息
-- 函数定义: GetHeaderByNumber(ctx context.Context, condition string) (string, error)
+- 函数定义: func GetHeaderByNumber(ctx context.Context, condition string) (string, error)
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getHeaderByNumber",
-"params":[
-	 "1"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getHeaderByNumber",
+    "params":[
+	     "1"
+	    ],
 	"id":1
 }
 ```
@@ -794,16 +793,16 @@
 
 ### dag.getTxByReqId           
 
-- API 说明：
-- 函数定义：
+- API 说明：通过reqid获取某个交易
+- 函数定义：func GetTxByReqId(reqid string) (*ptnJson.Tx,error)
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getUnitByNumber",
-"params":[
-	 "1"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getTxByReqId",
+    "params":[
+	     ""
+	    ],
 	"id":1
 }
 ```
@@ -813,22 +812,22 @@
 {
 	"jsonrpc": "2.0",
 	"id": 1,
-	"result": "{"unit_header":{"parents_hash":["0xedf32d8d77ca93437ed593fafb7d219b48b0673163b50a734ad44988fbe4384d"],"hash":"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f","mediator_address":"P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ","mediator_pubkey":"026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1","mediator_sign":"3045022100ad499a73139444d027a3692bcda0fc9b0dc1e266f335ee9a01bc7389176f2cc902201d23a61f97dc73876767dc65db9a441b2a73ee0d17792228ab5e75c58c3062d8","group_sign":"","group_pubKey":"","root":"0x81d8cb5611e3d320873f74cbc85195e49323e9189b4de7716ab8d299a43e4705","txs_illegal":[],"index":{"asset_id":"PTN","index":1},"extra":"","creation_time":"2019-07-01T19:29:14+08:00"},"transactions":[{"tx_hash":"0x0fbf56abd55ba37fc7c0f6659ef8620ab239e711e3dae228045cb70dd4fb3276","tx_size":128,"payment":[],"fee":0,"account_state_update":null,"data":[],"contract_tpl":null,"contract_deploy":null,"contract_invoke":{"row_number":0,"contract_id":"PCGTta3M4t3yXu8uRgkKvaWd2d8DRUp5qmM","args":[],"read_set":"[]","write_set":"[{\"is_delete\":false,\"key\":\"Addr:P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\",\"value\":\"0.00015PTN;\"}]","payload":"","error_code":0,"error_message":""},"contract_stop":null,"signature":null,"install_request":null,"deploy_request":null,"invoke_request":null,"stop_request":null}],"unit_hash":"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f","unit_size":380}"
+	"result": "{"item":"transaction_info","info":{"tx_hash":"0xae8ea7e5bf61da3964e634a779dbd1f2e29880fd13b5f9873bcdef864a49ce10","tx_size":230,"payment":[{"inputs":[{"txid":"0x575c888b6eb2cea7934b8ff825541e801fa2f9739d22a541882c9812aed5e02f","message_index":0,"out_index":6,"unlock_script":"304402201360c4a6b8324243a35e2fdf72c7e52e4149214ea9aa6af36a32df361d38726902204478835b19a1737ad0c0a18279663cd0d6d09c7db5516538be43ea6be84254c001 021811f05e44b65c4b2c44a6094267025d7fe2fa78cfce8745bc6d3c518a3dcb80","from_address":""}],"outputs":[{"amount":10000,"asset":"PTN","to_address":"P1KRsLzHFTERXB5sUbmD72EturderGFkBo6","lock_script":"OP_DUP OP_HASH160 ca2645d37794e9e2bedbb0c4ae3d5c07980ae804 OP_EQUALVERIFY OP_CHECKSIG"}],"locktime":0,"number":0}],"fee":0,"account_state_update":null,"data":[],"contract_tpl":null,"contract_deploy":null,"contract_invoke":null,"contract_stop":null,"signature":null,"install_request":null,"deploy_request":null,"invoke_request":null,"stop_request":null,"unit_hash":"0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216","unit_height":24719,"timestamp":"2019-07-17T09:24:00+08:00","tx_index":1},"hex":""}"
 }
 ```
 
 ### dag.getUnitSummaryByNumber 
 
 - API 说明：获取某个高度的unit信息
-- 函数定义：GetUnitSummaryByNumber(ctx context.Context, condition string) string
+- 函数定义：func GetUnitSummaryByNumber(ctx context.Context, condition string) string
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getUnitSummaryByNumber",
-"params":[
-	 "1"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getUnitSummaryByNumber",
+    "params":[
+	     "1"
+	    ],
 	"id":1
 }
 ```
@@ -844,15 +843,14 @@
 
 ### dag.headUnitNum            
 
-- API 说明：
-- 函数定义：
+- API 说明：获取最新单元的高度
+- 函数定义：func HeadUnitNum() uint64
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_headUnitNum",
-"params":[
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_headUnitNum",
+    "params":[],
 	"id":1
 }
 ```
@@ -864,15 +862,14 @@
 
 ### dag.headUnitHash          
 
-- API 说明
-- 函数定义
+- API 说明：获取最新单元的hash
+- 函数定义: func HeadUnitHash() string
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_headUnitHash",
-"params":[
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_headUnitHash",
+    "params":[],
 	"id":1
 }
 ```
@@ -884,15 +881,14 @@
 
 ### dag.headUnitTime           
 
-- API 说明
-- 函数定义
+- API 说明：获取最新单元的时间戳
+- 函数定义: func HeadUnitTime() uint64
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_headUnitTime",
-"params":[
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_headUnitTime",
+    "params":[],
 	"id":1
 }
 ```
@@ -904,16 +900,16 @@
 
 ### dag.getAddrUtxos           
 
-- API 说明：
-- 函数定义：
+- API 说明：获取某个地址的所有utxo
+- 函数定义：func GetAddrUtxos(addr string) ([]*ptnjson.UtxoJson, error)
 - 参数说明：
 ```
-  {
-"jsonrpc":"2.0",
-"method":"dag_getAddrUtxos",
-"params":[
-	 "P1KRsLzHFTERXB5sUbmD72EturderGFkBo6"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getAddrUtxos",
+    "params":[
+	     "P1KRsLzHFTERXB5sUbmD72EturderGFkBo6"
+	    ],
 	"id":1
 }
 ```
@@ -930,15 +926,15 @@
 ### dag.getTxHashByReqId       
 
 - API 说明：根据reqid获取某个交易的hash
-- 函数定义：GetTxHashByReqId(ctx context.Context, hashHex string) (string, error)
+- 函数定义：func GetTxHashByReqId(ctx context.Context, hashHex string) (string, error)
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getTxHashByReqId",
-"params":[
-	 "ae8b5d390df6b3e897abad08558049bada9d813e91b0b322d0bd9315fdbfe8a0"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getTxHashByReqId",
+    "params":[
+	     "ae8b5d390df6b3e897abad08558049bada9d813e91b0b322d0bd9315fdbfe8a0"
+	    ],
 	"id":1
 }
 ```
@@ -955,15 +951,15 @@
 ### dag.getTxHashByReqId       
 
 - API 说明：根据reqid获取某个交易
-- 函数定义：GetTxByReqId(ctx context.Context, hashHex string) (string, error)
+- 函数定义：func GetTxByReqId(ctx context.Context, hashHex string) (string, error)
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getTxByReqId",
-"params":[
-	 "ae8b5d390df6b3e897abad08558049bada9d813e91b0b322d0bd9315fdbfe8a0"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getTxByReqId",
+    "params":[
+	     "ae8b5d390df6b3e897abad08558049bada9d813e91b0b322d0bd9315fdbfe8a0"
+	    ],
 	"id":1
 }
 ```
@@ -980,15 +976,15 @@
 ### dag.getUnitsByIndex        
 
 - API 说明：根据高度区间和token类型获取所有unit信息
-- 函数定义：GetUnitsByIndex(ctx context.Context, start, end decimal.Decimal, asset string) string
+- 函数定义：func GetUnitsByIndex(ctx context.Context, start, end decimal.Decimal, asset string) string
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getUnitsByIndex",
-"params":[
-	 1,1,"ptn"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getUnitsByIndex",
+    "params":[
+	     1,1,"ptn"
+	    ],
 	"id":1
 }
 ```
@@ -1005,15 +1001,15 @@
 ### dag.getHexCommon           
 
 - API 说明: 获取某个hex的value
-- 函数定义: GetHexCommon(ctx context.Context, key string) (string, error)
+- 函数定义: func GetHexCommon(ctx context.Context, key string) (string, error)
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getHexCommon",
-"params":[
-	 "versions"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getHexCommon",
+    "params":[
+	     "versions"
+	    ],
 	"id":1
 }
 ```
@@ -1028,15 +1024,15 @@
 ### dag.getTxPoolTxByHash      
 
 - API 说明: 根据hash获取某个txpool tx信息
-- 函数定义：GetTxPoolTxByHash(ctx context.Context, hex string) (string, error)
+- 函数定义：func GetTxPoolTxByHash(ctx context.Context, hex string) (string, error)
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getTxPoolTxByHash",
-"params":[
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getTxPoolTxByHash",
+    "params":[
 	 "0x0ee61e8797d24176b9689a6617b5d9f89dfd888c665ee810a63a682d83641bb2"
-	],
+	    ],
 	"id":1
 }
 ```
@@ -1053,14 +1049,14 @@
 ### dag.getUnstableUnits       
 
 - API 说明：获取当前dag里未稳定的单元
-- 函数定义：GetUnstableUnits() []*ptnjson.UnitSummaryJson
+- 函数定义：func GetUnstableUnits() []*ptnjson.UnitSummaryJson
 - 参数说明：
 ```
-  {
-"jsonrpc":"2.0",
-"method":"dag_getUnstableUnits",
-"params":[
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getUnstableUnits",
+    "params":[
+	    ],
 	"id":1
 }
 ```
@@ -1131,15 +1127,15 @@
 
 ### dag.getAllUtxos            
 
-- API 说明:获取所有未花费的Utxo
-- 函数定义:
+- API 说明: 获取所有未花费的Utxo
+- 函数定义: func GetAllUtxos() ([]*ptnjson.UtxoJson, error)
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getAllUtxos",
-"params":[
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getAllUtxos",
+    "params":[
+	    ],
 	"id":1
 }
 ```
@@ -1153,16 +1149,16 @@
 
 ### dag.getTxSearchEntry       
 
-- API 说明
-- 函数定义
+- API 说明 获取某个交易在被打包单元里的索引及单元信息
+- 函数定义 func GetTxSearchEntry(hash common.Hash) (*ptnjson.TxSerachEntryJson, error)
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getUnitByNumber",
-"params":[
-	 "1"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getTxSearchEntry",
+    "params":[
+	     "0x0ee61e8797d24176b9689a6617b5d9f89dfd888c665ee810a63a682d83641bb2"
+	    ],
 	"id":1
 }
 ```
@@ -1172,22 +1168,22 @@
 {
 	"jsonrpc": "2.0",
 	"id": 1,
-	"result": "{\"unit_header\":{\"parents_hash\":[\"0xedf32d8d77ca93437ed593fafb7d219b48b0673163b50a734ad44988fbe4384d\"],\"hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"mediator_address\":\"P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\",\"mediator_pubkey\":\"026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1\",\"mediator_sign\":\"3045022100ad499a73139444d027a3692bcda0fc9b0dc1e266f335ee9a01bc7389176f2cc902201d23a61f97dc73876767dc65db9a441b2a73ee0d17792228ab5e75c58c3062d8\",\"group_sign\":\"\",\"group_pubKey\":\"\",\"root\":\"0x81d8cb5611e3d320873f74cbc85195e49323e9189b4de7716ab8d299a43e4705\",\"txs_illegal\":[],\"index\":{\"asset_id\":\"PTN\",\"index\":1},\"extra\":\"\",\"creation_time\":\"2019-07-01T19:29:14+08:00\"},\"transactions\":[{\"tx_hash\":\"0x0fbf56abd55ba37fc7c0f6659ef8620ab239e711e3dae228045cb70dd4fb3276\",\"tx_size\":128,\"payment\":[],\"fee\":0,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":{\"row_number\":0,\"contract_id\":\"PCGTta3M4t3yXu8uRgkKvaWd2d8DRUp5qmM\",\"args\":[],\"read_set\":\"[]\",\"write_set\":\"[{\\\"is_delete\\\":false,\\\"key\\\":\\\"Addr:P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\\\",\\\"value\\\":\\\"0.00015PTN;\\\"}]\",\"payload\":\"\",\"error_code\":0,\"error_message\":\"\"},\"contract_stop\":null,\"signature\":null,\"install_request\":null,\"deploy_request\":null,\"invoke_request\":null,\"stop_request\":null}],\"unit_hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"unit_size\":380}"
+	"result": "{"item":"tx_entry","info":{"unit_hash":"0xb514597142f349c71a5f3c77b760d143bc82fddbb061e62e588b69339b4b0257","asset_id":"","unit_index":25902,"tx_index":1},"hex":""}"
 }
 ```
 
 ### dag.getUtxoEntry           
 
 - API 说明: 获取某个utxo
-- 函数定义: 
+- 函数定义: func GetUtxoEntry()
 - 参数说明：
 ```
- {
-"jsonrpc":"2.0",
-"method":"dag_getUtxoEntry",
-"params":[
-	 "1"
-	],
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getUtxoEntry",
+    "params":[
+	         ""
+	    ],
 	"id":1
 }
 ```
