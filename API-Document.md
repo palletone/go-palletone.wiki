@@ -55,10 +55,17 @@
 
 ### ptn.getProofTxInfoByHash      
 
-- API 说明
+- API 说明：在轻节点上通过交易Hahs进行SPV验证
 - 函数定义
-- 参数说明
+- 参数说明：交易hash
 - 返回值说明
+```
+{
+成功：ok
+失败：error
+超时：timeout
+}
+```
 
 ### ptn.pendingTransactions       
 
