@@ -210,18 +210,26 @@
 
 ### admin.addCorsPeer          
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：添加跨域节点
+- 函数定义：AddCorsPeer
+- 参数说明：
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 
 ### admin.peers                
 
-- API 说明
-- 函数定义
+- API 说明：查看当前节点的所有对端节点
+- 函数定义：PublicAdminAPI Peers
 - 参数说明
-- 返回值说明
+- 返回值说明：返回所有当前节点的对端节点
+
 
 ### admin.sleep                
 
@@ -232,21 +240,32 @@
 
 ### admin.stopRPC              
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：停止本节点的RPC服务
+- 函数定义：PrivateAdminAPI StopRPC
+- 参数说明：无参数
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.addPeer              
 
-- API 说明
-- 函数定义
+- API 说明：添加静态节点
+- 函数定义：PrivateAdminAPI AddPeer
 - 参数说明
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.corsInfo             
 
-- API 说明
+- API 说明：查看本节点的跨域协议
 - 函数定义
 - 参数说明
 - 返回值说明
@@ -309,7 +328,6 @@
 - 函数定义
 - 参数说明
 - 返回值说明
-
 
 ## 4.DAG rpc接口
 
