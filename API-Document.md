@@ -4,10 +4,10 @@
 
 ### ptn.decodeTx                  
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明  将一个hex的Tx对象解码为Json格式的Tx对象
+- 函数定义  DecodeTx(ctx context.Context, hex string) (string, error) 
+- 参数说明  rlp编码后的Tx对象hex格式
+- 返回值说明  Json格式的Tx对象
 
 ### ptn.listSysConfig             
 
@@ -63,10 +63,10 @@
 
 ### ptn.encodeTx                  
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明  将一个Json格式的Tx对象编码为Rlp格式的Hex对象
+- 函数定义  EncodeTx(ctx context.Context, jsonStr string) (string, error)
+- 参数说明  Json格式的Tx字符串
+- 返回值说明  Rlp编码格式的Tx对象的Hex字符串
 
 
 ### ptn.proofTransactionByRlptx
