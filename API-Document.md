@@ -9,13 +9,35 @@
 - 参数说明
 - 返回值说明
 
+---
+
 ### ptn.listSysConfig             
 
 - API 说明
+
+  获取当前区块链的所有配置参数，区块链浏览器专用。
+
 - 函数定义
+
+  ```go
+  ListSysConfig() ([]*ptnjson.ConfigJson, error)
+  ```
+
 - 参数说明
+
+  无
+
 - 返回值说明
 
+  ```go
+  // 配置参数的键值对，区块链浏览器专用
+  type ConfigJson struct {
+    Key   string `json:"key"`   // 配置参数的key
+    Value string `json:"value"` // 配置参数的value
+  }
+  ```
+
+---
 
 ### ptn.getProofTxInfoByHash
 
@@ -27,14 +49,29 @@
 ["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
 ```
 
-
+---
 
 ### ptn.getChainParameters        
 
 - API 说明
+
+  获取当前区块链的所有配置参数以及对应的值
+
 - 函数定义
+
+  ```go
+  GetChainParameters() (*core.ChainParameters, error)
+  ```
+
 - 参数说明
+
+  无
+
 - 返回值说明
+
+配置参数的字段名以及对应的值
+
+---
 
 ### ptn.getTokenTxHistory         
 
@@ -116,31 +153,42 @@ func (s *PrivateAccountAPI) NewAccount(password string) (string, error)
 - 返回值说明
 创建结果的PTN地址
 
+---
+
 ### personal.transferPtn     
 
 - API 说明
-从一个地址往另一个地址发送PTN
-- 函数定义
-func (s *PrivateAccountAPI) TransferPtn(from, to string, amount decimal.Decimal, text *string,password string) (*TxExecuteResult, error)
-- 参数说明
-from:发送地址
-to:接收地址
-amount:数量
-text:附加信息
-password:解锁密码
-- 返回值说明
-传输结果结构体
-```
-type TxExecuteResult struct {
-  TxContent string      `json:"txContent"`
-  TxHash    common.Hash `json:"txHash"`
-  TxSize    string      `json:"txSize"`
-  TxFee     string      `json:"txFee"`
-  Tip       string      `json:"tip"`
-  Warning   string      `json:"warning"`
-}
-```
 
+  从一个地址往另一个地址转移PTN
+
+- 函数定义
+
+  ```go
+  func (s *PrivateAccountAPI) TransferPtn(from, to string, amount decimal.Decimal, text *string,password string) (*TxExecuteResult, error)
+  ```
+
+- 参数说明
+
+  from:发送地址
+  to:接收地址
+  amount:数量
+  text:附加信息
+  password:解锁密码
+
+- 返回值说明
+
+  ```go
+  type TxExecuteResult struct {
+    TxContent string      `json:"txContent"` // 交易内容
+    TxHash    common.Hash `json:"txHash"`    // 交易hash
+    TxSize    string      `json:"txSize"`    // 交易大小
+    TxFee     string      `json:"txFee"`     // 交易费用
+    Tip       string      `json:"tip"`       // 提示
+    Warning   string      `json:"warning"`   // 警告
+  }
+  ```
+
+---
 
 ### personal.importRawKey    
 
@@ -286,19 +334,34 @@ duration:解锁时长
 }
 ```
 
+---
+
 ### admin.addTrustedPeer       
 
-- API 说明：添加可信节点
+- API 说明
+
+  添加可信节点
+
 - 函数定义
+
+  ```go
+  AddTrustedPeer(url string) (bool, error)
+  ```
+
 - 参数说明
-```
-"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
-```
+
+  ```bash
+  "pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+  ```
+
 - 返回值说明
-```
-成功：true
-失败：false
-```
+
+  ```bash
+  成功：true
+  失败：false
+  ```
+
+---
 
 ### admin.corsPeers            
 
@@ -378,19 +441,34 @@ duration:解锁时长
 }
 ```
 
+---
+
 ### admin.removeTrustedPeer    
 
-- API 说明：删除可信节点
+- API 说明
+  
+  删除可信节点
+
 - 函数定义
+
+  ```go
+  RemoveTrustedPeer(url string) (bool, error)
+  ```
+
 - 参数说明
-```
-"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
-```
+
+  ```bash
+  "pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+  ```
+
 - 返回值说明
-```
-成功：true
-失败：false
-```
+
+  ```bash
+  成功：true
+  失败：false
+  ```
+
+---
 
 ## 4.DAG rpc接口
 
@@ -454,14 +532,18 @@ duration:解锁时长
 - 返回值说明：
   - result：单元的详细信息（Json序列化后的）
 
+---
+
 ### dag.stableUnitNum          
 
-- API 说明：获取当前稳定单元个数
-- 函数定义：func StableUnitNum() uint64
+- API 说明：获取当前最高稳定单元的编号
+- 函数定义：StableUnitNum() uint64
 - 参数说明：
   - 无
 - 返回值说明：
-  - result: 稳定单元总数
+  - result: 最高稳定单元的编号
+
+---
 
 ### dag.getFastUnitIndex       
 
@@ -507,30 +589,37 @@ duration:解锁时长
 - 返回值说明：
   - result：单元的详细信息，json序列化后的字符串格式
 
+---
+
 ### dag.headUnitNum            
 
 - API 说明：获取最新单元的高度
-- 函数定义：func HeadUnitNum() uint64
+- 函数定义：HeadUnitNum() uint64
 - 参数说明：
   - 无
-- 返回值说明：
+- 返回值说明：最新单元的高度
 
+---
 
 ### dag.headUnitHash          
 
 - API 说明：获取最新单元的hash
-- 函数定义: func HeadUnitHash() string
+- 函数定义: HeadUnitHash() string
 - 参数说明：
   - 无
-- 返回值说明：
+- 返回值说明：最新单元的hash
+
+---
 
 ### dag.headUnitTime           
 
 - API 说明：获取最新单元的时间戳
-- 函数定义: func HeadUnitTime() uint64
+- 函数定义: HeadUnitTime() string
 - 参数说明：
   - 无
-- 返回值说明：
+- 返回值说明：最新单元的时间戳
+
+---
 
 ### dag.getAddrUtxos           
 
@@ -630,11 +719,11 @@ duration:解锁时长
 - 返回值说明：
 
 ---
+---
 
 ## 5.Mediator rpc接口
 
-
-### mediator.apply                
+### mediator.apply
 
 - API 说明
 
@@ -1642,6 +1731,7 @@ type ContractDeployRsp struct {
   - string：合约交易请求Id
   - error：错误信息
 
+---
 
 ### contract.depositContractInvoke
 
@@ -1659,6 +1749,8 @@ type ContractDeployRsp struct {
   - string：合约执行结果
   - error：错误信息
 
+---
+
 ### contract.sysConfigContractInvoke
 
 - API 说明：系统配置合约执行
@@ -1673,7 +1765,8 @@ type ContractDeployRsp struct {
 - 返回值说明
   - string：合约执行结果 
   - error：错误信息
-  
+
+---  
 
 ### contract.depositContractQuery
 
@@ -1686,6 +1779,8 @@ type ContractDeployRsp struct {
   - string：查询结果
   - error：错误信息
 
+---
+
 ###  contract.sysConfigContractQuery      
 
 - API 说明：系统配置合约执行结果查询
@@ -1697,6 +1792,7 @@ type ContractDeployRsp struct {
   - string：查询结果
   - error：错误信息
 
+---
 
 ### contract.getAllContractsUsedTemplateId           
 
@@ -1826,7 +1922,6 @@ type ContractTemplateJson struct {
 
 ```
   - error：错误信息
-
 
 ### contract.listAllContracts
 
