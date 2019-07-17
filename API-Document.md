@@ -2,35 +2,8 @@
 
 ## 1.PTN rpc接口
 
-### ptn._requestManager     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.ccstop                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.createRawTransaction      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.filter                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getGetChainParameters     
 
 - API 说明
 - 函数定义
@@ -51,13 +24,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.accounts                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.cmdCreateTransaction      
 
 - API 说明
@@ -72,63 +38,7 @@
 - 参数说明
 - 返回值说明
 
-### ptn.forking                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getJuryAccount            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getUnitByHash             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.sendRawTransaction        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.addressBalanceStatistics  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.compile                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.defaultAccount            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getAccounts               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getPendingTransactions    
 
 - API 说明
 - 函数定义
@@ -142,33 +52,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.setJuryAccount            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.ccdeploy                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.defaultBlock              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getBalance                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.getProofTxInfoByHash      
 
@@ -291,28 +174,7 @@
 
 ## 2.Personal rpc接口
 
-### personal._requestManager 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### personal.getListWallets  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### personal.listAccounts    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### personal.llistAccounts   
 
 - API 说明
 - 函数定义
@@ -326,13 +188,6 @@
 - 参数说明
 - 返回值说明
 
-### personal.sendTransaction 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### personal.transferPtn     
 
 - API 说明
@@ -340,12 +195,6 @@
 - 参数说明
 - 返回值说明
 
-### personal.getListAccounts 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### personal.importRawKey    
 
@@ -1633,11 +1482,60 @@ medAddStr string // mediator地址
 
 ### wallet.getAddrTxHistory            
 
-- API 说明
+- API 说明:获取地址的交易记录
 - 函数定义
+(s *PublicWalletAPI)GetAddrTxHistory(ctx context.Context, addr string) ([]*ptnjson.TxHistoryJson, error)
 - 参数说明
+addr为PTN地址
 - 返回值说明
+地址交易记录的结构体
+- 请求示例
+'''
+{"jsonrpc":"2.0","method":"wallet_getAddrTxHistory","params":["P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm"],"id":1}
 
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        {
+            "tx_hash": "0xc4d08b7b812a5d9e7ded6575ba4bf1f111e84d57c4e8c1194ea4ee6063e28230",
+            "tx_size": 364,
+            "payment": {
+                "inputs": [
+                    {
+                        "txid": "0xcea081feb800da28aabaf1e964f06cbaed8dfc72558439bdff0a22e42e0978c9",
+                        "message_index": 0,
+                        "out_index": 1,
+                        "unlock_script": "1a88d8fff9f6e69680059e7df1a176f60c9b9597437fb73a83228abdb673da5f47a51725b399d05495a6bac366c1b9ae1ee4a3326e330b02eabff022578bd67e01 02c06e485a0cbccfcdc18dafa91af89865388cc8f14b52c10ec472498edda687fe",
+                        "from_address": "P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "amount": 100000000000,
+                        "asset": "PTN",
+                        "to_address": "P1GDBkAAGktTDTPRUeAZE1KT7HcL3eZ46zc",
+                        "lock_script": "OP_DUP OP_HASH160 a6d7d8d67fe54e0da4480fe4708f649c80006d44 OP_EQUALVERIFY OP_CHECKSIG"
+                    },
+                    {
+                        "amount": 663100000000,
+                        "asset": "PTN",
+                        "to_address": "P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm",
+                        "lock_script": "OP_DUP OP_HASH160 c3651067bd81a5974773184c5004a462ad9765c8 OP_EQUALVERIFY OP_CHECKSIG"
+                    }
+                ],
+                "locktime": 12
+            },
+            "data": {
+                "main_data": "http://www.bejson.com",
+                "extra_data": "P1GDBkAAGktTDTPRUeAZE1KT7HcL3eZ46zc"
+            },
+            "invoke_request": null,
+            "timestamp": "2019-05-08 17:18:12 +0800 CST"
+        }
+    ]
+}
+'''
 ### wallet.getFileInfoByFileHash       
 
 - API 说明：根据存证文件哈希查询存证信息
@@ -1681,7 +1579,8 @@ medAddStr string // mediator地址
 
 - API 说明:创建交易构建存证信息
 - 函数定义：CreateProofTransaction( params string, password string) (common.Hash, error)
-- 参数说明：{"jsonrpc":"2.0","method":"wallet_createProofOfExistenceTx","params":["P15P5oHLjvoqMHKXjcV2joHYanTnMBDrZzG","存证","附加信息","A","1"],"id":1}
+- 参数说明：
+{"jsonrpc":"2.0","method":"wallet_createProofOfExistenceTx","params":["P15P5oHLjvoqMHKXjcV2joHYanTnMBDrZzG","存证","附加信息","A","1"],"id":1}
 
 ```
 P15P5oHLjvoqMHKXjcV2joHYanTnMBDrZzG 交易发起方地址 
@@ -1696,11 +1595,22 @@ id：1 区块链内部标记（固定值）
 
 ### wallet.getAddrUtxos                
 
-- API 说明
+- API 说明 获取地址所有的UTXO
 - 函数定义
+GetAddrUtxos(addr common.Address) (map[modules.OutPoint]*modules.Utxo, error)
 - 参数说明
+将获取UTXO的地址
 - 返回值说明
-
+返回值为地址的UTXO
+示例：
+'''
+{"jsonrpc":"2.0","method":"wallet_getAddrUtxos","params":["P1Pn45yitddV7qL9EXhPKCkiqkqDjj2mEEn"],"id":1}
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "{\"item\":\"address_utxos\",\"info\":[{\"txid\":\"0xe4e024bdf9c3c650f6feed3836c8d5e6e48fd5cd196270d7e3b147e2dd329213\",\"message_index\":0,\"out_index\":1,\"amount\":99999989900000000,\"asset\":\"PTN\",\"pk_script_hex\":\"0x76a914f9d80fbaaf56c4fadead8c5ab135600610eb1aae88ac\",\"pk_script_string\":\"OP_DUP OP_HASH160 f9d80fbaaf56c4fadead8c5ab135600610eb1aae OP_EQUALVERIFY OP_CHECKSIG\",\"create_time\":\"2019-05-09T11:00:42+08:00\",\"lock_time\":0,\"flag_status\":\"normal\",\"coin_days\":0,\"amount_with_interest\":99999989900000000}]}"
+}
+'''
 ### wallet.getFileInfoByTxid           
 
 - API 说明：根据交易哈希值查询存证信息
@@ -1724,16 +1634,37 @@ id：1 区块链内部标记（固定值）
 ### wallet.getPtnTestCoin              
 
 - API 说明
+GetPtnTestCoin(ctx context.Context, from string, to string, amount, password string, duration *uint64) (common.Hash, error) 
 - 函数定义
+从水龙头地址获取测试币
 - 参数说明
+from:发送测试币的地址
+to:接收测试币的地址
+amount:发送数量
+password:发送地址的私钥解锁密码
+duration:地址解锁时间
 - 返回值说明
+水龙头地址发送测试币后的交易hash值
+请求示例
+{"jsonrpc":"2.0","method":"wallet_getPtnTestCoin","params":["P15GK12gMx7Ei979MqSjsi7GgZf5Y2dn66e","P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG","10","1",10],"id":1}
 
 ### wallet.transferPTN                 
 
 - API 说明
+从一个地址给另一个地址转帐
 - 函数定义
+TransferPtn(ctx context.Context, from string, to string,
+amount decimal.Decimal, fee decimal.Decimal, Extra string, password string, duration *uint64)
 - 参数说明
+from:发送测试币的地址
+to:接收测试币的地址
+amount:发送数量
+fee:手续费
+Extra:附加信息
+password:发送地址的私钥解锁密码
+duration:地址解锁时间
 - 返回值说明
+交易hash值
 
 ### wallet.createProofTransaction      
 
@@ -1760,16 +1691,25 @@ id：1 区块链内部标记（固定值）
 ### wallet.getAllTokenInfo             
 
 - API 说明
+获取所有PRC20和PRC721 token 信息
 - 函数定义
+GetAllTokenInfo(ctx context.Context) (string, error) 
 - 参数说明
+无需显式指定
 - 返回值说明
+
+所有PRC20和PRC721 token 信息
 
 ### wallet.getOneTokenInfo             
 
 - API 说明
+获取某一种PRC20和PRC721 token 信息
 - 函数定义
+GetOneTokenInfo(ctx context.Context, symbol string) (string, error)
 - 参数说明
+token 的symbol，即简称
 - 返回值说明
+该种token的信息
 
 ### wallet.getStxo                     
 
@@ -1830,299 +1770,292 @@ id：1 区块链内部标记（固定值）
 ### contract.ccinstall                     
 
 - API 说明：本地接口测试，完成用户合约模板的本地安装
-- 
+ 
 - 函数定义
--  Ccinstall(ccname, ccpath, ccversion, ccdescription, ccabi, cclanguage string) (hexutil.Bytes, error)
+  Ccinstall(ccname, ccpath, ccversion, ccdescription, ccabi, cclanguage string) (hexutil.Bytes, error)
 - 参数说明
-- ccname：模板名称
-- ccpath：模板安装路径
-- ccversion：模板版本号
-- ccdescription：模板描述
-- ccabi：abi描述
-- cclanguage：模板语言类型
+  - ccname：模板名称
+  - ccpath：模板安装路径
+  - ccversion：模板版本号
+  - ccdescription：模板描述
+  - ccabi：abi描述
+  - cclanguage：模板语言类型
+
 - 返回值说明
-- hexutil.Bytes：模板Id
-- error：错误信息
+  - hexutil.Bytes：模板Id
+  - error：错误信息
 
 ### contract.ccdeploy                      
 
 - API 说明：本地接口测试，完成合约模板的本地部署
 - 函数定义
-- Ccdeploy(templateId string, param []string) (*ContractDeployRsp, error)
+ Ccdeploy(templateId string, param []string) (*ContractDeployRsp, error)
 - 参数说明
-- templateId:合约模板Id
-- param：部署合约模板时指定init参数
+  - templateId:合约模板Id
+  - param：部署合约模板时指定init参数
 - 返回值说明
-- ContractDeployRsp：部署合约返回信息，包含了请求Id及合约Id
-- error：错误信息
+  - ContractDeployRsp：部署合约返回信息，包含了请求Id及合约Id
+  - error：错误信息
 
 ### contract.ccinvoke                      
 
 - API 说明：本地接口测试，完成合约调用
 - 函数定义
-- Ccinvoke(contractAddr string, param []string)(string, error)
+  Ccinvoke(contractAddr string, param []string)(string, error)
 - 参数说明
-- contractAddr：合约地址
-- param：合约执行参数
+  - contractAddr：合约地址
+  - param：合约执行参数
 - 返回值说明
-- string：合约执行结果
-- error：合约执行错误信息
+  - string：合约执行结果
+  - error：合约执行错误信息
 
 ### contract.ccquery                       
 
 - API 说明：合约执行结果查询
 - 函数定义
-- Ccquery(contractAddr string, param []string, timeout uint32) (string, error) 
+  Ccquery(contractAddr string, param []string, timeout uint32) (string, error) 
 - 参数说明
-- contractAddr：合约地址
-- param：合约查询参数
-- timeout：合约查询超时时间
+  - contractAddr：合约地址
+  - param：合约查询参数
+  - timeout：合约查询超时时间
 - 返回值说明
-- string：合约查询结果
-- error：错误信息
+  - string：合约查询结果
+  - error：错误信息
 
 
 ### contract.ccinstalltx                   
 
 - API 说明：合约模板安装
 - 函数定义
-- Ccinstalltx(from, to, daoAmount, daoFee, tplName, path, version, ccdescription, ccabi, cclanguage string, addr []string) (*ContractInstallRsp, error) 
+  Ccinstalltx(from, to, daoAmount, daoFee, tplName, path, version, ccdescription, ccabi, cclanguage string, addr []string) (*ContractInstallRsp, error) 
 - 参数说明
-- from：
-- to：
-- daoAmount：
-- daoFee：
-- tplName：模板名称
-- path：模板文件路径
-- version：模板名称
-- ccdescription：模板描述
-- ccabi：abi描述
-- cclanguage：模板语言类型，默认"go"
-- addr：指定合约部署、执行的节点地址
-- 
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - tplName：模板名称
+  - path：模板文件路径
+  - version：模板名称
+  - ccdescription：模板描述
+  - ccabi：abi描述
+  - cclanguage：模板语言类型，默认"go"
+  - addr：指定合约部署、执行的节点地址
 - 返回值说明
-- ContractInstallRsp：合约安装信息，包括交易请求Id，合约模板Id
-- error：错误信息
+  - ContractInstallRsp：合约安装信息，包括交易请求Id，合约模板Id
+  - error：错误信息
 
 ### contract.ccdeploytx                    
 
 - API 说明：完成合约模板的部署
 - 函数定义
-- Ccdeploytx(ctx context.Context, from, to, daoAmount, daoFee, tplId string, param []string, extData string) (*ContractDeployRsp, error)
+  Ccdeploytx(ctx context.Context, from, to, daoAmount, daoFee, tplId string, param []string, extData string) (*ContractDeployRsp, error)
 - 参数说明
-- from：
-- to：
-- daoAmount：
-- daoFee：
-- tplId：合约模板Id
-- param：合约部署参数，即合约init的指定参数
-- extData：合约部署扩展数据
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - tplId：合约模板Id
+  - param：合约部署参数，即合约init的指定参数
+  - extData：合约部署扩展数据
 - 返回值说明
-- ContractDeployRsp：合约部署信息，包括合约交易请求Id，合约Id
-- error：错误信息
+  - ContractDeployRsp：合约部署信息，包括合约交易请求Id，合约Id
+  - error：错误信息
 
 ### contract.ccinvoketx                    
 
 - API 说明：合约执行，实现合约的invoke功能
 - 函数定义
-- Ccinvoketx(from, to, daoAmount, daoFee, deployId string, param []string, certID string, timeout string) (*ContractDeployRsp, error)
+  Ccinvoketx(from, to, daoAmount, daoFee, deployId string, param []string, certID string, timeout string) (*ContractDeployRsp, error)
 - 参数说明
-- from：
-- to：
-- daoAmount：
-- daoFee：
-- deployId：合约部署Id，即合约Id
-- param：合约执行参数，即合约invoke对应的参数
-- certID：用户证书ID
-- timeout：合约执行超时时间，设置为0，则默认使用配置文件制定超时时间，单位秒
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - deployId：合约部署Id，即合约Id
+  - param：合约执行参数，即合约invoke对应的参数
+  - certID：用户证书ID
+  - timeout：合约执行超时时间，设置为0，则默认使用配置文件制定超时时间，单位秒
 - 返回值说明
-- ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
-- error：错误信息
+  - ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+  - error：错误信息
 
 ### contract.ccinvoketxPass                
 
 - API 说明：合约执行，通过接口指定密码方式解锁账户
 - 函数定义
-- CcinvoketxPass(from, to, daoAmount, daoFee, deployId string, param []string, password string, duration *uint64, certID string) (string, error)
+ CcinvoketxPass(from, to, daoAmount, daoFee, deployId string, param []string, password string, duration *uint64, certID string) (string, error)
 - 参数说明
-- from：
-- to：
-- daoAmount：
-- daoFee：
-- deployId：合约部署Id，即合约Id
-- param：合约执行参数，即合约invoke对应的参数
-- password：账户密码
-- duration：解锁账户有效时间
-- certID：用户证书ID
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - deployId：合约部署Id，即合约Id
+  - param：合约执行参数，即合约invoke对应的参数
+  - password：账户密码
+  - duration：解锁账户有效时间
+  - certID：用户证书ID
 - 返回值说明
-- string：执行结果信息
-- error：错误信息
+  - string：执行结果信息
+  - error：错误信息
 
 ### contract.ccinvokeToken                      
 
 - API 说明：完成token合约执行功能
 - 函数定义
-- CcinvokeToken(from, to, toToken, daoAmount, daoFee, assetToken, amountToken, deployId string, param []string) (*ContractDeployRsp, error) 
+ CcinvokeToken(from, to, toToken, daoAmount, daoFee, assetToken, amountToken, deployId string, param []string) (*ContractDeployRsp, error) 
 - 参数说明
-- from：
-- to：
-- daoAmount：
-- daoFee：
-- assetToken：token资产Id
-- amountToken：token金额
-- deployId：部署Id，即合约Id
-- param：合约执行参数，即合约invoke的参数
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - assetToken：token资产Id
+  - amountToken：token金额
+  - deployId：部署Id，即合约Id
+  - param：合约执行参数，即合约invoke的参数
 - 返回值说明
-- ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
-- error：错误信息
+  - ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+  - error：错误信息
 
 
 ### contract.ccstoptx                      
 
 - API 说明：停止用户合约执行
 - 函数定义
-- Ccstoptx(ctx context.Context, from, to, daoAmount, daoFee, contractId string) (string, error)
+ Ccstoptx(ctx context.Context, from, to, daoAmount, daoFee, contractId string) (string, error)
 - 参数说明
-- from：
-- to：
-- daoAmount：
-- daoFee：
-- contractId：合约Id
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - contractId：合约Id
 - 返回值说明
-- string：合约交易请求Id
-- error：错误信息
-
-
-### contract.getListAll
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.templates   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.constructor
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+  - string：合约交易请求Id
+  - error：错误信息
 
 
 ### contract.depositContractInvoke
 
-- API 说明
+- API 说明:保证金合约执行
 - 函数定义
+  DepositContractInvoke(from, to, daoAmount, daoFee string,
+	param []string) (string, error)
 - 参数说明
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - param：合约执行参数
 - 返回值说明
+  - string：合约执行结果
+  - error：错误信息
 
+### contract.sysConfigContractInvoke
+
+- API 说明：系统配置合约执行
+- 函数定义
+  SysConfigContractInvoke(from, to, daoAmount, daoFee string, param []string) (string, error)
+- 参数说明
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - param：合约执行参数
+- 返回值说明
+  - string：合约执行结果 
+  - error：错误信息
+  
 
 ### contract.depositContractQuery
 
-- API 说明
+- API 说明：保证金合约执行结果查询
 - 函数定义
+  DepositContractQuery(param []string) (string, error)
 - 参数说明
+  - param：查询参数
 - 返回值说明
+  - string：查询结果
+  - error：错误信息
+
+###  contract.sysConfigContractQuery      
+
+- API 说明：系统配置合约执行结果查询
+- 函数定义
+ SysConfigContractQuery(param []string) (string, error)
+- 参数说明
+  - param:查询参数
+- 返回值说明
+  - string：查询结果
+  - error：错误信息
+
 
 ### contract.getAllContractsUsedTemplateId           
 
-- API 说明
+- API 说明：查看某个模板id对应着多个合约实例的合约信息
 - 函数定义
+  GetAllContractsUsedTemplateId(tplId string) ([]*ptnjson.ContractJson, error)
 - 参数说明
+  - tplId：模板Id
 - 返回值说明
+  - ptnjson.ContractJson：合约Json信息
+  - error：错误信息
 
 ### contract.getContractInfoByAddr
 
-- API 说明
+- API 说明：通过合约地址，获取合约的详细信息
 - 函数定义
+  GetContractInfoByAddr(contractAddr string) (*ptnjson.ContractJson, error) 
 - 参数说明
+  - contractAddr：合约地址
 - 返回值说明
+  - ptnjson.ContractJson：合约Json格式的详细信息
+  - error：错误信息
 
 
 ### contract.getContractInfoById
 
-- API 说明
+- API 说明：通过合约Id，获取合约的详细信息
 - 函数定义
+  GetContractInfoById(contractId string) (*ptnjson.ContractJson, error)
 - 参数说明
+  - contractId：合约Id 
 - 返回值说明
+  - ptnjson.ContractJson：合约Json格式的详细信息
+  - error：错误信息
 
 ### contract.getContractTemplateInfoById
 
-- API 说明
+- API 说明：通过合约模板id获取模板信息
 - 函数定义
+  GetContractTemplateInfoById(contractTplId string) (*modules.ContractTemplate, error)
 - 参数说明
+  - contractTplId：合约模板Id
 - 返回值说明
+  - modules.ContractTemplate合约模板详细信息
+  - error：错误信息
 
-### contract.getListAllContractTemplates
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-###  contract.getListAllContracts        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-
-### contract.hasOwnProperty                        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.isPrototypeOf
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ###  contract.listAllContractTemplates         
 
-- API 说明
+- API 说明：获取已经安装过的合约模板信息
 - 函数定义
+  listAllContractTemplates()([]*ptnjson.ContractTemplateJson, error)
 - 参数说明
+  
 - 返回值说明
+  - ptnjson.ContractTemplateJson：合约模板Json信息
+  - error：错误信息
 
 
 ### contract.listAllContracts
 
-- API 说明
+- API 说明：获取部署的所有合约信息
 - 函数定义
+  listAllContracts() ([]*ptnjson.ContractJson, error)
 - 参数说明
+  
 - 返回值说明
-
-### contract.propertyIsEnumerable 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.sysConfigContractInvoke
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-###  contract.sysConfigContractQuery      
-
-- API 说明
-- 函数定义
-- 参数说明
-- - 返回值说明
+  - ptnjson.ContractJson：合约Json格式信息
+  - error：错误信息
 
 
 ## 8.Debug rpc接口
