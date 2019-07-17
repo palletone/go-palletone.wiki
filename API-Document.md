@@ -291,28 +291,7 @@
 
 ## 2.Personal rpc接口
 
-### personal._requestManager 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### personal.getListWallets  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### personal.listAccounts    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### personal.llistAccounts   
 
 - API 说明
 - 函数定义
@@ -326,13 +305,6 @@
 - 参数说明
 - 返回值说明
 
-### personal.sendTransaction 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### personal.transferPtn     
 
 - API 说明
@@ -340,12 +312,6 @@
 - 参数说明
 - 返回值说明
 
-### personal.getListAccounts 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### personal.importRawKey    
 
