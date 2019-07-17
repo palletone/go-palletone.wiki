@@ -2,43 +2,7 @@
 
 ## 1.PTN rpc接口
 
-
-### ptn.createRawTransaction      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getTransactionsByTxid     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.sendJsonTransaction       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.cmdCreateTransaction      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.decodeTx                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.sendRawTransaction        
 
 - API 说明
 - 函数定义
@@ -56,26 +20,18 @@
 ### ptn.getProofTxInfoByHash
 
 - API 说明：在全节点上通过交易hash获取交易路径、默克尔根等验证数据
-- 函数定义：GetProofTxInfoByHash
+- 函数定义：func (s *PublicBlockChainAPI) GetProofTxInfoByHash(ctx context.Context, txhash string) ([][]byte, error)
 - 参数说明：交易hash
 - 返回值说明
 ```
+返回值是一个包含三个元素的byte数组。
+0：header_hash
+1：trie_key
+2：trie_path
+
 ["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
 ```
 
-### ptn.pendingTransactions       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.signRawTransaction        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 
 ### ptn.getChainParameters        
@@ -94,8 +50,8 @@
 
 ### ptn.proofTransactionByHash
 
-- API 说明：在轻节点上通过交易hash进行SPV验证
-- 函数定义：ProofTransactionByHash
+- API 说明：在全节点上通过交易hash进行SPV验证
+- 函数定义：func (s *PublicBlockChainAPI) ProofTransactionByHash(ctx context.Context, txhash string) (string, error) 
 - 参数说明：交易hash
 - 返回值说明
 ```
@@ -116,7 +72,7 @@
 ### ptn.proofTransactionByRlptx
 
 - API 说明：在轻节点上通过交易验证数据进行SPV验证
-- 函数定义：ProofTransactionByRlptx
+- 函数定义：func (b *LesApiBackend) ProofTransactionByRlptx(rlptx [][]byte) (string, error) 
 - 参数说明：此参数通过在全节点上ptn.getProofTxInfoByHash命令获取
 ```
 ["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
@@ -131,7 +87,7 @@
 ### ptn.syncUTXOByAddr
 
 - API 说明：在轻节点上更新账户的UTXO
-- 函数定义：SyncUTXOByAddr
+- 函数定义：func (b *LesApiBackend) SyncUTXOByAddr(addr string) string
 - 参数说明：账户地址
 - 返回值说明
 ```
@@ -179,7 +135,7 @@ text:附加信息
 password:解锁密码
 - 返回值说明
 传输结果结构体
-'''
+```
 type TxExecuteResult struct {
   TxContent string      `json:"txContent"`
   TxHash    common.Hash `json:"txHash"`
@@ -188,7 +144,7 @@ type TxExecuteResult struct {
   Tip       string      `json:"tip"`
   Warning   string      `json:"warning"`
 }
-'''
+```
 
 
 ### personal.importRawKey    
@@ -212,14 +168,14 @@ func (s *PrivateAccountAPI) ListWallets() []rawWallet
 无显式参数
 - 返回值说明
 钱包状态结构体
-'''
+```
 type rawWallet struct {
   URL      string             `json:"url"`
   Status   string             `json:"status"`
   Failure  string             `json:"failure,omitempty"`
   Accounts []accounts.Account `json:"accounts,omitempty"`
 }
-'''
+```
 ### personal.lockAccount     
 
 - API 说明
@@ -261,7 +217,7 @@ duration:解锁时长
 ### admin.addCorsPeer          
 
 - API 说明：添加跨域节点
-- 函数定义：AddCorsPeer
+- 函数定义：func (api *PublicAdminAPI) AddCorsPeer(url string) (bool, error)
 - 参数说明：
 ```
 "pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
@@ -276,7 +232,7 @@ duration:解锁时长
 ### admin.peers                
 
 - API 说明：查看当前节点的所有对端节点
-- 函数定义：PublicAdminAPI Peers
+- 函数定义：func (api *PublicAdminAPI) Peers() ([]*p2p.PeerInfo, error) 
 - 参数说明
 - 返回值说明：返回所有当前节点的对端节点
 
@@ -285,7 +241,7 @@ duration:解锁时长
 ### admin.stopRPC              
 
 - API 说明：停止本节点的RPC服务
-- 函数定义：PrivateAdminAPI StopRPC
+- 函数定义：func (api *PrivateAdminAPI) StopRPC() (bool, error) 
 - 参数说明：无参数
 - 返回值说明
 ```
@@ -296,7 +252,7 @@ duration:解锁时长
 ### admin.addPeer              
 
 - API 说明：添加静态节点
-- 函数定义：PrivateAdminAPI AddPeer
+- 函数定义：func (api *PrivateAdminAPI) AddPeer(url string) (bool, error) 
 - 参数说明
 ```
 "pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
@@ -373,17 +329,14 @@ duration:解锁时长
 
 ### admin.startRPC             
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：启动RPC服务
+- 函数定义：func (api *PrivateAdminAPI) StartRPC(host *string, port *int, cors *string, apis *string, vhosts *string) (bool, error) 
+- 参数说明：admin.startRPC("127.0.0.1", 8545)
 - 返回值说明
-
-### admin.clearHistory         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.datadir              
 
@@ -443,6 +396,7 @@ duration:解锁时长
 成功：true
 失败：false
 ```
+
 
 ## 4.DAG rpc接口
 
@@ -537,17 +491,6 @@ duration:解锁时长
   - result：返回数据的详细信息，json序列化后的字符串格式
   - item: 请求项为header
   - info： header的详细信息
-
-### dag.getTxByReqId           
-
-- API 说明：通过reqid获取某个交易
-- 函数定义：func GetTxByReqId(reqid string) (*ptnJson.Tx,error)
-- 参数说明：
-  - reqid：request id
-- 返回值说明：
-  - result：返回数据的详细信息，json序列化后的字符串格式
-  - item: 请求项为transaction_info
-  - info： 交易的详细信息
 
 ### dag.getUnitSummaryByNumber 
 
@@ -672,18 +615,6 @@ duration:解锁时长
 - 返回值说明：
   - result： 所有未稳定单元的列表，json序列化后的格式
 
-### dag.getAllUtxos            
-
-- API 说明: 获取所有未花费的Utxo
-- 函数定义: func GetAllUtxos() ([]*ptnjson.UtxoJson, error)
-- 参数说明：
-  - 无
-- 返回值说明：
-  - result：返回数据的详细信息，json序列化后的字符串格式
-  - item: 请求项为all_utxos
-  - info：所有未花费的utxo列表，json序列化后的格式
-  - error：错误信息
-
 ### dag.getTxSearchEntry       
 
 - API 说明 获取某个交易在被打包单元里的索引及单元信息
@@ -709,11 +640,9 @@ duration:解锁时长
   - error 错误信息 -->
 
 ---
----
 
 ## 5.Mediator rpc接口
 
----
 
 ### mediator.apply                
 
@@ -1411,6 +1340,8 @@ GetAllTokenInfo(ctx context.Context) (string, error)
 - 返回值说明
 
 所有PRC20和PRC721 token 信息
+示例:
+"[{\"Symbol\":\"ZXL\",\"TokenType\":1,\"Status\":0,\"CreateAddr\":\"P16ipfCfnsDVsrJwyLLJquy7qyu7qcLzV3U\",\"TotalSupply\":1000,\"SupplyAddr\":\"P16ipfCfnsDVsrJwyLLJquy7qyu7qcLzV3U\",\"AssetID\":\"ZXL+10CZFEK3PL6GZOJJHT\"}]"
 
 ### wallet.getOneTokenInfo             
 
@@ -1435,7 +1366,7 @@ msgIdx: message index
 outIdx: outindex
 - 返回值说明
 已花费的StxoJson结构体
-'''
+```go
 type StxoJson struct {
   TxHash         string    `json:"txid"`          // reference Utxo struct key field
   MessageIndex   uint32    `json:"message_index"` // message index in transaction
@@ -1451,7 +1382,7 @@ type StxoJson struct {
   //CoinDays       uint64    `json:"coin_days"`        //这个Utxo存在多少天了。用于计算利息
   //AmountWithInterest uint64    `json:"amount_with_interest"` //包含利息后的金额
 }
-'''
+```
 ### wallet.sendRawTransaction          
 
 - API 说明
@@ -1554,6 +1485,12 @@ address:PTN地址
   - param：部署合约模板时指定init参数
 - 返回值说明
   - ContractDeployRsp：部署合约返回信息，包含了请求Id及合约Id
+```go
+type ContractDeployRsp struct {
+	ReqId      string `json:"reqId"`
+	ContractId string `json:"ContractId"`
+}
+```
   - error：错误信息
 
 ### contract.ccinvoke                      
@@ -1601,6 +1538,12 @@ address:PTN地址
   - addr：指定合约部署、执行的节点地址
 - 返回值说明
   - ContractInstallRsp：合约安装信息，包括交易请求Id，合约模板Id
+```go
+type ContractInstallRsp struct {
+	ReqId string `json:"reqId"`
+	TplId string `json:"tplId"`
+}
+```
   - error：错误信息
 
 ### contract.ccdeploytx                    
@@ -1618,6 +1561,12 @@ address:PTN地址
   - extData：合约部署扩展数据
 - 返回值说明
   - ContractDeployRsp：合约部署信息，包括合约交易请求Id，合约Id
+```go
+type ContractDeployRsp struct {
+	ReqId      string `json:"reqId"`
+	ContractId string `json:"ContractId"`
+}
+```
   - error：错误信息
 
 ### contract.ccinvoketx                    
@@ -1636,6 +1585,12 @@ address:PTN地址
   - timeout：合约执行超时时间，设置为0，则默认使用配置文件制定超时时间，单位秒
 - 返回值说明
   - ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+```go
+type ContractDeployRsp struct {
+	ReqId      string `json:"reqId"`
+	ContractId string `json:"ContractId"`
+}
+```
   - error：错误信息
 
 ### contract.ccinvoketxPass                
@@ -1673,6 +1628,12 @@ address:PTN地址
   - param：合约执行参数，即合约invoke的参数
 - 返回值说明
   - ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+```go
+type ContractDeployRsp struct {
+	ReqId      string `json:"reqId"`
+	ContractId string `json:"ContractId"`
+}
+```
   - error：错误信息
 
 
@@ -1756,6 +1717,20 @@ address:PTN地址
   - tplId：模板Id
 - 返回值说明
   - ptnjson.ContractJson：合约Json信息
+```go
+type ContractJson struct {
+	//Contract Id 即Address，[20]byte，
+	// 根据用户创建合约实例申请的RequestId截取其后20字节生成
+	ContractId      string                `json:"contract_id"` //Hex
+	ContractAddress string                `json:"contract_address"`
+	TemplateId      string                `json:"tpl_id"`
+	Name            string                `json:"contract_name"`
+	Status          byte                  `json:"status"` // 合约状态
+	Creator         string                `json:"creator"`
+	CreationTime    time.Time             `json:"creation_time"` // creation  date
+	Template        *ContractTemplateJson `json:"template"`
+}
+```
   - error：错误信息
 
 ### contract.getContractInfoByAddr
@@ -1767,6 +1742,20 @@ address:PTN地址
   - contractAddr：合约地址
 - 返回值说明
   - ptnjson.ContractJson：合约Json格式的详细信息
+```go
+type ContractJson struct {
+	//Contract Id 即Address，[20]byte，
+	// 根据用户创建合约实例申请的RequestId截取其后20字节生成
+	ContractId      string                `json:"contract_id"` //Hex
+	ContractAddress string                `json:"contract_address"`
+	TemplateId      string                `json:"tpl_id"`
+	Name            string                `json:"contract_name"`
+	Status          byte                  `json:"status"` // 合约状态
+	Creator         string                `json:"creator"`
+	CreationTime    time.Time             `json:"creation_time"` // creation  date
+	Template        *ContractTemplateJson `json:"template"`
+}
+```
   - error：错误信息
 
 
@@ -1779,6 +1768,20 @@ address:PTN地址
   - contractId：合约Id 
 - 返回值说明
   - ptnjson.ContractJson：合约Json格式的详细信息
+```go
+type ContractJson struct {
+	//Contract Id 即Address，[20]byte，
+	// 根据用户创建合约实例申请的RequestId截取其后20字节生成
+	ContractId      string                `json:"contract_id"` //Hex
+	ContractAddress string                `json:"contract_address"`
+	TemplateId      string                `json:"tpl_id"`
+	Name            string                `json:"contract_name"`
+	Status          byte                  `json:"status"` // 合约状态
+	Creator         string                `json:"creator"`
+	CreationTime    time.Time             `json:"creation_time"` // creation  date
+	Template        *ContractTemplateJson `json:"template"`
+}
+```
   - error：错误信息
 
 ### contract.getContractTemplateInfoById
@@ -1790,6 +1793,21 @@ address:PTN地址
   - contractTplId：合约模板Id
 - 返回值说明
   - modules.ContractTemplate合约模板详细信息
+```go
+type ContractTemplate struct {
+	TplId          []byte        `json:"tpl_id"`
+	TplName        string        `json:"tpl_name"`
+	TplDescription string        `json:"tpl_description"`
+	Path           string        `json:"install_path"`
+	Version        string        `json:"tpl_version"`
+	Abi            string        `json:"abi"`
+	Language       string        `json:"language"`
+	AddrHash       []common.Hash `json:"addr_hash" rlp:"nil"`
+	Size           uint16        `json:"size"`
+	Creator        string        `json:"creator"`
+}
+
+```
   - error：错误信息
 
 
@@ -1802,6 +1820,21 @@ address:PTN地址
   
 - 返回值说明
   - ptnjson.ContractTemplateJson：合约模板Json信息
+```go
+type ContractTemplateJson struct {
+	TplId          string   `json:"tpl_id"`
+	TplName        string   `json:"tpl_name"`
+	TplDescription string   `json:"tpl_description"`
+	Path           string   `json:"install_path"`
+	Version        string   `json:"tpl_version"`
+	Abi            string   `json:"abi"`
+	Language       string   `json:"language"`
+	AddrHash       []string `json:"addr_hash" rlp:"nil"`
+	Size           uint16   `json:"size"`
+	Creator        string   `json:"creator"`
+}
+
+```
   - error：错误信息
 
 
@@ -1814,6 +1847,20 @@ address:PTN地址
   
 - 返回值说明
   - ptnjson.ContractJson：合约Json格式信息
+```go
+type ContractJson struct {
+	//Contract Id 即Address，[20]byte，
+	// 根据用户创建合约实例申请的RequestId截取其后20字节生成
+	ContractId      string                `json:"contract_id"` //Hex
+	ContractAddress string                `json:"contract_address"`
+	TemplateId      string                `json:"tpl_id"`
+	Name            string                `json:"contract_name"`
+	Status          byte                  `json:"status"` // 合约状态
+	Creator         string                `json:"creator"`
+	CreationTime    time.Time             `json:"creation_time"` // creation  date
+	Template        *ContractTemplateJson `json:"template"`
+}
+```
   - error：错误信息
 
 
