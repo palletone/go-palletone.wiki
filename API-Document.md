@@ -156,13 +156,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.constructor               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.defaultBlock              
 
 - API 说明
@@ -305,13 +298,6 @@
 - 参数说明
 - 返回值说明
 
-### personal.ecRecover       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### personal.getListWallets  
 
 - API 说明
@@ -348,13 +334,6 @@
 - 返回值说明
 
 ### personal.transferPtn     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### personal.constructor     
 
 - API 说明
 - 函数定义
@@ -419,13 +398,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.constructor          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### admin.exportChain         
 
 - API 说明
@@ -461,13 +433,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.valueOf              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### admin.addPeer              
 
 - API 说明
@@ -483,20 +448,6 @@
 - 返回值说明
 
 ### admin.getCorsInfo          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.hasOwnProperty       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.propertyIsEnumerable 
 
 - API 说明
 - 函数定义
@@ -538,13 +489,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.isPrototypeOf        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### admin.removePeer           
 
 - API 说明
@@ -553,13 +497,6 @@
 - 返回值说明
 
 ### admin.startRPC             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.toLocaleString       
 
 - API 说明
 - 函数定义
@@ -602,13 +539,6 @@
 - 返回值说明
 
 ### admin.startWS              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.toString  
 
 - API 说明
 - 函数定义
@@ -683,13 +613,6 @@
 - 返回值说明
 
 ### dag.getUnitByHash          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.hasOwnProperty         
 
 - API 说明
 - 函数定义
@@ -787,13 +710,6 @@
 - 参数说明
 - 返回值说明
 
-### dag.toLocaleString         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### dag.getAddrUtxos           
 
 - API 说明
@@ -836,13 +752,6 @@
 - 参数说明
 - 返回值说明
 
-### dag.toString               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### dag.getAllTokenInfo        
 
 - API 说明
@@ -872,20 +781,6 @@
 - 返回值说明
 
 ### dag.getUnstableUnits       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.isPrototypeOf          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.valueOf                
 
 - API 说明
 - 函数定义
@@ -927,13 +822,6 @@
 - 参数说明
 - 返回值说明
 
-### dag.propertyIsEnumerable  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ## 5.Mediator rpc接口
 
 ### mediator.apply                
@@ -950,21 +838,7 @@
 - 参数说明
 - 返回值说明
 
-### mediator.hasOwnProperty       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.isPrototypeOf        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.lookup### mediator.nfo   
+### mediator.lookupmediatorInfo   
 
 - API 说明
 - 函数定义
@@ -972,20 +846,6 @@
 - 返回值说明
 
 ### mediator.startProduce         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.valueOf              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.constructor          
 
 - API 说明
 - 函数定义
@@ -1062,20 +922,6 @@
 - 参数说明
 - 返回值说明
 
-### mediator.propertyIsEnumerable 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator.toLocaleString       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### mediator.withdrawDeposit      
 
 - API 说明
@@ -1118,21 +964,7 @@
 - 参数说明
 - 返回值说明
 
-### mediator.toString  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ## 6.Wallet rpc接口
-
-### wallet.constructor                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### wallet.getAddrTxHistory            
 
@@ -1143,38 +975,59 @@
 
 ### wallet.getFileInfoByFileHash       
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：根据存证文件哈希查询存证信息
+
+- 函数定义：getFileInfo(filehash string) (string, error)
+
+- 参数说明：文件哈希值（string）
+
+- 返回值说明：
+
+  ```
+  unithash 区块哈希值
+  unitindex 区块高度
+  parentshash 上一个区块哈希值
+  transactionhash 交易哈希值
+  timestamp 时间戳
+  filehash 文件哈希值
+  extradata 附加字段
+  ```
 
 ### wallet.getProofOfExistencesByRef   
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明:根据存证引用标识符查询存证信息
 
-### wallet.isPrototypeOf               
+- 函数定义：QueryProofOfExistenceByReference(ref string) ([]*ptnjson.ProofOfExistenceJson, error)
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- 参数说明：存证引用标识符（string）
 
-### wallet.toString                    
+- 返回值说明：  
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+  ```
+  unit_hash  区块哈希值
+  tx_id      交易哈希值
+  timestamp  时间戳
+  main_data  主要存证内容
+  extradata  附加字段
+  reference  存证的引用标识符
+  ```
 
 ### wallet.createProofOfExistenceTx    
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明:创建交易构建存证信息
+- 函数定义：CreateProofTransaction( params string, password string) (common.Hash, error)
+- 参数说明：{"jsonrpc":"2.0","method":"wallet_createProofOfExistenceTx","params":["P15P5oHLjvoqMHKXjcV2joHYanTnMBDrZzG","存证","附加信息","A","1"],"id":1}
+
+```
+P15P5oHLjvoqMHKXjcV2joHYanTnMBDrZzG 交易发起方地址 
+存证 存证内容（string）
+附加信息 附加字段,随存证内容一同上链（string）
+A 存证的引用标识符，可根据此标识查询存证信息（string）
+1 区块链标识（固定值）
+id：1 区块链内部标记（固定值）
+```
+
+- 返回值说明：这笔交易的哈希值(transactionHash)
 
 ### wallet.getAddrUtxos                
 
@@ -1185,19 +1038,25 @@
 
 ### wallet.getFileInfoByTxid           
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：根据交易哈希值查询存证信息
+
+- 函数定义：getFileInfo(filehash string) (string, error)
+
+- 参数说明：文件哈希值（string）
+
+- 返回值说明：
+
+  ```
+  unithash 区块哈希值
+  unitindex 区块高度
+  parentshash 上一个区块哈希值
+  transactionhash 交易哈希值
+  timestamp 时间戳
+  filehash 文件哈希值
+  extradata 附加字段
+  ```
 
 ### wallet.getPtnTestCoin              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### wallet.propertyIsEnumerable        
 
 - API 说明
 - 函数定义
@@ -1213,10 +1072,25 @@
 
 ### wallet.createProofTransaction      
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：创建交易构建存证信息
+
+- 函数定义：CreateProofTransaction(params string, password string) (common.Hash, error)
+
+- 参数说明：
+
+  ```
+  from 交易发起方 （
+  proof 上链文件哈希值
+  extra 附加字段 随proof一同上链
+  fee 交易手续费
+  outputs 交易的输出
+  address 交易接受方（实际部署后将账户地址告知）
+  amount 转账金额
+  locktime 锁定脚本时间（固定值）
+  id 区块链内部标记（固定值）
+  ```
+
+- 返回值说明：这笔交易的哈希值(transactionHash)
 
 ### wallet.getAllTokenInfo             
 
@@ -1269,31 +1143,22 @@
 
 ### wallet.getProofOfExistencesByAsset 
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：根据token标识符查询存证信息（tranfertoken调用时添加存证信息）
 
-### wallet.hasOwnProperty              
+- 函数定义：QueryProofOfExistenceByAsset(asset string) ([]*ptnjson.ProofOfExistenceJson, error)
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- 参数说明：token 标识符（string）
 
-### wallet.toLocaleString              
+- 返回值说明：
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### wallet.valueOf
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+  ```
+  unit_hash 区块哈希值
+  tx_id 交易哈希值
+  timestamp 时间戳
+  main_data 主要存证内容
+  extradata 附加字段
+  reference 存证的引用标识符
+  ```
 
 ## 7.Contract rpc接口
 
@@ -1339,12 +1204,6 @@
 - 参数说明
 - 返回值说明
 
-### contract.propertyIsEnumerable          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### contract.ccdeploytx                    
 
@@ -1360,21 +1219,35 @@
 - 参数说明
 - 返回值说明
 
-### contract.deposit### contract.uery          
+### contract.deposit
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.getListAll### contract.           
+###  contract.uery          
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.sysConfig### contract.nvoke       
+### contract.getListAll           
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+### contract.sysConfig
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+###  contract.nvoke       
 
 - API 说明
 - 函数定义
@@ -1402,14 +1275,21 @@
 - 参数说明
 - 返回值说明
 
-### contract.UsedTemplateId ### contract.hasOwnProperty                
+### contract.UsedTemplateId
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.sysConfig### contract.uery        
+### contract.sysConfig
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+###  contract.uery        
 
 - API 说明
 - 函数定义
@@ -1430,21 +1310,14 @@
 - 参数说明
 - 返回值说明
 
-### contract.get### contract.nfoByAddr         
+### contract.get
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.isPrototypeOf                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.toLocaleString                
+###  contract.nfoByAddr         
 
 - API 说明
 - 函数定义
@@ -1465,21 +1338,28 @@
 - 参数说明
 - 返回值说明
 
-### contract.get### contract.nfoById           
+### contract.get
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.listAll### contract.emplates      
+### contract.nfoById 
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.toString                      
+### contract.listAll
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+###  contract.emplates      
 
 - API 说明
 - 函数定义
@@ -1493,28 +1373,28 @@
 - 参数说明
 - 返回值说明
 
-### contract.constructor                   
+### contract.get
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.get### contract.emplateInfoById   
+###  contract.emplateInfoById   
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.listAll### contract.              
+### contract.listAll
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.valueOf  
+### contract.              
 
 - API 说明
 - 函数定义
@@ -1552,13 +1432,6 @@
 - 返回值说明
 
 ### debug.stopGoTrace                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.valueOf                     
 
 - API 说明
 - 函数定义
@@ -1635,13 +1508,6 @@
 - 参数说明
 - 返回值说明
 
-### debug.toLocaleString              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### debug.vmodule                     
 
 - API 说明
@@ -1671,13 +1537,6 @@
 - 返回值说明
 
 ### debug.setHead                     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.toString                    
 
 - API 说明
 - 函数定义
@@ -1733,21 +1592,7 @@
 - 参数说明
 - 返回值说明
 
-### debug.constructor                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### debug.getModifiedAccountsByNumber 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.propertyIsEnumerable        
 
 - API 说明
 - 函数定义
@@ -1817,13 +1662,6 @@
 - 参数说明
 - 返回值说明
 
-### debug.hasOwnProperty              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### debug.queryDbByPrefix             
 
 - API 说明
@@ -1852,12 +1690,6 @@
 - 参数说明
 - 返回值说明
 
-### debug.isPrototypeOf               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### debug.saveCommon                  
 
@@ -1880,450 +1712,72 @@
 - 参数说明
 - 返回值说明
 
-## 9.Web3 rpc接口
+## 9.txpool rpc接口
 
-### Array                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### Infinity             
+### txpool.getQueue 
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### ReferenceError       
+### txpool.pending 
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### XMLHttpRequest       
+### txpool.content 
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### constructor          
+### txpool.getStatus 
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### encodeURIComponent   
+### txpool.getContent 
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### isPrototypeOf        
+### txpool.queue
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### personal             
+### txpool.getInspect 
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### toLocaleString       
+### txpool.inspect 
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### web3                 
+### txpool.status
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### BigNumber            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### JSON                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### RegExp               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### _setInterval         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### escape               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### jptn                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### propertyIsEnumerable 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### toString             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### Boolean              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### Math                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### String               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### _setTimeout          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### eval                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### loadScript           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### txpool               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### Date                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### NaN                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### SyntaxError          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### hasOwnProperty       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### mediator             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### require              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### undefined            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### Error                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### Number               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### TypeError            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### clearInterval        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### decodeURI            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### inspect              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### net                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### rpc                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### unescape             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### EvalError            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### Object               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### URIError             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### clearTimeout         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### decodeURIComponent   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### isFinite             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### parseFloat           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### setInterval          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### valueOf              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### Function             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### RangeError           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### Web3                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### console              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### encodeURI            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### isNaN                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### parseInt             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### setTimeout           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### wallet  
+### txpool.getPending
 
 - API 说明
 - 函数定义
