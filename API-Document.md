@@ -1,5 +1,6 @@
 # 指令介绍 API
-
+PalletOne RPC接口分为Public和Private两种，Public可以通过互联网远程访问，而Private只能在localhost访问。
+以下接口中，标记了[*]的为Private API。
 ## 1.PTN rpc接口
 
 ### ptn.decodeTx                  
@@ -81,14 +82,20 @@
 ### ptn.getTokenTxHistory         
 
 - API 说明 获得某种Token的交易流转历史
-- 函数定义  func (s *PublicBlockChainAPI) GetTokenTxHistory(ctx context.Context, assetStr string) ([]*ptnjson.TxHistoryJson, error) 
+- 函数定义  
+```
+func (s *PublicBlockChainAPI) GetTokenTxHistory(ctx context.Context, assetStr string) ([]*ptnjson.TxHistoryJson, error) 
+```
 - 参数说明  要查询的Token的ID字符串
 - 返回值说明  该Token的交易历史记录的数组
 
 ### ptn.proofTransactionByHash
 
 - API 说明：在全节点上通过交易hash进行SPV验证
-- 函数定义：func (s *PublicBlockChainAPI) ProofTransactionByHash(ctx context.Context, txhash string) (string, error) 
+- 函数定义：
+```
+func (s *PublicBlockChainAPI) ProofTransactionByHash(ctx context.Context, txhash string) (string, error) 
+```
 - 参数说明：交易hash
 - 返回值说明
 ```
@@ -140,7 +147,7 @@
 
 ## 2.Personal rpc接口
 
-### personal.listAccounts    
+### personal.listAccounts[*]    
 
 - API 说明
 列出当前所有账户
@@ -152,7 +159,7 @@ func (s *PrivateAccountAPI) ListAccounts() []string
 列出当前节点所有账户
 
 
-### personal.newAccount      
+### personal.newAccount[*]      
 
 - API 说明
 创建新账户
@@ -165,7 +172,7 @@ func (s *PrivateAccountAPI) NewAccount(password string) (string, error)
 
 ---
 
-### personal.transferPtn     
+### personal.transferPtn[*]     
 
 - API 说明
 
@@ -200,7 +207,7 @@ func (s *PrivateAccountAPI) NewAccount(password string) (string, error)
 
 ---
 
-### personal.importRawKey    
+### personal.importRawKey[*]    
 
 - API 说明
 加载私钥，并创建账户
@@ -211,7 +218,7 @@ privkey:hex字符串格式私钥
 - 返回值说明
 加载账户后的地址
 
-### personal.listWallets     
+### personal.listWallets[*]     
 
 - API 说明
 列出当前所有钱包状态
@@ -229,7 +236,7 @@ type rawWallet struct {
   Accounts []accounts.Account `json:"accounts,omitempty"`
 }
 ```
-### personal.lockAccount     
+### personal.lockAccount[*]     
 
 - API 说明
 锁定账户
@@ -240,7 +247,7 @@ PTN地址
 - 返回值说明
 锁定结果，成功或者失败
 
-### personal.openWallet      
+### personal.openWallet[*]      
 
 - API 说明
 打开钱包
@@ -252,7 +259,7 @@ func (s *PrivateAccountAPI) OpenWallet(url string, passphrase *string) error
 打开钱包结果
 
 
-### personal.unlockAccount 
+### personal.unlockAccount[*] 
 
 - API 说明
 解锁账户
@@ -840,7 +847,7 @@ duration:解锁时长
 
 ---
 
-### mediator.startProduce         
+### mediator.startProduce[*]         
 
 - API 说明
 
@@ -935,7 +942,7 @@ duration:解锁时长
 
 ---
 
-### mediator.stopProduce          
+### mediator.stopProduce[*]          
 
 - API 说明
 
@@ -1213,9 +1220,10 @@ duration:解锁时长
 
 ### wallet.getAddrTxHistory            
 
-- API 说明:获取地址的交易记录
+- API 说明:获取地址的交易记录，
+【注意：节点必须在toml配置中启用了AddrTxsIndex才有数据】
 - 函数定义
-(s *PublicWalletAPI)GetAddrTxHistory(ctx context.Context, addr string) ([]*ptnjson.TxHistoryJson, error)
+func(s *PublicWalletAPI)GetAddrTxHistory(ctx context.Context, addr string) ([]*ptnjson.TxHistoryJson, error)
 - 参数说明
 addr为PTN地址
 - 返回值说明
