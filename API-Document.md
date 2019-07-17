@@ -94,8 +94,8 @@
 
 ### ptn.proofTransactionByHash
 
-- API 说明：在轻节点上通过交易hash进行SPV验证
-- 函数定义：ProofTransactionByHash
+- API 说明：在全节点上通过交易hash进行SPV验证
+- 函数定义：func (s *PublicBlockChainAPI) ProofTransactionByHash(ctx context.Context, txhash string) (string, error) 
 - 参数说明：交易hash
 - 返回值说明
 ```
