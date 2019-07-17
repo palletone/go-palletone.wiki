@@ -145,134 +145,231 @@
 ### personal.listAccounts    
 
 - API 说明
+列出当前所有账户
 - 函数定义
+func (s *PrivateAccountAPI) ListAccounts() []string
 - 参数说明
+无显式参数
 - 返回值说明
+列出当前节点所有账户
+
 
 ### personal.newAccount      
 
 - API 说明
+创建新账户
 - 函数定义
+func (s *PrivateAccountAPI) NewAccount(password string) (string, error)
 - 参数说明
+新账户解锁密码
 - 返回值说明
+创建结果的PTN地址
 
 ### personal.transferPtn     
 
 - API 说明
+从一个地址往另一个地址发送PTN
 - 函数定义
+func (s *PrivateAccountAPI) TransferPtn(from, to string, amount decimal.Decimal, text *string,password string) (*TxExecuteResult, error)
 - 参数说明
+from:发送地址
+to:接收地址
+amount:数量
+text:附加信息
+password:解锁密码
 - 返回值说明
+传输结果结构体
+'''
+type TxExecuteResult struct {
+  TxContent string      `json:"txContent"`
+  TxHash    common.Hash `json:"txHash"`
+  TxSize    string      `json:"txSize"`
+  TxFee     string      `json:"txFee"`
+  Tip       string      `json:"tip"`
+  Warning   string      `json:"warning"`
+}
+'''
 
 
 ### personal.importRawKey    
 
 - API 说明
+加载私钥，并创建账户
 - 函数定义
+func (s *PrivateAccountAPI) ImportRawKey(privkey string, password string) (string, error)
 - 参数说明
+privkey:hex字符串格式私钥
 - 返回值说明
+加载账户后的地址
 
 ### personal.listWallets     
 
 - API 说明
+列出当前所有钱包状态
 - 函数定义
+func (s *PrivateAccountAPI) ListWallets() []rawWallet
 - 参数说明
+无显式参数
 - 返回值说明
-
+钱包状态结构体
+'''
+type rawWallet struct {
+  URL      string             `json:"url"`
+  Status   string             `json:"status"`
+  Failure  string             `json:"failure,omitempty"`
+  Accounts []accounts.Account `json:"accounts,omitempty"`
+}
+'''
 ### personal.lockAccount     
 
 - API 说明
+锁定账户
 - 函数定义
+func (s *PrivateAccountAPI) LockAccount(addrStr string) bool 
 - 参数说明
+PTN地址
 - 返回值说明
+锁定结果，成功或者失败
 
 ### personal.openWallet      
 
 - API 说明
+打开钱包
 - 函数定义
+func (s *PrivateAccountAPI) OpenWallet(url string, passphrase *string) error
 - 参数说明
+钱包url，例如：url: "keystore:///home/pallet/go/go-palletone/build/bin/palletone/keystore/UTC--2019-07-17T07-24-39.431596141Z--P17t9CnH73LFzRLnRfL76embkWpCeS7L518"
 - 返回值说明
+打开钱包结果
 
-### personal.sign            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### personal.unlockAccount 
 
 - API 说明
+解锁账户
 - 函数定义
+func (s *PrivateAccountAPI) UnlockAccount(addrStr string, password string, duration *uint64) (bool, error)
 - 参数说明
+addrStr:PTN地址
+password:解锁密码
+duration:解锁时长
 - 返回值说明
+解锁结果，成功或失败
 
 ## 3.Admin rpc接口
 
 ### admin.addCorsPeer          
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：添加跨域节点
+- 函数定义：AddCorsPeer
+- 参数说明：
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 
 ### admin.peers                
 
-- API 说明
-- 函数定义
+- API 说明：查看当前节点的所有对端节点
+- 函数定义：PublicAdminAPI Peers
 - 参数说明
-- 返回值说明
+- 返回值说明：返回所有当前节点的对端节点
 
-### admin.sleep                
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.stopRPC              
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：停止本节点的RPC服务
+- 函数定义：PrivateAdminAPI StopRPC
+- 参数说明：无参数
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.addPeer              
 
-- API 说明
-- 函数定义
+- API 说明：添加静态节点
+- 函数定义：PrivateAdminAPI AddPeer
 - 参数说明
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.corsInfo             
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：查看本节点的跨域协议
+- 函数定义：func (api *PublicAdminAPI) CorsInfo() (*p2p.NodeInfo, error) 
+- 参数说明：无参数
 - 返回值说明
-
+```
+{
+  id: "5233abc4336f578fd36673d4b2d9961f3170c407185349ce029f58bfd1d44b32e9a180f65846fd0e5e5a618f92f4bfe15479428e2a4227cd909d43e5204f53c1",
+  ip: "0.0.0.0",
+  listenAddr: "",
+  name: "Gptn/v1.0.1-beta-d2758ff4/linux-amd64/go1.10.1",
+  pnode: "pnode://5233abc4336f578fd36673d4b2d9961f3170c407185349ce029f58bfd1d44b32e9a180f65846fd0e5e5a618f92f4bfe15479428e2a4227cd909d43e5204f53c1@0.0.0.0:0",
+  ports: {
+    discovery: 0,
+    listener: 0
+  },
+  protocols: {
+    cors: {
+      genesis: "0x4736b6e37813d376d9ba2ba1bdcfb716c20a107fa119ebe72aae0d9009156e31",
+      head: "0x7763c1b8d97c57c1a38cc488cd86ccaf4cd4717f1d06555f9dd45a4a6bb38c0f",
+      network: 1,
+      number: 181
+    }
+  }
+}
+```
 
 ### admin.addTrustedPeer       
 
-- API 说明
+- API 说明：添加可信节点
 - 函数定义
 - 参数说明
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.corsPeers            
 
-- API 说明
-- 函数定义
+- API 说明：查看跨域协议下的对端节点
+- 函数定义：func (api *PublicAdminAPI) CorsPeers(protocol string) ([]*p2p.PeerInfo, error)
 - 参数说明
-- 返回值说明
+- 返回值说明：返回所有当前节点跨域协议下的对端节点
 
 
 ### admin.removePeer           
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：删除对端节点
+- 函数定义：func (api *PrivateAdminAPI) RemovePeer(url string) (bool, error)
+- 参数说明：无参数
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.startRPC             
 
@@ -290,26 +387,62 @@
 
 ### admin.datadir              
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：查看数据存放地址
+- 函数定义：func (api *PublicAdminAPI) Datadir() string
+- 参数说明：无参数
 - 返回值说明
+```
+"/home/ying/deployment/node1/palletone"
+```
 
 
 ### admin.nodeInfo             
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：查看当前节点信息
+- 函数定义：func (api *PublicAdminAPI) NodeInfo() (*p2p.NodeInfo, error) 
+- 参数说明：无参数
 - 返回值说明
+```
+{
+  id: "d6250d040c3569e2f15f1dcd07f3dc0c56bc92736ecab2a57fe16a3d800fd8bbc2e52de8dacba59a0248c5982a4ebc2ed35bd63ad506d80705be681a51ee8d7d",
+  ip: "::",
+  listenAddr: "[::]:30303",
+  name: "Gptn/v1.0.0-beta-47d76baa/linux-amd64/go1.10.1",
+  pnode: "pnode://d6250d040c3569e2f15f1dcd07f3dc0c56bc92736ecab2a57fe16a3d800fd8bbc2e52de8dacba59a0248c5982a4ebc2ed35bd63ad506d80705be681a51ee8d7d@[::]:30303",
+  ports: {
+    discovery: 30303,
+    listener: 30303
+  },
+  protocols: {
+    PTN: {
+      Index: 61340,
+      genesis: "0x6365f3bc9c197b8679821b998da5ee8f88b3db67fdb023250db3d1c2ae0ab1c6",
+      head: "0x25996eabf85f42f80aa71b892d67ce8abf264ab88f9702b4e4a93454b78896c9",
+      network: 1
+    },
+    lps: {
+      Index: 61340,
+      genesis: "0x6365f3bc9c197b8679821b998da5ee8f88b3db67fdb023250db3d1c2ae0ab1c6",
+      head: "0x25996eabf85f42f80aa71b892d67ce8abf264ab88f9702b4e4a93454b78896c9",
+      network: 1
+    }
+  }
+}
+```
 
 ### admin.removeTrustedPeer    
 
-- API 说明
+- API 说明：删除可信节点
 - 函数定义
 - 参数说明
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
-
+```
+成功：true
+失败：false
+```
 
 ## 4.DAG rpc接口
 
@@ -1680,318 +1813,7 @@ address:PTN地址
   - error：错误信息
 
 
-## 8.Debug rpc接口
-
-### debug.backtraceAt                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.gcStats                     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.memStats                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.seedHash                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.stopGoTrace                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.blockProfile                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.getAllTokenBalance          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.metrics                     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.setBlockProfileRate         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.storageRangeAt              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.verbosity                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.ccinvoke                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.getBadBlocks                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.mutexProfile                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.setGCPercent                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.vmodule                     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.chaindbCompact              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.getBlockRlp                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.preimage                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.setHead                     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.writeBlockProfile           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.chaindbProperty             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.getModifiedAccountsByHash   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.printBlock                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.setMutexProfileRate         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.traceBlock                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.writeMemProfile             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.getModifiedAccountsByNumber 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.stacks                      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.traceBlockByHash            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.writeMutexProfile           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.cpuProfile                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.goTrace                     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.queryDbByKey                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.startCPUProfile             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.traceBlockByNumber          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.dumpBlock                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.queryDbByPrefix             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.startGoTrace                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.traceBlockFromFile          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.freeOSMemory                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-
-### debug.saveCommon                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.stopCPUProfile              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### debug.traceTransaction  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-## 9.txpool rpc接口
+## 8.Txpool rpc接口
 
 ### txpool.content 
 
