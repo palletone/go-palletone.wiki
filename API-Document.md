@@ -453,7 +453,7 @@ duration:解锁时长
 - 请求参数：
   - key: 请求数据的键，二进制编码的字符串形式
 - 返回值说明：
-  - result: 数据的value值得二进制编码
+  - result: value值的二进制编码
 
 ### dag.getCommonByPrefix      
 
@@ -462,19 +462,7 @@ duration:解锁时长
 - 请求参数：
   - key: 数据键的前缀，二进制编码的字符串形式
 - 返回值说明：
-  - result: 所有匹配的数据，二进制编码
-
-### dag.getTxByHash          
-
-- API 说明：获取某个交易的具体信息
-- 函数定义：func GetTxByHash(ctx context.Context, hashHex string) (string, error)
-- 参数说明：
-  - hashHex: 交易hash的hex编码
-- 返回值说明
-  - result: 返回数据的详细信息，json序列化后的字符串格式
-  - item： 请求项为unit
-  - info： 单元的详细信息
-  - error：错误信息
+  - result: 匹配该前缀的key和value，二进制编码
 
 ### dag.getUnitByHash          
 
@@ -577,7 +565,7 @@ duration:解锁时长
 - 参数说明：
   - 无
 - 返回值说明：
-
+  - result：最新单元的高度
 
 ### dag.headUnitHash          
 
@@ -586,6 +574,7 @@ duration:解锁时长
 - 参数说明：
   - 无
 - 返回值说明：
+  - result：最新的单元hash
 
 ### dag.headUnitTime           
 
@@ -594,6 +583,7 @@ duration:解锁时长
 - 参数说明：
   - 无
 - 返回值说明：
+  - result: 最新单元的时间戳
 
 ### dag.getAddrUtxos           
 
@@ -606,6 +596,18 @@ duration:解锁时长
   - item: 请求项为address_utxos
   - info： 所有utxo的详细信息
 
+### dag.getTxByHash          
+
+- API 说明：获取某个交易的具体信息
+- 函数定义：func GetTxByHash(ctx context.Context, hashHex string) (string, error)
+- 参数说明：
+  - hashHex: 交易hash的hex编码
+- 返回值说明
+  - result: 返回数据的详细信息，json序列化后的字符串格式
+  - item： 请求项为transaction_info
+  - info： 交易的详细信息
+  - error：错误信息
+
 ### dag.getTxHashByReqId       
 
 - API 说明：根据reqid获取某个交易的hash
@@ -615,7 +617,7 @@ duration:解锁时长
 - 返回值说明：
   - result：返回数据的详细信息，json序列化后的字符串格式
   - item: 请求项为tx_hash
-  - info： 交易hash的hex编码
+  - info：交易hash的hex编码
 
 ### dag.getTxByReqId       
 
@@ -694,15 +696,17 @@ duration:解锁时长
   - info：TxSerachEntryJson的详细信息，json序列化后的格式
   - error：错误信息
 
-### dag.getUtxoEntry           
+<!-- ### dag.getUtxoEntry           
 
 - API 说明: 获取某个utxo
 - 函数定义: func GetUtxoEntry(txid string, t_in,m_in uint64) (string ,error)
 - 参数说明：
-  - txid: 
-  - t_in:
-  - m_in:
+  - txid:  交易hash值
+  - msg_in: msg 索引
+  - out_in: 输出索引
 - 返回值说明：
+  - result
+  - error 错误信息 -->
 
 ---
 ---
@@ -1824,6 +1828,23 @@ address:PTN地址
 - 返回值说明：
   - pending：已打包的RPCTransaction的json详细信息
   - queued: 未打包的PCTransaction的json详细信息
+  ```
+  {
+      pending: {
+          0x55aef5756ba0d25cdde67fd8dc741a297c8697a37f2ca2e36038e9a480d60054: {
+          hash: "0x55aef5756ba0d25cdde67fd8dc741a297c8697a37f2ca2e36038e9a480d60054",
+          transaction_index: "0x0",
+          unit_index: 18446744073709552000
+        },
+          0xa73cf5b26ff364a0018ff89cd28aae3564912b88d6a659d0e1825b6bf6c4294c: {
+          hash: "0xa73cf5b26ff364a0018ff89cd28aae3564912b88d6a659d0e1825b6bf6c4294c",
+          transaction_index: "0x1",
+          unit_index: 24889
+        }
+      },
+      queued: {}
+  }
+  ```
 
 ### txpool.queue
 
