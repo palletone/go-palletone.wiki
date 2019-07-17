@@ -1541,6 +1541,7 @@ id：1 区块链内部标记（固定值）
 ### contract.ccinstall                     
 
 - API 说明：本地接口测试，完成用户合约模板的本地安装
+- 
 - 函数定义
 -  Ccinstall(ccname, ccpath, ccversion, ccdescription, ccabi, cclanguage string) (hexutil.Bytes, error)
 - 参数说明
@@ -1558,68 +1559,149 @@ id：1 区块链内部标记（固定值）
 
 - API 说明：本地接口测试，完成合约模板的本地部署
 - 函数定义
+- Ccdeploy(templateId string, param []string) (*ContractDeployRsp, error)
 - 参数说明
+- templateId:合约模板Id
+- param：部署合约模板时指定init参数
 - 返回值说明
+- ContractDeployRsp：部署合约返回信息，包含了请求Id及合约Id
+- error：错误信息
 
 ### contract.ccinvoke                      
 
-- API 说明
+- API 说明：本地接口测试，完成合约调用
 - 函数定义
+- Ccinvoke(contractAddr string, param []string)(string, error)
 - 参数说明
+- contractAddr：合约地址
+- param：合约执行参数
 - 返回值说明
-
-
-### contract.ccinvokeToken                      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
+- string：合约执行结果
+- error：合约执行错误信息
 
 ### contract.ccquery                       
 
-- API 说明
+- API 说明：合约执行结果查询
 - 函数定义
+- Ccquery(contractAddr string, param []string, timeout uint32) (string, error) 
 - 参数说明
+- contractAddr：合约地址
+- param：合约查询参数
+- timeout：合约查询超时时间
 - 返回值说明
+- string：合约查询结果
+- error：错误信息
 
 
 ### contract.ccinstalltx                   
 
-- API 说明
+- API 说明：合约模板安装
 - 函数定义
+- Ccinstalltx(from, to, daoAmount, daoFee, tplName, path, version, ccdescription, ccabi, cclanguage string, addr []string) (*ContractInstallRsp, error) 
 - 参数说明
+- from：
+- to：
+- daoAmount：
+- daoFee：
+- tplName：模板名称
+- path：模板文件路径
+- version：模板名称
+- ccdescription：模板描述
+- ccabi：abi描述
+- cclanguage：模板语言类型，默认"go"
+- addr：指定合约部署、执行的节点地址
+- 
 - 返回值说明
+- ContractInstallRsp：合约安装信息，包括交易请求Id，合约模板Id
+- error：错误信息
 
 ### contract.ccdeploytx                    
 
-- API 说明
+- API 说明：完成合约模板的部署
 - 函数定义
+- Ccdeploytx(ctx context.Context, from, to, daoAmount, daoFee, tplId string, param []string, extData string) (*ContractDeployRsp, error)
 - 参数说明
+- from：
+- to：
+- daoAmount：
+- daoFee：
+- tplId：合约模板Id
+- param：合约部署参数，即合约init的指定参数
+- extData：合约部署扩展数据
 - 返回值说明
+- ContractDeployRsp：合约部署信息，包括合约交易请求Id，合约Id
+- error：错误信息
 
 ### contract.ccinvoketx                    
 
-- API 说明
+- API 说明：合约执行，实现合约的invoke功能
 - 函数定义
+- Ccinvoketx(from, to, daoAmount, daoFee, deployId string, param []string, certID string, timeout string) (*ContractDeployRsp, error)
 - 参数说明
+- from：
+- to：
+- daoAmount：
+- daoFee：
+- deployId：合约部署Id，即合约Id
+- param：合约执行参数，即合约invoke对应的参数
+- certID：用户证书ID
+- timeout：合约执行超时时间，设置为0，则默认使用配置文件制定超时时间，单位秒
 - 返回值说明
+- ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+- error：错误信息
 
 ### contract.ccinvoketxPass                
 
-- API 说明
+- API 说明：合约执行，通过接口指定密码方式解锁账户
 - 函数定义
+- CcinvoketxPass(from, to, daoAmount, daoFee, deployId string, param []string, password string, duration *uint64, certID string) (string, error)
 - 参数说明
+- from：
+- to：
+- daoAmount：
+- daoFee：
+- deployId：合约部署Id，即合约Id
+- param：合约执行参数，即合约invoke对应的参数
+- password：账户密码
+- duration：解锁账户有效时间
+- certID：用户证书ID
 - 返回值说明
+- string：执行结果信息
+- error：错误信息
+
+### contract.ccinvokeToken                      
+
+- API 说明：完成token合约执行功能
+- 函数定义
+- CcinvokeToken(from, to, toToken, daoAmount, daoFee, assetToken, amountToken, deployId string, param []string) (*ContractDeployRsp, error) 
+- 参数说明
+- from：
+- to：
+- daoAmount：
+- daoFee：
+- assetToken：token资产Id
+- amountToken：token金额
+- deployId：部署Id，即合约Id
+- param：合约执行参数，即合约invoke的参数
+- 返回值说明
+- ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+- error：错误信息
+
 
 ### contract.ccstoptx                      
 
-- API 说明
+- API 说明：停止用户合约执行
 - 函数定义
+- Ccstoptx(ctx context.Context, from, to, daoAmount, daoFee, contractId string) (string, error)
 - 参数说明
+- from：
+- to：
+- daoAmount：
+- daoFee：
+- contractId：合约Id
 - 返回值说明
-
+- string：合约交易请求Id
+- error：错误信息
 
 
 ### contract.getListAll
