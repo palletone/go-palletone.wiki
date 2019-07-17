@@ -201,19 +201,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.exportChain         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.getPeers             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.peers                
 
@@ -250,26 +237,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.getCorsInfo          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.sleepBlocks          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.stopWS               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.addTrustedPeer       
 
@@ -285,12 +252,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.getDatadir           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.removePeer           
 
@@ -320,12 +281,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.getNodeInfo          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.nodeInfo             
 
@@ -341,12 +296,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.startWS              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ## 4.DAG rpc接口
 
