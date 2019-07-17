@@ -56,7 +56,7 @@
 ### ptn.getProofTxInfoByHash
 
 - API 说明：在全节点上通过交易hash获取交易路径、默克尔根等验证数据
-- 函数定义：GetProofTxInfoByHash
+- 函数定义：func (s *PublicBlockChainAPI) GetProofTxInfoByHash(ctx context.Context, txhash string) ([][]byte, error)
 - 参数说明：交易hash
 - 返回值说明
 ```
