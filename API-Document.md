@@ -4,10 +4,10 @@
 
 ### ptn.decodeTx                  
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明  将一个hex的Tx对象解码为Json格式的Tx对象
+- 函数定义  DecodeTx(ctx context.Context, hex string) (string, error) 
+- 参数说明  rlp编码后的Tx对象hex格式
+- 返回值说明  Json格式的Tx对象
 
 ---
 
@@ -46,6 +46,11 @@
 - 参数说明：交易hash
 - 返回值说明
 ```
+返回值是一个包含三个元素的byte数组。
+0：header_hash
+1：trie_key
+2：trie_path
+
 ["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
 ```
 
@@ -95,10 +100,10 @@
 
 ### ptn.encodeTx                  
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明  将一个Json格式的Tx对象编码为Rlp格式的Hex对象
+- 函数定义  EncodeTx(ctx context.Context, jsonStr string) (string, error)
+- 参数说明  Json格式的Tx字符串
+- 返回值说明  Rlp编码格式的Tx对象的Hex字符串
 
 
 ### ptn.proofTransactionByRlptx
@@ -107,6 +112,11 @@
 - 函数定义：func (b *LesApiBackend) ProofTransactionByRlptx(rlptx [][]byte) (string, error) 
 - 参数说明：此参数通过在全节点上ptn.getProofTxInfoByHash命令获取
 ```
+参数是一个包含三个元素的byte数组。
+0：header_hash
+1：trie_key
+2：trie_path
+
 ["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
 ```
 - 返回值说明
@@ -260,7 +270,7 @@ duration:解锁时长
 ### admin.addCorsPeer          
 
 - API 说明：添加跨域节点
-- 函数定义：AddCorsPeer
+- 函数定义：func (api *PublicAdminAPI) AddCorsPeer(url string) (bool, error)
 - 参数说明：
 ```
 "pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
@@ -275,7 +285,7 @@ duration:解锁时长
 ### admin.peers                
 
 - API 说明：查看当前节点的所有对端节点
-- 函数定义：PublicAdminAPI Peers
+- 函数定义：func (api *PublicAdminAPI) Peers() ([]*p2p.PeerInfo, error) 
 - 参数说明
 - 返回值说明：返回所有当前节点的对端节点
 
@@ -284,7 +294,7 @@ duration:解锁时长
 ### admin.stopRPC              
 
 - API 说明：停止本节点的RPC服务
-- 函数定义：PrivateAdminAPI StopRPC
+- 函数定义：func (api *PrivateAdminAPI) StopRPC() (bool, error) 
 - 参数说明：无参数
 - 返回值说明
 ```
@@ -295,7 +305,7 @@ duration:解锁时长
 ### admin.addPeer              
 
 - API 说明：添加静态节点
-- 函数定义：PrivateAdminAPI AddPeer
+- 函数定义：func (api *PrivateAdminAPI) AddPeer(url string) (bool, error) 
 - 参数说明
 ```
 "pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
@@ -470,6 +480,7 @@ duration:解锁时长
 
 ---
 
+
 ## 4.DAG rpc接口
 
 ### dag.getCommon              
@@ -479,7 +490,7 @@ duration:解锁时长
 - 请求参数：
   - key: 请求数据的键，二进制编码的字符串形式
 - 返回值说明：
-  - result: 数据的value值得二进制编码
+  - result: value值的二进制编码
 
 ### dag.getCommonByPrefix      
 
@@ -488,19 +499,7 @@ duration:解锁时长
 - 请求参数：
   - key: 数据键的前缀，二进制编码的字符串形式
 - 返回值说明：
-  - result: 所有匹配的数据，二进制编码
-
-### dag.getTxByHash          
-
-- API 说明：获取某个交易的具体信息
-- 函数定义：func GetTxByHash(ctx context.Context, hashHex string) (string, error)
-- 参数说明：
-  - hashHex: 交易hash的hex编码
-- 返回值说明
-  - result: 返回数据的详细信息，json序列化后的字符串格式
-  - item： 请求项为unit
-  - info： 单元的详细信息
-  - error：错误信息
+  - result: 匹配该前缀的key和value，二进制编码
 
 ### dag.getUnitByHash          
 
@@ -632,6 +631,18 @@ duration:解锁时长
   - item: 请求项为address_utxos
   - info： 所有utxo的详细信息
 
+### dag.getTxByHash          
+
+- API 说明：获取某个交易的具体信息
+- 函数定义：func GetTxByHash(ctx context.Context, hashHex string) (string, error)
+- 参数说明：
+  - hashHex: 交易hash的hex编码
+- 返回值说明
+  - result: 返回数据的详细信息，json序列化后的字符串格式
+  - item： 请求项为transaction_info
+  - info： 交易的详细信息
+  - error：错误信息
+
 ### dag.getTxHashByReqId       
 
 - API 说明：根据reqid获取某个交易的hash
@@ -641,7 +652,7 @@ duration:解锁时长
 - 返回值说明：
   - result：返回数据的详细信息，json序列化后的字符串格式
   - item: 请求项为tx_hash
-  - info： 交易hash的hex编码
+  - info：交易hash的hex编码
 
 ### dag.getTxByReqId       
 
@@ -708,15 +719,17 @@ duration:解锁时长
   - info：TxSerachEntryJson的详细信息，json序列化后的格式
   - error：错误信息
 
-### dag.getUtxoEntry           
+<!-- ### dag.getUtxoEntry           
 
 - API 说明: 获取某个utxo
 - 函数定义: func GetUtxoEntry(txid string, t_in,m_in uint64) (string ,error)
 - 参数说明：
-  - txid: 
-  - t_in:
-  - m_in:
+  - txid:  交易hash值
+  - msg_in: msg 索引
+  - out_in: 输出索引
 - 返回值说明：
+  - result
+  - error 错误信息 -->
 
 ---
 ---
@@ -1960,6 +1973,23 @@ type ContractJson struct {
 - 返回值说明：
   - pending：已打包的RPCTransaction的json详细信息
   - queued: 未打包的PCTransaction的json详细信息
+  ```
+  {
+      pending: {
+          0x55aef5756ba0d25cdde67fd8dc741a297c8697a37f2ca2e36038e9a480d60054: {
+          hash: "0x55aef5756ba0d25cdde67fd8dc741a297c8697a37f2ca2e36038e9a480d60054",
+          transaction_index: "0x0",
+          unit_index: 18446744073709552000
+        },
+          0xa73cf5b26ff364a0018ff89cd28aae3564912b88d6a659d0e1825b6bf6c4294c: {
+          hash: "0xa73cf5b26ff364a0018ff89cd28aae3564912b88d6a659d0e1825b6bf6c4294c",
+          transaction_index: "0x1",
+          unit_index: 24889
+        }
+      },
+      queued: {}
+  }
+  ```
 
 ### txpool.queue
 
