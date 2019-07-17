@@ -617,32 +617,69 @@
 
 ## 4.DAG rpc接口
 
-### dag.constructor            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### dag.getCommon              
 
-- API 说明
-- 函数定义
+- getCommon是通过key获取数据的接口
+- 通过key返回对应的value值
+- 请求参数需要传入一个字符串类型的键key,如下：
+(```)
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getCommon",
+    "params":[
+	     "gpGlobalProperty"
+	    ],
+	    "id":1
+}
+(```)
+- 返回值说明，result是对应的返回值
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "7fMtjXfKk0N+1ZP6+30hm0iwZzFjtQpzStRJiPvkOE0="
+}
+(```)
+
+### dag.getCommonByPrefix      
+
+- getCommonByPrefix是通过前缀查询dag数据库的接口
+- 通过前缀查询数据库，返回该前缀的所有key和value
 - 参数说明
+(```)
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getCommonByPrefix",
+    "params":[
+	     "gp"
+	    ],
+	    "id":1
+}
+(```)
 - 返回值说明
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"all_items\",\"info\":{\"msMediatorSchedule\":\"+HD4bpXhoqePhPyANdwvJf/iQqob9ZUZwQCV0csp4lIkWm3GNPBCq6S8ELhHMQsAlYxefLXlGJ/jEdfmdi8RQuc3dS5+AJUt2lliY1DD7tLtOJF4TbciL4eM9QCVnktMqB3j110kpvfeIdCWZfgPU5UA\"},\"hex\":\"\"}"
+}
+(```)
 
-### dag.getHeadUnitNum         
+### dag.getTxByHash          
 
-- API 说明
-- 函数定义
+- getTransaction是获取某个交易的具体信息
+- 通过交易hash获取交易信息
 - 参数说明
-- 返回值说明
-
-### dag.getTransaction         
-
-- API 说明
-- 函数定义
-- 参数说明
+(```)
+{
+    "jsonrpc":"2.0",
+    "method":"dag_getTxByHash",
+    "params":[
+	     "0x41f08a702ad435d56ada0eb768801fa51698708413f4cad7011566d28d047374"
+	    ],
+	    "id":1
+}
+(```)
 - 返回值说明
 
 ### dag.getUnitByHash          
@@ -673,13 +710,6 @@
 - 参数说明
 - 返回值说明
 
-### dag.getCommonByPrefix      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### dag.getHeadUnitTime        
 
 - API 说明
@@ -687,7 +717,7 @@
 - 参数说明
 - 返回值说明
 
-### dag.getTxByHash            
+        
 
 - API 说明
 - 函数定义
