@@ -1622,37 +1622,84 @@ token 的symbol，即简称
 ### wallet.getStxo                     
 
 - API 说明
+查询已花费UTXO
 - 函数定义
+GetStxo(ctx context.Context, txid string, msgIdx int, outIdx int) (*ptnjson.StxoJson, error)
 - 参数说明
+txid:交易hash
+msgIdx: message index
+outIdx: outindex
 - 返回值说明
-
+已花费的StxoJson结构体
+'''
+type StxoJson struct {
+  TxHash         string    `json:"txid"`          // reference Utxo struct key field
+  MessageIndex   uint32    `json:"message_index"` // message index in transaction
+  OutIndex       uint32    `json:"out_index"`
+  Amount         uint64    `json:"amount"`           // 数量
+  Asset          string    `json:"asset"`            // 资产类别
+  PkScriptHex    string    `json:"pk_script_hex"`    // 要执行的代码段
+  PkScriptString string    `json:"pk_script_string"` // 要执行的代码段
+  Time           time.Time `json:"create_time"`      //创建该UTXO的时间（打包到Unit的时间）
+  LockTime       uint32    `json:"lock_time"`        //锁定时间
+  SpentByTxId    string    `json:"spent_by_tx_id"`   //交易hash
+  SpentTime      time.Time `json:"spent_time"`       //花费时间
+  //CoinDays       uint64    `json:"coin_days"`        //这个Utxo存在多少天了。用于计算利息
+  //AmountWithInterest uint64    `json:"amount_with_interest"` //包含利息后的金额
+}
+'''
 ### wallet.sendRawTransaction          
 
 - API 说明
+广播签名后的交易
 - 函数定义
+SendRawTransaction(ctx context.Context, params string) (common.Hash, error)
 - 参数说明
+params:签名并且进行rlp编码后的交易字符串
 - 返回值说明
+交易hash
 
 ### wallet.transferToken               
 
-- API 说明
+- API 说明构造并签名广播传输token的交易
 - 函数定义
+TransferToken(ctx context.Context, asset string, from string, to string,amount decimal.Decimal, fee decimal.Decimal, Extra string, password string, duration *uint64) (common.Hash, error)
 - 参数说明
+asset:资产类型
+from:发送者地址
+to:接收者地址
+amount:数量
+fee:手续费
+Extra:附加信息
+password:地址解锁密码
+duration:解锁时长
 - 返回值说明
+交易hash
 
 ### wallet.createRawTransaction        
 
 - API 说明
+创建原始交易
 - 函数定义
+CreateRawTransaction(ctx context.Context, from string, to string, amount, fee decimal.Decimal) (string, error)
 - 参数说明
+from:发送地址
+to:接收地址
+amount:数量
+fee:手续费
 - 返回值说明
+原始交易经过rlp编码后的hex字符串
 
 ### wallet.getBalance                  
 
 - API 说明
+获取当前地址余额
 - 函数定义
+GetBalance(ctx context.Context, address string) (map[string]decimal.Decimal, error)
 - 参数说明
+address:PTN地址
 - 返回值说明
+资产类型及其余额
 
 ### wallet.getProofOfExistencesByAsset 
 
