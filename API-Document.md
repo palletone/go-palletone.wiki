@@ -827,105 +827,190 @@
 ### mediator.apply                
 
 - API 说明
+普通节点提交相关信息，申请成为mediator节点。
 - 函数定义
+Apply(args MediatorCreateArgs) (*TxExecuteResult, error)
 - 参数说明
+type MediatorCreateArgs struct {
+	*modules.MediatorCreateOperation
+}
+type MediatorCreateOperation struct {
+	*core.MediatorInfoBase
+	*core.MediatorApplyInfo
+}
+type MediatorInfoBase struct {
+	AddStr     string `json:"account"`    // mediator账户地址
+	InitPubKey string `json:"initPubKey"` // mediator的初始群签名公钥
+	Node       string `json:"node"`       // mediator节点信息，包括ip和端口等
+}
+type MediatorApplyInfo struct {
+	ApplyInfo string `json:"applyInfo"` //  申请信息
+}
 - 返回值说明
+type TxExecuteResult struct {
+	TxContent string      `json:"txContent"` // 交易内容
+	TxHash    common.Hash `json:"txHash"`    // 交易hash
+	TxSize    string      `json:"txSize"`    // 交易大小
+	TxFee     string      `json:"txFee"`     // 交易费用
+	Tip       string      `json:"tip"`       // 提示
+	Warning   string      `json:"warning"`   // 警告
+}
+type error interface {
+	Error() string
+}
 
 ### mediator.getInfo              
 
 - API 说明
+获取指定mediator的相关信息
 - 函数定义
+GetInfo(addStr string) (*modules.MediatorInfo, error)
 - 参数说明
+addStr string // mediator地址
 - 返回值说明
+type MediatorInfo struct {
+	*core.MediatorInfoBase
+	*core.MediatorApplyInfo
+	*core.MediatorInfoExpand
+}
+type MediatorInfoExpand struct {
+	TotalMissed          uint64 `json:"totalMissed"`          // 当前mediator未能按照调度生产区块的总个数
+	LastConfirmedUnitNum uint32 `json:"lastConfirmedUnitNum"` // 当前mediator最新生产的区块编号
+	TotalVotes           uint64 `json:"totalVotes"`           // 当前mediator的总共得票数量
+}
 
-### mediator.lookupmediatorInfo   
+### mediator.lookupMediatorInfo   
 
 - API 说明
+遍历当前链所有mediator的信息
 - 函数定义
+LookupMediatorInfo() []*modules.MediatorInfo
 - 参数说明
+无
 - 返回值说明
+mediator信息的数组
 
 ### mediator.startProduce         
 
 - API 说明
+让mediator节点开始生产区块
 - 函数定义
+StartProduce() bool
 - 参数说明
+无
 - 返回值说明
-
-### mediator.getListActives       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+true，表示节点之前没有生产区块，现在开始生产区块
+false，表示节点之前已经在生产区块，现在继续生产区块
 
 ### mediator.isActive             
 
 - API 说明
+判断指定地址是否为活跃mediator
 - 函数定义
+IsActive(addStr string) (bool, error)
 - 参数说明
+addStr string // mediator地址
 - 返回值说明
+是或者否，或者其他错误信息
 
 ### mediator.listActives          
 
 - API 说明
+获取所有活跃mediator
 - 函数定义
+ListActives() []string
 - 参数说明
+无
 - 返回值说明
+mediator地址数组列表
 
 ### mediator.payDeposit           
 
 - API 说明
+申请mediator后，缴纳保证金
 - 函数定义
+PayDeposit(from string, amount decimal.Decimal) (*TxExecuteResult, error)
 - 参数说明
+from string // mediator地址
+amount decimal.Decimal // 缴纳保证金的额度，例如50，单位ptn
 - 返回值说明
 
 ### mediator.stopProduce          
 
 - API 说明
+让mediator节点停止生产区块
 - 函数定义
+StopProduce() bool
 - 参数说明
+无
 - 返回值说明
+true，表示节点之前在生产区块，现在停止生产区块
+false，表示节点之前就停止生产区块，现在也不区块
 
 ### mediator.vote                 
 
 - API 说明
+指定账户给指定若干mediator投票
 - 函数定义
+Vote(voterStr string, mediatorStrs []string) (*TxExecuteResult, error)
 - 参数说明
+voterStr string // 投票账户地址
+mediatorStrs []string // 被投的mediator地址列表
 - 返回值说明
+交易的执行结果，以及错误信息
 
 ### mediator.dumpInitDKS          
 
 - API 说明
+随机获取一个mediator群签名所需要的初始公私钥
 - 函数定义
+DumpInitDKS() (res InitDKSResult)
 - 参数说明
+无
 - 返回值说明
+type InitDKSResult struct {
+	PrivateKey string `json:"private_key"` // 初始群签名私钥
+	PublicKey  string `json:"public_key"`  // 初始群签名公钥
+}
 
 ### mediator.getNextUpdateTime    
 
 - API 说明
+获取下一次链维护（包括换届）的时间
 - 函数定义
+GetNextUpdateTime() string
 - 参数说明
+无
 - 返回值说明
+链维护时间
 
 ### mediator.isApproved           
 
 - API 说明
+申请成为mediator后，获取基金会的批准信息
 - 函数定义
+IsApproved(addStr string) (string, error)
 - 参数说明
+指定申请mediator的地址
 - 返回值说明
+批准信息，以及错误信息
 
 ### mediator.listAll              
 
 - API 说明
+获取所有mediator的列表
 - 函数定义
+ListAll() []string
 - 参数说明
+无
 - 返回值说明
+所有mediator的地址列表
 
 ### mediator.withdrawDeposit      
 
 - API 说明
 - 函数定义
+WithdrawDeposit(medAddStr string, amount decimal.Decimal) (*TxExecuteResult, error)
 - 参数说明
 - 返回值说明
 
