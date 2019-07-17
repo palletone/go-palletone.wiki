@@ -1784,6 +1784,8 @@ GetAllTokenInfo(ctx context.Context) (string, error)
 - 返回值说明
 
 所有PRC20和PRC721 token 信息
+示例:
+"[{\"Symbol\":\"ZXL\",\"TokenType\":1,\"Status\":0,\"CreateAddr\":\"P16ipfCfnsDVsrJwyLLJquy7qyu7qcLzV3U\",\"TotalSupply\":1000,\"SupplyAddr\":\"P16ipfCfnsDVsrJwyLLJquy7qyu7qcLzV3U\",\"AssetID\":\"ZXL+10CZFEK3PL6GZOJJHT\"}]"
 
 ### wallet.getOneTokenInfo             
 
