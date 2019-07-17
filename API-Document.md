@@ -549,9 +549,9 @@
 
 ### dag.getCommon              
 
-- getCommon是通过key获取数据的接口
-- 通过key返回对应的value值
-- 请求参数需要传入一个字符串类型的键key,如下：
+- API 说明：通过key获取数据的接口
+- 函数定义：GetCommon(ctx context.Context, key string) ([]byte, error)
+- 请求参数：
 (```)
 {
     "jsonrpc":"2.0",
@@ -562,7 +562,7 @@
 	    "id":1
 }
 (```)
-- 返回值说明，result是对应的返回值
+- 返回值：
 (```)
 {
 	"jsonrpc": "2.0",
@@ -573,9 +573,9 @@
 
 ### dag.getCommonByPrefix      
 
-- getCommonByPrefix是通过前缀查询dag数据库的接口
-- 通过前缀查询数据库，返回该前缀的所有key和value
-- 参数说明
+- API 说明：通过前缀查询dag数据库的接口
+- 函数定义：GetCommonByPrefix(ctx context.Context, prefix string) (string, error)
+- 参数说明：
 (```)
 {
     "jsonrpc":"2.0",
@@ -586,7 +586,7 @@
 	    "id":1
 }
 (```)
-- 返回值说明
+- 返回值：
 (```)
 {
 	"jsonrpc": "2.0",
@@ -597,9 +597,9 @@
 
 ### dag.getTxByHash          
 
-- getTransaction是获取某个交易的具体信息
-- 通过交易hash获取交易信息
-- 参数说明
+- API 说明：获取某个交易的具体信息
+- 函数定义：通过交易hash获取交易信息
+- 参数说明：GetTxByHash(ctx context.Context, hashHex string) (string, error)
 (```)
 {
     "jsonrpc":"2.0",
@@ -611,216 +611,592 @@
 }
 (```)
 - 返回值说明
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"transaction_info\",\"info\":{\"tx_hash\":\"0xae8ea7e5bf61da3964e634a779dbd1f2e29880fd13b5f9873bcdef864a49ce10\",\"tx_size\":230,\"payment\":[{\"inputs\":[{\"txid\":\"0x575c888b6eb2cea7934b8ff825541e801fa2f9739d22a541882c9812aed5e02f\",\"message_index\":0,\"out_index\":6,\"unlock_script\":\"304402201360c4a6b8324243a35e2fdf72c7e52e4149214ea9aa6af36a32df361d38726902204478835b19a1737ad0c0a18279663cd0d6d09c7db5516538be43ea6be84254c001 021811f05e44b65c4b2c44a6094267025d7fe2fa78cfce8745bc6d3c518a3dcb80\",\"from_address\":\"\"}],\"outputs\":[{\"amount\":10000,\"asset\":\"PTN\",\"to_address\":\"P1KRsLzHFTERXB5sUbmD72EturderGFkBo6\",\"lock_script\":\"OP_DUP OP_HASH160 ca2645d37794e9e2bedbb0c4ae3d5c07980ae804 OP_EQUALVERIFY OP_CHECKSIG\"}],\"locktime\":0,\"number\":0}],\"fee\":0,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":null,\"contract_stop\":null,\"signature\":null,\"install_request\":null,\"deploy_request\":null,\"invoke_request\":null,\"stop_request\":null,\"unit_hash\":\"0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216\",\"unit_height\":24719,\"timestamp\":\"2019-07-17T09:24:00+08:00\",\"tx_index\":1},\"hex\":\"\"}"
+}
+(```)
 
 ### dag.getUnitByHash          
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：获取某个hash的Unit信息
+- 函数定义：GetUnitByHash(ctx context.Context, condition string) string
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getUnitByHash",
+"params":[
+	 "0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216"
+	],
+	"id":1
+}
+(```)
 
-### dag.saveTokenInfo          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"unit_header\":{\"parents_hash\":[\"0x9a33e16412aac3c84b6dc65b03ed98ffa82883ae8d45cb92a6e9453e7ed059f7\"],\"hash\":\"0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216\",\"mediator_address\":\"P1Ma3tbdDSdSZRMnQcMUJjnYDiaVeCvdA2p\",\"mediator_pubkey\":\"02bf90034fc9077a8228e25bdef35327d9bc7241deab3421fc0f782981244886ba\",\"mediator_sign\":\"304402206ea3447fd154936aaf82f765e350f11f4abbe0e0ffad54db5770eb50ae5e408702202b6348696aa0dd4c74efa74b3f479cc48d3c7eb3345c74368b2f0c79ef8bf6a4\",\"group_sign\":\"\",\"group_pubKey\":\"\",\"root\":\"0x0b9497601cec92eb621963e78ef001e849b0cfcefa4a8c30283439d478842cf6\",\"txs_illegal\":[],\"index\":{\"asset_id\":\"PTN\",\"index\":24719},\"extra\":\"\",\"creation_time\":\"2019-07-17T09:24:00+08:00\"},\"transactions\":[{\"tx_hash\":\"0x9a08d906a25f02fe251c4f36c9aa40e4bc85b0a410d8a138edd5c2fe583a1df0\",\"tx_size\":199,\"payment\":[],\"fee\":0,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":{\"row_number\":0,\"contract_id\":\"PCGTta3M4t3yXu8uRgkKvaWd2d8DRUp5qmM\",\"args\":[],\"read_set\":\"[{\\\"key\\\":\\\"Addr:P1Ma3tbdDSdSZRMnQcMUJjnYDiaVeCvdA2p\\\",\\\"version\\\":{\\\"height\\\":{\\\"asset_id\\\":\\\"PTN\\\",\\\"index\\\":24715},\\\"tx_index\\\":0},\\\"contract_id\\\":\\\"\\\"}]\",\"write_set\":\"[{\\\"is_delete\\\":false,\\\"key\\\":\\\"Addr:P1Ma3tbdDSdSZRMnQcMUJjnYDiaVeCvdA2p\\\",\\\"value\\\":\\\"100.0005PTN;\\\"}]\",\"payload\":\"\",\"error_code\":0,\"error_message\":\"\"},\"contract_stop\":null,\"signature\":null,\"install_request\":null,\"deploy_request\":null,\"invoke_request\":null,\"stop_request\":null},{\"tx_hash\":\"0xae8ea7e5bf61da3964e634a779dbd1f2e29880fd13b5f9873bcdef864a49ce10\",\"tx_size\":230,\"payment\":[{\"inputs\":[{\"txid\":\"0x575c888b6eb2cea7934b8ff825541e801fa2f9739d22a541882c9812aed5e02f\",\"message_index\":0,\"out_index\":6,\"unlock_script\":\"304402201360c4a6b8324243a35e2fdf72c7e52e4149214ea9aa6af36a32df361d38726902204478835b19a1737ad0c0a18279663cd0d6d09c7db5516538be43ea6be84254c001 021811f05e44b65c4b2c44a6094267025d7fe2fa78cfce8745bc6d3c518a3dcb80\",\"from_address\":\"\"}],\"outputs\":[{\"amount\":10000,\"asset\":\"PTN\",\"to_address\":\"P1KRsLzHFTERXB5sUbmD72EturderGFkBo6\",\"lock_script\":\"OP_DUP OP_HASH160 ca2645d37794e9e2bedbb0c4ae3d5c07980ae804 OP_EQUALVERIFY OP_CHECKSIG\"}],\"locktime\":0,\"number\":0}],\"fee\":0,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":null,\"contract_stop\":null,\"signature\":null,\"install_request\":null,\"deploy_request\":null,\"invoke_request\":null,\"stop_request\":null}],\"unit_hash\":\"0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216\",\"unit_size\":683}"
+}
+(```)
 
 ### dag.getAddrOutpoints       
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.getHeadUnitTime        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：获取某个地址的所有outpoints信息
+- 函数定义：GetAddrOutpoints(ctx context.Context, addr string) (string, error) 
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getAddrOutpoints",
+"params":[
+	 "P1KRsLzHFTERXB5sUbmD72EturderGFkBo6"
+	],
+	"id":1
+}
+(```)
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"address_outpoints\",\"info\":[{\"txhash\":\"0xae8ea7e5bf61da3964e634a779dbd1f2e29880fd13b5f9873bcdef864a49ce10\",\"message_index\":0,\"out_index\":0}],\"hex\":\"\"}"
+}
+(```)
 
 ### dag.getUnitByNumber        
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：获取某个高度的unit信息
+- 函数定义：GetUnitByNumber(ctx context.Context, condition string) string
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getUnitByNumber",
+"params":[
+	 "1"
+	],
+	"id":1
+}
+(```)
 
-### dag.headUnitHash           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"unit_header\":{\"parents_hash\":[\"0xedf32d8d77ca93437ed593fafb7d219b48b0673163b50a734ad44988fbe4384d\"],\"hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"mediator_address\":\"P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\",\"mediator_pubkey\":\"026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1\",\"mediator_sign\":\"3045022100ad499a73139444d027a3692bcda0fc9b0dc1e266f335ee9a01bc7389176f2cc902201d23a61f97dc73876767dc65db9a441b2a73ee0d17792228ab5e75c58c3062d8\",\"group_sign\":\"\",\"group_pubKey\":\"\",\"root\":\"0x81d8cb5611e3d320873f74cbc85195e49323e9189b4de7716ab8d299a43e4705\",\"txs_illegal\":[],\"index\":{\"asset_id\":\"PTN\",\"index\":1},\"extra\":\"\",\"creation_time\":\"2019-07-01T19:29:14+08:00\"},\"transactions\":[{\"tx_hash\":\"0x0fbf56abd55ba37fc7c0f6659ef8620ab239e711e3dae228045cb70dd4fb3276\",\"tx_size\":128,\"payment\":[],\"fee\":0,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":{\"row_number\":0,\"contract_id\":\"PCGTta3M4t3yXu8uRgkKvaWd2d8DRUp5qmM\",\"args\":[],\"read_set\":\"[]\",\"write_set\":\"[{\\\"is_delete\\\":false,\\\"key\\\":\\\"Addr:P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\\\",\\\"value\\\":\\\"0.00015PTN;\\\"}]\",\"payload\":\"\",\"error_code\":0,\"error_message\":\"\"},\"contract_stop\":null,\"signature\":null,\"install_request\":null,\"deploy_request\":null,\"invoke_request\":null,\"stop_request\":null}],\"unit_hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"unit_size\":380}"
+}
+(```)
 
 ### dag.stableUnitNum          
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：获取当前稳定单元个数
+- 函数定义：StableUnitNum() uint64
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_stableUnitNum",
+"params":[
+	],
+	"id":1
+}
+(```)
 
-### dag.getAddrOutput          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": 25017
+}
+(```)
 
 ### dag.getFastUnitIndex       
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：获取dag里某条链的最新高度信息
+- 函数定义：GetFastUnitIndex(ctx context.Context, assetid string) string
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getFastUnitIndex",
+"params":[
+	 "ptn"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"fast_hash\":\"0x94b43239f65a8c426c5360d2ea0500500da4fe611f8d9c5cd5aad05e2a271fdf\",\"fast_index\":25061,\"stable_hash\":\"0x94b43239f65a8c426c5360d2ea0500500da4fe611f8d9c5cd5aad05e2a271fdf\",\"stable_index\":25061}"
+}
+(```)
 
 ### dag.getHeaderByHash        
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：获取某个hash的header信息
+- 函数定义：GetHeaderByHash(ctx context.Context, condition string) (string, error)
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getHeaderByHash",
+"params":[
+	 "0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216"
+	],
+	"id":1
+}
+(```)
 
-### dag.getTxByReqId           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.getUnitSummaryByNumber 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.headUnitNum            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.getAddrUtxos           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.getHeadFastUnitHash    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"header\",\"info\":{\"parents_hash\":[\"0x9a33e16412aac3c84b6dc65b03ed98ffa82883ae8d45cb92a6e9453e7ed059f7\"],\"hash\":\"0x58da6c494ecb3866dbb906ca7b0e63b1c7b6d56348b8646728fa039e8745a216\",\"mediator_address\":\"P1Ma3tbdDSdSZRMnQcMUJjnYDiaVeCvdA2p\",\"mediator_pubkey\":\"02bf90034fc9077a8228e25bdef35327d9bc7241deab3421fc0f782981244886ba\",\"mediator_sign\":\"304402206ea3447fd154936aaf82f765e350f11f4abbe0e0ffad54db5770eb50ae5e408702202b6348696aa0dd4c74efa74b3f479cc48d3c7eb3345c74368b2f0c79ef8bf6a4\",\"group_sign\":\"\",\"group_pubKey\":\"\",\"root\":\"0x0b9497601cec92eb621963e78ef001e849b0cfcefa4a8c30283439d478842cf6\",\"txs_illegal\":[],\"index\":{\"asset_id\":\"PTN\",\"index\":24719},\"extra\":\"\",\"creation_time\":\"2019-07-17T09:24:00+08:00\"},\"hex\":\"f8cee1a09a33e16412aac3c84b6dc65b03ed98ffa82883ae8d45cb92a6e9453e7ed059f7f86aa102bf90034fc9077a8228e25bdef35327d9bc7241deab3421fc0f782981244886bab846304402206ea3447fd154936aaf82f765e350f11f4abbe0e0ffad54db5770eb50ae5e408702202b6348696aa0dd4c74efa74b3f479cc48d3c7eb3345c74368b2f0c79ef8bf6a48080a00b9497601cec92eb621963e78ef001e849b0cfcefa4a8c30283439d478842cf6c0d490400082bb08000000000000000000000082608f80845d2e78b080\"}"
+}
+(```)
 
 ### dag.getHeaderByNumber      
 
+- API 说明: 获取某个高度的header信息
+- 函数定义: GetHeaderByNumber(ctx context.Context, condition string) (string, error)
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getHeaderByNumber",
+"params":[
+	 "1"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"header\",\"info\":{\"parents_hash\":[\"0xedf32d8d77ca93437ed593fafb7d219b48b0673163b50a734ad44988fbe4384d\"],\"hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"mediator_address\":\"P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\",\"mediator_pubkey\":\"026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1\",\"mediator_sign\":\"3045022100ad499a73139444d027a3692bcda0fc9b0dc1e266f335ee9a01bc7389176f2cc902201d23a61f97dc73876767dc65db9a441b2a73ee0d17792228ab5e75c58c3062d8\",\"group_sign\":\"\",\"group_pubKey\":\"\",\"root\":\"0x81d8cb5611e3d320873f74cbc85195e49323e9189b4de7716ab8d299a43e4705\",\"txs_illegal\":[],\"index\":{\"asset_id\":\"PTN\",\"index\":1},\"extra\":\"\",\"creation_time\":\"2019-07-01T19:29:14+08:00\"},\"hex\":\"f8cde1a0edf32d8d77ca93437ed593fafb7d219b48b0673163b50a734ad44988fbe4384df86ba1026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1b8473045022100ad499a73139444d027a3692bcda0fc9b0dc1e266f335ee9a01bc7389176f2cc902201d23a61f97dc73876767dc65db9a441b2a73ee0d17792228ab5e75c58c3062d88080a081d8cb5611e3d320873f74cbc85195e49323e9189b4de7716ab8d299a43e4705c0d290400082bb0800000000000000000000000180845d19ee8a80\"}"
+}
+(```)
+
+### dag.getTxByReqId           
+
+- API 说明：
+- 函数定义：
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getUnitByNumber",
+"params":[
+	 "1"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"unit_header\":{\"parents_hash\":[\"0xedf32d8d77ca93437ed593fafb7d219b48b0673163b50a734ad44988fbe4384d\"],\"hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"mediator_address\":\"P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\",\"mediator_pubkey\":\"026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1\",\"mediator_sign\":\"3045022100ad499a73139444d027a3692bcda0fc9b0dc1e266f335ee9a01bc7389176f2cc902201d23a61f97dc73876767dc65db9a441b2a73ee0d17792228ab5e75c58c3062d8\",\"group_sign\":\"\",\"group_pubKey\":\"\",\"root\":\"0x81d8cb5611e3d320873f74cbc85195e49323e9189b4de7716ab8d299a43e4705\",\"txs_illegal\":[],\"index\":{\"asset_id\":\"PTN\",\"index\":1},\"extra\":\"\",\"creation_time\":\"2019-07-01T19:29:14+08:00\"},\"transactions\":[{\"tx_hash\":\"0x0fbf56abd55ba37fc7c0f6659ef8620ab239e711e3dae228045cb70dd4fb3276\",\"tx_size\":128,\"payment\":[],\"fee\":0,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":{\"row_number\":0,\"contract_id\":\"PCGTta3M4t3yXu8uRgkKvaWd2d8DRUp5qmM\",\"args\":[],\"read_set\":\"[]\",\"write_set\":\"[{\\\"is_delete\\\":false,\\\"key\\\":\\\"Addr:P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\\\",\\\"value\\\":\\\"0.00015PTN;\\\"}]\",\"payload\":\"\",\"error_code\":0,\"error_message\":\"\"},\"contract_stop\":null,\"signature\":null,\"install_request\":null,\"deploy_request\":null,\"invoke_request\":null,\"stop_request\":null}],\"unit_hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"unit_size\":380}"
+}
+(```)
+
+### dag.getUnitSummaryByNumber 
+
+- API 说明：获取某个高度的unit信息
+- 函数定义：GetUnitSummaryByNumber(ctx context.Context, condition string) string
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getUnitSummaryByNumber",
+"params":[
+	 "1"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"unit_header\":{\"parents_hash\":[\"0xedf32d8d77ca93437ed593fafb7d219b48b0673163b50a734ad44988fbe4384d\"],\"hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"mediator_address\":\"P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\",\"mediator_pubkey\":\"026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1\",\"mediator_sign\":\"3045022100ad499a73139444d027a3692bcda0fc9b0dc1e266f335ee9a01bc7389176f2cc902201d23a61f97dc73876767dc65db9a441b2a73ee0d17792228ab5e75c58c3062d8\",\"group_sign\":\"\",\"group_pubKey\":\"\",\"root\":\"0x81d8cb5611e3d320873f74cbc85195e49323e9189b4de7716ab8d299a43e4705\",\"txs_illegal\":[],\"index\":{\"asset_id\":\"PTN\",\"index\":1},\"extra\":\"\",\"creation_time\":\"2019-07-01T19:29:14+08:00\"},\"transactions\":[\"0x0fbf56abd55ba37fc7c0f6659ef8620ab239e711e3dae228045cb70dd4fb3276\"],\"unit_hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"unit_size\":380,\"transaction_count\":1}"
+}
+(```)
+
+### dag.headUnitNum            
+
+- API 说明：
+- 函数定义：
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_headUnitNum",
+"params":[
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{}
+(```)
+
+### dag.headUnitHash          
+
 - API 说明
 - 函数定义
-- 参数说明
-- 返回值说明
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_headUnitHash",
+"params":[
+	],
+	"id":1
+}
+(```)
 
-### dag.getTxHashByReqId       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.getUnitsByIndex        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- 返回值：
+(```)
+{}
+(```)
 
 ### dag.headUnitTime           
 
 - API 说明
 - 函数定义
-- 参数说明
-- 返回值说明
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_headUnitTime",
+"params":[
+	],
+	"id":1
+}
+(```)
 
-### dag.getAllTokenInfo        
+- 返回值：
+(```)
+{}
+(```)
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+### dag.getAddrUtxos           
 
-### dag.getHeadHeaderHash      
+- API 说明：
+- 函数定义：
+- 参数说明：
+(```)
+  {
+"jsonrpc":"2.0",
+"method":"dag_getAddrUtxos",
+"params":[
+	 "P1KRsLzHFTERXB5sUbmD72EturderGFkBo6"
+	],
+	"id":1
+}
+(```)
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"address_utxos\",\"info\":[{\"txid\":\"0xae8ea7e5bf61da3964e634a779dbd1f2e29880fd13b5f9873bcdef864a49ce10\",\"message_index\":0,\"out_index\":0,\"amount\":10000,\"asset\":\"PTN\",\"pk_script_hex\":\"0x76a914ca2645d37794e9e2bedbb0c4ae3d5c07980ae80488ac\",\"pk_script_string\":\"OP_DUP OP_HASH160 ca2645d37794e9e2bedbb0c4ae3d5c07980ae804 OP_EQUALVERIFY OP_CHECKSIG\",\"create_time\":\"2019-07-17T09:24:00+08:00\",\"lock_time\":0,\"flag_status\":\"normal\",\"coin_days\":0}],\"hex\":\"\"}"
+}
+(```)
+
+### dag.getTxHashByReqId       
+
+- API 说明：根据reqid获取某个交易的hash
+- 函数定义：GetTxHashByReqId(ctx context.Context, hashHex string) (string, error)
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getTxHashByReqId",
+"params":[
+	 "ae8b5d390df6b3e897abad08558049bada9d813e91b0b322d0bd9315fdbfe8a0"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"tx_hash\",\"info\":\"0xad8afe8428ec90fab37d05e5f0304e8bb2ecf4861a9028122fed153033cfc219\",\"hex\":\"\"}"
+}
+(```)
+
+### dag.getTxHashByReqId       
+
+- API 说明：根据reqid获取某个交易
+- 函数定义：GetTxByReqId(ctx context.Context, hashHex string) (string, error)
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getTxByReqId",
+"params":[
+	 "ae8b5d390df6b3e897abad08558049bada9d813e91b0b322d0bd9315fdbfe8a0"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"transaction_info\",\"info\":{\"tx_hash\":\"0xad8afe8428ec90fab37d05e5f0304e8bb2ecf4861a9028122fed153033cfc219\",\"tx_size\":596,\"payment\":[{\"inputs\":[{\"txid\":\"0x55d5d13d133755bd4364542a0fb11727d67945d0018fad0f43b5d573eb63696b\",\"message_index\":0,\"out_index\":52,\"unlock_script\":\"304402204249ff5ab39bd22f29f651146751b90c351e856da4345fbfb4283518f279486f0220214dc8e5692278ce3ed95edf2cf9d6570d2464f38cd8b40d016b1cb9393bc79301 021811f05e44b65c4b2c44a6094267025d7fe2fa78cfce8745bc6d3c518a3dcb80\",\"from_address\":\"\"}],\"outputs\":[{\"amount\":9999999999,\"asset\":\"PTN\",\"to_address\":\"P1Jku18W4WkymVKMWN5zaWpbcb4kxf6yNvR\",\"lock_script\":\"OP_DUP OP_HASH160 c2c76f17c63f81ba5adf7c0f15d699d00954f2b8 OP_EQUALVERIFY OP_CHECKSIG\"}],\"locktime\":0,\"number\":0}],\"fee\":0,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":{\"row_number\":2,\"contract_id\":\"PCGTta3M4t3yXu8uRgkKvaWd2d8DSfQdUHf\",\"args\":[\"{\\\"invoke_address\\\":\\\"P1Jku18W4WkymVKMWN5zaWpbcb4kxf6yNvR\\\",\\\"invoke_tokens\\\":null,\\\"invoke_fees\\\":{\\\"amount\\\":1,\\\"asset\\\":\\\"PTN\\\"}}\",\"\",\"testAddBalance\",\"jay\",\"100\"],\"read_set\":\"[]\",\"write_set\":\"[{\\\"is_delete\\\":false,\\\"key\\\":\\\"jay\\\",\\\"value\\\":\\\"MTAw\\\",\\\"contract_id\\\":\\\"\\\"}]\",\"payload\":\"100\",\"error_code\":0,\"error_message\":\"\"},\"contract_stop\":null,\"signature\":{\"row_number\":3,\"signature_set\":[\"pubkey:02bf90034fc9077a8228e25bdef35327d9bc7241deab3421fc0f782981244886ba,signature:30440220244d501a02d8e385ecac173a3586deaa60f0e808836109067fb09ffff83a799402202ea570f51d9fd7107dd858add75f7fc9e7c76691998756bdc100964544ac3a76\"]},\"install_request\":null,\"deploy_request\":null,\"invoke_request\":{\"row_number\":1,\"contract_addr\":\"PCGTta3M4t3yXu8uRgkKvaWd2d8DSfQdUHf\",\"Args\":[\"testAddBalance\",\"jay\",\"100\"],\"timeout\":0},\"stop_request\":null,\"unit_hash\":\"0x998e795cc12eec1cc21a835c3843c7db16e09bdf4db96ec5f1765542d455d81b\",\"unit_height\":25719,\"timestamp\":\"2019-07-17T10:47:20+08:00\",\"tx_index\":1},\"hex\":\"\"}"
+}
+(```)
+
+### dag.getUnitsByIndex        
+
+- API 说明：根据高度区间和token类型获取所有unit信息
+- 函数定义：GetUnitsByIndex(ctx context.Context, start, end decimal.Decimal, asset string) string
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getUnitsByIndex",
+"params":[
+	 1,1,"ptn"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"units\",\"info\":[{\"unit_header\":{\"parents_hash\":[\"0xedf32d8d77ca93437ed593fafb7d219b48b0673163b50a734ad44988fbe4384d\"],\"hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"mediator_address\":\"P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\",\"mediator_pubkey\":\"026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1\",\"mediator_sign\":\"3045022100ad499a73139444d027a3692bcda0fc9b0dc1e266f335ee9a01bc7389176f2cc902201d23a61f97dc73876767dc65db9a441b2a73ee0d17792228ab5e75c58c3062d8\",\"group_sign\":\"\",\"group_pubKey\":\"\",\"root\":\"0x81d8cb5611e3d320873f74cbc85195e49323e9189b4de7716ab8d299a43e4705\",\"txs_illegal\":[],\"index\":{\"asset_id\":\"PTN\",\"index\":1},\"extra\":\"\",\"creation_time\":\"2019-07-01T19:29:14+08:00\"},\"transactions\":[{\"tx_hash\":\"0x0fbf56abd55ba37fc7c0f6659ef8620ab239e711e3dae228045cb70dd4fb3276\",\"tx_size\":128,\"payment\":[],\"fee\":0,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":{\"row_number\":0,\"contract_id\":\"PCGTta3M4t3yXu8uRgkKvaWd2d8DRUp5qmM\",\"args\":[],\"read_set\":\"[]\",\"write_set\":\"[{\\\"is_delete\\\":false,\\\"key\\\":\\\"Addr:P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\\\",\\\"value\\\":\\\"0.00015PTN;\\\"}]\",\"payload\":\"\",\"error_code\":0,\"error_message\":\"\"},\"contract_stop\":null,\"signature\":null,\"install_request\":null,\"deploy_request\":null,\"invoke_request\":null,\"stop_request\":null}],\"unit_hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"unit_size\":380}],\"hex\":\"\"}"
+}
+(```)
 
 ### dag.getHexCommon           
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明: 获取某个hex的value
+- 函数定义: GetHexCommon(ctx context.Context, key string) (string, error)
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getHexCommon",
+"params":[
+	 "versions"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"1.0.0"
+}
+(```)
 
 ### dag.getTxPoolTxByHash      
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明: 根据hash获取某个txpool tx信息
+- 函数定义：GetTxPoolTxByHash(ctx context.Context, hex string) (string, error)
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getTxPoolTxByHash",
+"params":[
+	 "0x0ee61e8797d24176b9689a6617b5d9f89dfd888c665ee810a63a682d83641bb2"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"item\":\"txpool_tx\",\"info\":{\"tx_hash\":\"0x0ee61e8797d24176b9689a6617b5d9f89dfd888c665ee810a63a682d83641bb2\",\"unit_hash\":\"\",\"payment\":{\"inputs\":[{\"txid\":\"0x575c888b6eb2cea7934b8ff825541e801fa2f9739d22a541882c9812aed5e02f\",\"message_index\":0,\"out_index\":7,\"unlock_script\":\"3045022100ea8cdbe5f20a6fccb6000fe04eb0696e0c7ad445f44db7940d8bb908ab2cd18a02201a46ec5ed73f75f56885649a31fd9421b737d4141e3ab35923867b036329348f01 021811f05e44b65c4b2c44a6094267025d7fe2fa78cfce8745bc6d3c518a3dcb80\",\"from_address\":\"\"}],\"outputs\":[{\"amount\":10000,\"asset\":\"PTN\",\"to_address\":\"P1KRsLzHFTERXB5sUbmD72EturderGFkBo6\",\"lock_script\":\"OP_DUP OP_HASH160 ca2645d37794e9e2bedbb0c4ae3d5c07980ae804 OP_EQUALVERIFY OP_CHECKSIG\"}],\"locktime\":0,\"number\":0},\"tx_messages\":\"[{\\\"app\\\":0,\\\"payload\\\":{\\\"inputs\\\":[{\\\"signature_script\\\":\\\"SDBFAiEA6ozb5fIKb8y2AA/gTrBpbgx61EX0TbeUDYu5CKss0YoCIBpG7F7XP3X1aIVkmjH9lCG3N9QUHjqzWSOGewNjKTSPASECGBHwXkS2XEssRKYJQmcCXX/i+njPzodFvG08UYo9y4A=\\\",\\\"extra\\\":\\\"\\\",\\\"pre_outpoint\\\":{\\\"txhash\\\":\\\"0x575c888b6eb2cea7934b8ff825541e801fa2f9739d22a541882c9812aed5e02f\\\",\\\"message_index\\\":0,\\\"out_index\\\":7}}],\\\"outputs\\\":[{\\\"value\\\":\\\"10000\\\",\\\"pk_script\\\":\\\"dqkUyiZF03eU6eK+27DErj1cB5gK6ASIrA==\\\",\\\"asset\\\":\\\"PTN\\\"}],\\\"lock_time\\\":0}}]\",\"froms\":[{\"txhash\":\"0x575c888b6eb2cea7934b8ff825541e801fa2f9739d22a541882c9812aed5e02f\",\"message_index\":0,\"out_index\":7}],\"creation_date\":\"2019-07-17T11:02:30.3046326+08:00\",\"priority\":43290000,\"pending\":true,\"confirmed\":false,\"is_orphan\":false,\"index\":0,\"extra\":null},\"hex\":\"\"}"
+}
+(```)
 
 ### dag.getUnstableUnits       
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：获取当前dag里未稳定的单元
+- 函数定义：GetUnstableUnits() []*ptnjson.UnitSummaryJson
+- 参数说明：
+(```)
+  {
+"jsonrpc":"2.0",
+"method":"dag_getUnstableUnits",
+"params":[
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": [
+		{
+			"unit_header": {
+				"parents_hash": [
+					"0x80dbb3c1c124de3e296e9009d9c3ac804a723224665ed029b912c5f1008df3ff"
+				],
+				"hash": "0x79166b15a43bad15926934a87099de6e15e35b2d58779d12bd0b32ee1e84c153",
+				"mediator_address": "P1Ma3tbdDSdSZRMnQcMUJjnYDiaVeCvdA2p",
+				"mediator_pubkey": "02bf90034fc9077a8228e25bdef35327d9bc7241deab3421fc0f782981244886ba",
+				"mediator_sign": "3045022100e11a9eb9af91222af2481dcb9a5a2e39bb2b266d078d24cda73050e04d6ddc9f0220560cbe85c0fb7c8695e1df7d5e05fa64b9d6b8a91fe153db6666127b4b2b4661",
+				"group_sign": "",
+				"group_pubKey": "",
+				"root": "0x3bb048bf5ca9cad9d025a926b936b8aadbc3a7782d6c084efb316660bd990d5d",
+				"txs_illegal": [],
+				"index": {
+					"asset_id": "PTN",
+					"index": 25914
+				},
+				"extra": "",
+				"creation_time": "2019-07-17T11:03:35+08:00"
+			},
+			"transactions": [
+				"0x32710dffa47c4ae9f47451f7b47d3f52cae9fed2a437daec4f222ebc9277ea3d"
+			],
+			"unit_hash": "0x79166b15a43bad15926934a87099de6e15e35b2d58779d12bd0b32ee1e84c153",
+			"unit_size": 340,
+			"transaction_count": 1
+		},
+		{
+			"unit_header": {
+				"parents_hash": [
+					"0x79166b15a43bad15926934a87099de6e15e35b2d58779d12bd0b32ee1e84c153"
+				],
+				"hash": "0x31989b58f6a7db2e8636c53ca9c1e3a86e6fc25c0013f1046a8527c69270efe1",
+				"mediator_address": "P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ",
+				"mediator_pubkey": "026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1",
+				"mediator_sign": "3045022100f4bd5c3f793dfe8a81ec8c7a45248fa261c86cc1f52a33723608958d1a8f6a970220318a4d70e1bbb8596d131f748ddbd5974b08327c4a766b3987318444f64de50d",
+				"group_sign": "",
+				"group_pubKey": "",
+				"root": "0xe03f44cb6951ab937bee84dd2637cabcc68843580acd1e17429fc2b43c790856",
+				"txs_illegal": [],
+				"index": {
+					"asset_id": "PTN",
+					"index": 25915
+				},
+				"extra": "",
+				"creation_time": "2019-07-17T11:03:40+08:00"
+			},
+			"transactions": [
+				"0x7cd46ca66a7387bd38a30f5c4bea3362a842e5fc13774ac805da109ace1bf369"
+			],
+			"unit_hash": "0x31989b58f6a7db2e8636c53ca9c1e3a86e6fc25c0013f1046a8527c69270efe1",
+			"unit_size": 340,
+			"transaction_count": 1
+		}
+	]
+}
+(```)
 
 ### dag.getAllUtxos            
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明:获取所有未花费的Utxo
+- 函数定义:
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getAllUtxos",
+"params":[
+	],
+	"id":1
+}
+(```)
 
-### dag.getHeadUnitHash        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### dag.getTokenInfo           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- 返回值：
+(```)
+{
+	"all_utxos": {"item":"","info":"",},
+}
+(```)
 
 ### dag.getTxSearchEntry       
 
 - API 说明
 - 函数定义
-- 参数说明
-- 返回值说明
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getUnitByNumber",
+"params":[
+	 "1"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "{\"unit_header\":{\"parents_hash\":[\"0xedf32d8d77ca93437ed593fafb7d219b48b0673163b50a734ad44988fbe4384d\"],\"hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"mediator_address\":\"P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\",\"mediator_pubkey\":\"026993b69ef315abfaedd2b9b7eec5f309afde2f58c13b8592d204b95b1e2421d1\",\"mediator_sign\":\"3045022100ad499a73139444d027a3692bcda0fc9b0dc1e266f335ee9a01bc7389176f2cc902201d23a61f97dc73876767dc65db9a441b2a73ee0d17792228ab5e75c58c3062d8\",\"group_sign\":\"\",\"group_pubKey\":\"\",\"root\":\"0x81d8cb5611e3d320873f74cbc85195e49323e9189b4de7716ab8d299a43e4705\",\"txs_illegal\":[],\"index\":{\"asset_id\":\"PTN\",\"index\":1},\"extra\":\"\",\"creation_time\":\"2019-07-01T19:29:14+08:00\"},\"transactions\":[{\"tx_hash\":\"0x0fbf56abd55ba37fc7c0f6659ef8620ab239e711e3dae228045cb70dd4fb3276\",\"tx_size\":128,\"payment\":[],\"fee\":0,\"account_state_update\":null,\"data\":[],\"contract_tpl\":null,\"contract_deploy\":null,\"contract_invoke\":{\"row_number\":0,\"contract_id\":\"PCGTta3M4t3yXu8uRgkKvaWd2d8DRUp5qmM\",\"args\":[],\"read_set\":\"[]\",\"write_set\":\"[{\\\"is_delete\\\":false,\\\"key\\\":\\\"Addr:P15BSyoGorBA9i5bmQxZSWKw5w7FiDgyVDJ\\\",\\\"value\\\":\\\"0.00015PTN;\\\"}]\",\"payload\":\"\",\"error_code\":0,\"error_message\":\"\"},\"contract_stop\":null,\"signature\":null,\"install_request\":null,\"deploy_request\":null,\"invoke_request\":null,\"stop_request\":null}],\"unit_hash\":\"0xbc605fe09b3f02261d1da5ff36376c84ace1cf4d2f55d8e28640bbb14dbdeb5f\",\"unit_size\":380}"
+}
+(```)
 
 ### dag.getUtxoEntry           
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明: 获取某个utxo
+- 函数定义: 
+- 参数说明：
+(```)
+ {
+"jsonrpc":"2.0",
+"method":"dag_getUtxoEntry",
+"params":[
+	 "1"
+	],
+	"id":1
+}
+(```)
+
+- 返回值：
+(```)
+{
+}
+(```)
 
 ## 5.Mediator rpc接口
 
