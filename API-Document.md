@@ -80,10 +80,10 @@
 
 ### ptn.getTokenTxHistory         
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明 获得某种Token的交易流转历史
+- 函数定义  func (s *PublicBlockChainAPI) GetTokenTxHistory(ctx context.Context, assetStr string) ([]*ptnjson.TxHistoryJson, error) 
+- 参数说明  要查询的Token的ID字符串
+- 返回值说明  该Token的交易历史记录的数组
 
 ### ptn.proofTransactionByHash
 
