@@ -20,7 +20,7 @@
 ### ptn.getProofTxInfoByHash
 
 - API 说明：在全节点上通过交易hash获取交易路径、默克尔根等验证数据
-- 函数定义：GetProofTxInfoByHash
+- 函数定义：func (s *PublicBlockChainAPI) GetProofTxInfoByHash(ctx context.Context, txhash string) ([][]byte, error)
 - 参数说明：交易hash
 - 返回值说明
 ```
@@ -45,8 +45,8 @@
 
 ### ptn.proofTransactionByHash
 
-- API 说明：在轻节点上通过交易hash进行SPV验证
-- 函数定义：ProofTransactionByHash
+- API 说明：在全节点上通过交易hash进行SPV验证
+- 函数定义：func (s *PublicBlockChainAPI) ProofTransactionByHash(ctx context.Context, txhash string) (string, error) 
 - 参数说明：交易hash
 - 返回值说明
 ```
@@ -67,7 +67,7 @@
 ### ptn.proofTransactionByRlptx
 
 - API 说明：在轻节点上通过交易验证数据进行SPV验证
-- 函数定义：ProofTransactionByRlptx
+- 函数定义：func (b *LesApiBackend) ProofTransactionByRlptx(rlptx [][]byte) (string, error) 
 - 参数说明：此参数通过在全节点上ptn.getProofTxInfoByHash命令获取
 ```
 ["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
@@ -82,7 +82,7 @@
 ### ptn.syncUTXOByAddr
 
 - API 说明：在轻节点上更新账户的UTXO
-- 函数定义：SyncUTXOByAddr
+- 函数定义：func (b *LesApiBackend) SyncUTXOByAddr(addr string) string
 - 参数说明：账户地址
 - 返回值说明
 ```
@@ -1330,6 +1330,8 @@ GetAllTokenInfo(ctx context.Context) (string, error)
 - 返回值说明
 
 所有PRC20和PRC721 token 信息
+示例:
+"[{\"Symbol\":\"ZXL\",\"TokenType\":1,\"Status\":0,\"CreateAddr\":\"P16ipfCfnsDVsrJwyLLJquy7qyu7qcLzV3U\",\"TotalSupply\":1000,\"SupplyAddr\":\"P16ipfCfnsDVsrJwyLLJquy7qyu7qcLzV3U\",\"AssetID\":\"ZXL+10CZFEK3PL6GZOJJHT\"}]"
 
 ### wallet.getOneTokenInfo             
 
