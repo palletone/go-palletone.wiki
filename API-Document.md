@@ -1475,6 +1475,12 @@ address:PTN地址
   - param：部署合约模板时指定init参数
 - 返回值说明
   - ContractDeployRsp：部署合约返回信息，包含了请求Id及合约Id
+```go
+type ContractDeployRsp struct {
+	ReqId      string `json:"reqId"`
+	ContractId string `json:"ContractId"`
+}
+```
   - error：错误信息
 
 ### contract.ccinvoke                      
@@ -1522,6 +1528,12 @@ address:PTN地址
   - addr：指定合约部署、执行的节点地址
 - 返回值说明
   - ContractInstallRsp：合约安装信息，包括交易请求Id，合约模板Id
+```go
+type ContractInstallRsp struct {
+	ReqId string `json:"reqId"`
+	TplId string `json:"tplId"`
+}
+```
   - error：错误信息
 
 ### contract.ccdeploytx                    
@@ -1539,6 +1551,12 @@ address:PTN地址
   - extData：合约部署扩展数据
 - 返回值说明
   - ContractDeployRsp：合约部署信息，包括合约交易请求Id，合约Id
+```go
+type ContractDeployRsp struct {
+	ReqId      string `json:"reqId"`
+	ContractId string `json:"ContractId"`
+}
+```
   - error：错误信息
 
 ### contract.ccinvoketx                    
@@ -1557,6 +1575,12 @@ address:PTN地址
   - timeout：合约执行超时时间，设置为0，则默认使用配置文件制定超时时间，单位秒
 - 返回值说明
   - ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+```go
+type ContractDeployRsp struct {
+	ReqId      string `json:"reqId"`
+	ContractId string `json:"ContractId"`
+}
+```
   - error：错误信息
 
 ### contract.ccinvoketxPass                
@@ -1594,6 +1618,12 @@ address:PTN地址
   - param：合约执行参数，即合约invoke的参数
 - 返回值说明
   - ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+```go
+type ContractDeployRsp struct {
+	ReqId      string `json:"reqId"`
+	ContractId string `json:"ContractId"`
+}
+```
   - error：错误信息
 
 
@@ -1677,6 +1707,20 @@ address:PTN地址
   - tplId：模板Id
 - 返回值说明
   - ptnjson.ContractJson：合约Json信息
+```go
+type ContractJson struct {
+	//Contract Id 即Address，[20]byte，
+	// 根据用户创建合约实例申请的RequestId截取其后20字节生成
+	ContractId      string                `json:"contract_id"` //Hex
+	ContractAddress string                `json:"contract_address"`
+	TemplateId      string                `json:"tpl_id"`
+	Name            string                `json:"contract_name"`
+	Status          byte                  `json:"status"` // 合约状态
+	Creator         string                `json:"creator"`
+	CreationTime    time.Time             `json:"creation_time"` // creation  date
+	Template        *ContractTemplateJson `json:"template"`
+}
+```
   - error：错误信息
 
 ### contract.getContractInfoByAddr
@@ -1688,6 +1732,20 @@ address:PTN地址
   - contractAddr：合约地址
 - 返回值说明
   - ptnjson.ContractJson：合约Json格式的详细信息
+```go
+type ContractJson struct {
+	//Contract Id 即Address，[20]byte，
+	// 根据用户创建合约实例申请的RequestId截取其后20字节生成
+	ContractId      string                `json:"contract_id"` //Hex
+	ContractAddress string                `json:"contract_address"`
+	TemplateId      string                `json:"tpl_id"`
+	Name            string                `json:"contract_name"`
+	Status          byte                  `json:"status"` // 合约状态
+	Creator         string                `json:"creator"`
+	CreationTime    time.Time             `json:"creation_time"` // creation  date
+	Template        *ContractTemplateJson `json:"template"`
+}
+```
   - error：错误信息
 
 
@@ -1700,6 +1758,20 @@ address:PTN地址
   - contractId：合约Id 
 - 返回值说明
   - ptnjson.ContractJson：合约Json格式的详细信息
+```go
+type ContractJson struct {
+	//Contract Id 即Address，[20]byte，
+	// 根据用户创建合约实例申请的RequestId截取其后20字节生成
+	ContractId      string                `json:"contract_id"` //Hex
+	ContractAddress string                `json:"contract_address"`
+	TemplateId      string                `json:"tpl_id"`
+	Name            string                `json:"contract_name"`
+	Status          byte                  `json:"status"` // 合约状态
+	Creator         string                `json:"creator"`
+	CreationTime    time.Time             `json:"creation_time"` // creation  date
+	Template        *ContractTemplateJson `json:"template"`
+}
+```
   - error：错误信息
 
 ### contract.getContractTemplateInfoById
@@ -1711,6 +1783,21 @@ address:PTN地址
   - contractTplId：合约模板Id
 - 返回值说明
   - modules.ContractTemplate合约模板详细信息
+```go
+type ContractTemplate struct {
+	TplId          []byte        `json:"tpl_id"`
+	TplName        string        `json:"tpl_name"`
+	TplDescription string        `json:"tpl_description"`
+	Path           string        `json:"install_path"`
+	Version        string        `json:"tpl_version"`
+	Abi            string        `json:"abi"`
+	Language       string        `json:"language"`
+	AddrHash       []common.Hash `json:"addr_hash" rlp:"nil"`
+	Size           uint16        `json:"size"`
+	Creator        string        `json:"creator"`
+}
+
+```
   - error：错误信息
 
 
@@ -1723,6 +1810,21 @@ address:PTN地址
   
 - 返回值说明
   - ptnjson.ContractTemplateJson：合约模板Json信息
+```go
+type ContractTemplateJson struct {
+	TplId          string   `json:"tpl_id"`
+	TplName        string   `json:"tpl_name"`
+	TplDescription string   `json:"tpl_description"`
+	Path           string   `json:"install_path"`
+	Version        string   `json:"tpl_version"`
+	Abi            string   `json:"abi"`
+	Language       string   `json:"language"`
+	AddrHash       []string `json:"addr_hash" rlp:"nil"`
+	Size           uint16   `json:"size"`
+	Creator        string   `json:"creator"`
+}
+
+```
   - error：错误信息
 
 
@@ -1735,6 +1837,20 @@ address:PTN地址
   
 - 返回值说明
   - ptnjson.ContractJson：合约Json格式信息
+```go
+type ContractJson struct {
+	//Contract Id 即Address，[20]byte，
+	// 根据用户创建合约实例申请的RequestId截取其后20字节生成
+	ContractId      string                `json:"contract_id"` //Hex
+	ContractAddress string                `json:"contract_address"`
+	TemplateId      string                `json:"tpl_id"`
+	Name            string                `json:"contract_name"`
+	Status          byte                  `json:"status"` // 合约状态
+	Creator         string                `json:"creator"`
+	CreationTime    time.Time             `json:"creation_time"` // creation  date
+	Template        *ContractTemplateJson `json:"template"`
+}
+```
   - error：错误信息
 
 
