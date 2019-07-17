@@ -2,19 +2,6 @@
 
 ## 1.PTN rpc接口
 
-### ptn._requestManager     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.ccstop                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.createRawTransaction      
 
