@@ -10,20 +10,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.filter                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getGetChainParameters     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.getTransactionsByTxid     
 
 - API 说明
@@ -32,13 +18,6 @@
 - 返回值说明
 
 ### ptn.sendJsonTransaction       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.accounts                  
 
 - API 说明
 - 函数定义
@@ -59,63 +38,7 @@
 - 参数说明
 - 返回值说明
 
-### ptn.forking                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getJuryAccount            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getUnitByHash             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.sendRawTransaction        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.addressBalanceStatistics  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.compile                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.defaultAccount            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getAccounts               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getPendingTransactions    
 
 - API 说明
 - 函数定义
@@ -129,33 +52,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.setJuryAccount            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.ccdeploy                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.defaultBlock              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getBalance                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.getProofTxInfoByHash      
 
