@@ -1538,7 +1538,61 @@ id：1 区块链内部标记（固定值）
 
 ## 7.Contract rpc接口
 
+### contract.ccinstall                     
+
+- API 说明：本地接口测试，完成用户合约模板的本地安装
+- 函数定义
+-  Ccinstall(ccname, ccpath, ccversion, ccdescription, ccabi, cclanguage string) (hexutil.Bytes, error)
+- 参数说明
+- ccname：模板名称
+- ccpath：模板安装路径
+- ccversion：模板版本号
+- ccdescription：模板描述
+- ccabi：abi描述
+- cclanguage：模板语言类型
+- 返回值说明
+- hexutil.Bytes：模板Id
+- error：错误信息
+
 ### contract.ccdeploy                      
+
+- API 说明：本地接口测试，完成合约模板的本地部署
+- 函数定义
+- 参数说明
+- 返回值说明
+
+### contract.ccinvoke                      
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+
+### contract.ccinvokeToken                      
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+
+### contract.ccquery                       
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+
+### contract.ccinstalltx                   
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+### contract.ccdeploytx                    
 
 - API 说明
 - 函数定义
@@ -1552,155 +1606,7 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### contract.deposit
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.nvoke         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.getListAll
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.emplates   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-
-### contract.ccdeploytx                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### contract.ccinvoketxPass                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.deposit
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-###  contract.uery          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.getListAll           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.sysConfig
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-###  contract.nvoke       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.ccinstall                     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.ccquery                       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.getAll
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.UsedTemplateId
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.sysConfig
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-###  contract.uery        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.ccinstalltx                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.ccstop                        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.get
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-###  contract.nfoByAddr         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### contract.ccinvoke                      
 
 - API 说明
 - 函数定义
@@ -1714,68 +1620,139 @@ id：1 区块链内部标记（固定值）
 - 参数说明
 - 返回值说明
 
-### contract.get
+
+
+### contract.getListAll
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.nfoById 
+### contract.templates   
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.listAll
+### contract.constructor
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-###  contract.emplates      
+
+### contract.depositContractInvoke
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.ccinvokeToken                 
+
+### contract.depositContractQuery
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.get
+### contract.getAllContractsUsedTemplateId           
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-###  contract.emplateInfoById   
+### contract.getContractInfoByAddr
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.listAll
+
+### contract.getContractInfoById
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
 
-### contract.              
+### contract.getContractTemplateInfoById
 
 - API 说明
 - 函数定义
 - 参数说明
 - 返回值说明
+
+### contract.getListAllContractTemplates
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+###  contract.getListAllContracts        
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+
+### contract.hasOwnProperty                        
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+### contract.isPrototypeOf
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+###  contract.listAllContractTemplates         
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+
+### contract.listAllContracts
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+### contract.propertyIsEnumerable 
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+### contract.sysConfigContractInvoke
+
+- API 说明
+- 函数定义
+- 参数说明
+- 返回值说明
+
+###  contract.sysConfigContractQuery      
+
+- API 说明
+- 函数定义
+- 参数说明
+- - 返回值说明
+
 
 ## 8.Debug rpc接口
 
