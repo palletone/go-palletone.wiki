@@ -378,12 +378,6 @@ duration:解锁时长
 - 参数说明
 - 返回值说明
 
-### admin.clearHistory         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.datadir              
 
