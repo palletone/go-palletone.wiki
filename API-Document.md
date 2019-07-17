@@ -1051,6 +1051,7 @@
 - 函数定义
 Apply(args MediatorCreateArgs) (*TxExecuteResult, error)
 - 参数说明
+```
 type MediatorCreateArgs struct {
 	*modules.MediatorCreateOperation
 }
@@ -1066,7 +1067,9 @@ type MediatorInfoBase struct {
 type MediatorApplyInfo struct {
 	ApplyInfo string `json:"applyInfo"` //  申请信息
 }
+```
 - 返回值说明
+```
 type TxExecuteResult struct {
 	TxContent string      `json:"txContent"` // 交易内容
 	TxHash    common.Hash `json:"txHash"`    // 交易hash
@@ -1078,7 +1081,7 @@ type TxExecuteResult struct {
 type error interface {
 	Error() string
 }
-
+```
 ### mediator.getInfo              
 
 - API 说明
@@ -1088,6 +1091,7 @@ GetInfo(addStr string) (*modules.MediatorInfo, error)
 - 参数说明
 addStr string // mediator地址
 - 返回值说明
+```
 type MediatorInfo struct {
 	*core.MediatorInfoBase
 	*core.MediatorApplyInfo
@@ -1098,7 +1102,7 @@ type MediatorInfoExpand struct {
 	LastConfirmedUnitNum uint32 `json:"lastConfirmedUnitNum"` // 当前mediator最新生产的区块编号
 	TotalVotes           uint64 `json:"totalVotes"`           // 当前mediator的总共得票数量
 }
-
+```
 ### mediator.lookupMediatorInfo   
 
 - API 说明
@@ -1188,11 +1192,12 @@ DumpInitDKS() (res InitDKSResult)
 - 参数说明
 无
 - 返回值说明
+```
 type InitDKSResult struct {
 	PrivateKey string `json:"private_key"` // 初始群签名私钥
 	PublicKey  string `json:"public_key"`  // 初始群签名公钥
 }
-
+```
 ### mediator.getNextUpdateTime    
 
 - API 说明
@@ -1281,7 +1286,7 @@ addr为PTN地址
 - 返回值说明
 地址交易记录的结构体
 - 请求示例
-'''
+```
 {"jsonrpc":"2.0","method":"wallet_getAddrTxHistory","params":["P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm"],"id":1}
 
 {
@@ -1326,7 +1331,7 @@ addr为PTN地址
         }
     ]
 }
-'''
+```
 ### wallet.getFileInfoByFileHash       
 
 - API 说明：根据存证文件哈希查询存证信息
@@ -1394,14 +1399,16 @@ GetAddrUtxos(addr common.Address) (map[modules.OutPoint]*modules.Utxo, error)
 - 返回值说明
 返回值为地址的UTXO
 示例：
-'''
+
+```
 {"jsonrpc":"2.0","method":"wallet_getAddrUtxos","params":["P1Pn45yitddV7qL9EXhPKCkiqkqDjj2mEEn"],"id":1}
 {
     "jsonrpc": "2.0",
     "id": 1,
     "result": "{\"item\":\"address_utxos\",\"info\":[{\"txid\":\"0xe4e024bdf9c3c650f6feed3836c8d5e6e48fd5cd196270d7e3b147e2dd329213\",\"message_index\":0,\"out_index\":1,\"amount\":99999989900000000,\"asset\":\"PTN\",\"pk_script_hex\":\"0x76a914f9d80fbaaf56c4fadead8c5ab135600610eb1aae88ac\",\"pk_script_string\":\"OP_DUP OP_HASH160 f9d80fbaaf56c4fadead8c5ab135600610eb1aae OP_EQUALVERIFY OP_CHECKSIG\",\"create_time\":\"2019-05-09T11:00:42+08:00\",\"lock_time\":0,\"flag_status\":\"normal\",\"coin_days\":0,\"amount_with_interest\":99999989900000000}]}"
 }
-'''
+```
+
 ### wallet.getFileInfoByTxid           
 
 - API 说明：根据交易哈希值查询存证信息
