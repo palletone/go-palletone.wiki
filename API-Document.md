@@ -1042,441 +1042,485 @@
 {}
 ```
 
+---
+---
+
 ## 5.Mediator rpc接口
+
+---
 
 ### mediator.apply                
 
 - API 说明
 
-普通节点提交相关信息，申请成为mediator节点。
+  普通节点提交相关信息，申请成为mediator节点。
 
 - 函数定义
 
-```go
-Apply(args MediatorCreateArgs) (*TxExecuteResult, error)
-```
+  ```go
+  Apply(args MediatorCreateArgs) (*TxExecuteResult, error)
+  ```
 
 - 参数说明
 
-```go
-type MediatorCreateArgs struct {
-	*modules.MediatorCreateOperation
-}
-type MediatorCreateOperation struct {
-	*core.MediatorInfoBase
-	*core.MediatorApplyInfo
-}
-type MediatorInfoBase struct {
-	AddStr     string `json:"account"`    // mediator账户地址
-	InitPubKey string `json:"initPubKey"` // mediator的初始群签名公钥
-	Node       string `json:"node"`       // mediator节点信息，包括ip和端口等
-}
-type MediatorApplyInfo struct {
-	ApplyInfo string `json:"applyInfo"` //  申请信息
-}
-```
+  ```go
+  type MediatorCreateArgs struct {
+  	*modules.MediatorCreateOperation
+  }
+  type MediatorCreateOperation struct {
+  	*core.MediatorInfoBase
+  	*core.MediatorApplyInfo
+  }
+  type MediatorInfoBase struct {
+  	AddStr     string `json:"account"`    // mediator账户地址
+  	InitPubKey string `json:"initPubKey"` // mediator的初始群签名公钥
+  	Node       string `json:"node"`       // mediator节点信息，包括ip和端口等
+  }
+  type MediatorApplyInfo struct {
+  	ApplyInfo string `json:"applyInfo"` //  申请信息
+  }
+  ```
 
 - 返回值说明
 
-```go
-type TxExecuteResult struct {
-	TxContent string      `json:"txContent"` // 交易内容
-	TxHash    common.Hash `json:"txHash"`    // 交易hash
-	TxSize    string      `json:"txSize"`    // 交易大小
-	TxFee     string      `json:"txFee"`     // 交易费用
-	Tip       string      `json:"tip"`       // 提示
-	Warning   string      `json:"warning"`   // 警告
-}
-```
+  ```go
+  type TxExecuteResult struct {
+  	TxContent string      `json:"txContent"` // 交易内容
+  	TxHash    common.Hash `json:"txHash"`    // 交易hash
+  	TxSize    string      `json:"txSize"`    // 交易大小
+  	TxFee     string      `json:"txFee"`     // 交易费用
+  	Tip       string      `json:"tip"`       // 提示
+  	Warning   string      `json:"warning"`   // 警告
+  }
+  ```
+
+---
 
 ### mediator.getInfo              
 
 - API 说明
 
-获取指定mediator的相关信息
+  获取指定mediator的相关信息
 
 - 函数定义
 
-```go
-GetInfo(addStr string) (*modules.MediatorInfo, error)
-```
+  ```go
+  GetInfo(addStr string) (*modules.MediatorInfo, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // mediator地址
-```
+  ```go
+  addStr string // mediator地址
+  ```
 
 - 返回值说明
 
-```go
-type MediatorInfo struct {
-	*core.MediatorInfoBase
-	*core.MediatorApplyInfo
-	*core.MediatorInfoExpand
-}
-type MediatorInfoExpand struct {
-	TotalMissed          uint64 `json:"totalMissed"`          // 当前mediator未能按照调度生产区块的总个数
-	LastConfirmedUnitNum uint32 `json:"lastConfirmedUnitNum"` // 当前mediator最新生产的区块编号
-	TotalVotes           uint64 `json:"totalVotes"`           // 当前mediator的总共得票数量
-}
-```
+  ```go
+  type MediatorInfo struct {
+  	*core.MediatorInfoBase
+  	*core.MediatorApplyInfo
+  	*core.MediatorInfoExpand
+  }
+  type MediatorInfoExpand struct {
+  	TotalMissed          uint64 `json:"totalMissed"`          // 当前mediator未能按照调度生产区块的总个数
+  	LastConfirmedUnitNum uint32 `json:"lastConfirmedUnitNum"` // 当前mediator最新生产的区块编号
+  	TotalVotes           uint64 `json:"totalVotes"`           // 当前mediator的总共得票数量
+  }
+  ```
+
+---
 
 ### mediator.lookupMediatorInfo   
 
 - API 说明
 
-遍历当前链所有mediator的信息
+  遍历当前链所有mediator的信息
 
 - 函数定义
 
-```go
-LookupMediatorInfo() []*modules.MediatorInfo
-```
+  ```go
+  LookupMediatorInfo() []*modules.MediatorInfo
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-mediator信息的数组
+  所有mediator的信息列表
+
+---
 
 ### mediator.startProduce         
 
 - API 说明
 
-让mediator节点开始生产区块
+  让mediator节点开始生产区块
 
 - 函数定义
 
-```go
-StartProduce() bool
-```
+  ```go
+  StartProduce() bool
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-true，表示节点之前没有生产区块，现在开始生产区块；
+  true，表示节点之前没有生产区块，现在开始生产区块；
 
-false，表示节点之前已经在生产区块，现在继续生产区块；
+  false，表示节点之前已经在生产区块，现在继续生产区块；
+
+---
 
 ### mediator.isActive             
 
 - API 说明
 
-判断指定地址是否为活跃mediator
+  判断指定地址是否为活跃mediator
 
 - 函数定义
 
-```go
-IsActive(addStr string) (bool, error)
-```
+  ```go
+  IsActive(addStr string) (bool, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // mediator地址
-```
+  ```go
+  addStr string // mediator地址
+  ```
 
 - 返回值说明
 
-true 或者 false，或者其他错误信息
+  true 或者 false，或者其他错误信息
+
+---
 
 ### mediator.listActives          
 
 - API 说明
 
-获取所有活跃mediator
+  获取所有活跃mediator
 
 - 函数定义
 
-```go
-ListActives() []string
-```
+  ```go
+  ListActives() []string
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-mediator地址数组列表
+  mediator地址数组列表
+
+---
 
 ### mediator.payDeposit           
 
 - API 说明
 
-申请mediator后，缴纳保证金
+  申请mediator后，缴纳保证金
 
 - 函数定义
 
-```go
-PayDeposit(from string, amount decimal.Decimal) (*TxExecuteResult, error)
-```
+  ```go
+  PayDeposit(from string, amount decimal.Decimal) (*TxExecuteResult, error)
+  ```
 
 - 参数说明
 
-```go
-from string // mediator地址
-amount decimal.Decimal // 缴纳保证金的额度，例如50，单位ptn
-```
+  ```go
+  from string // mediator地址
+  amount decimal.Decimal // 缴纳保证金的额度，例如50，单位ptn
+  ```
 
 - 返回值说明
+
+  交易的执行结果，或者错误信息
+
+---
 
 ### mediator.stopProduce          
 
 - API 说明
 
-让mediator节点停止生产区块
+  让mediator节点停止生产区块
 
 - 函数定义
 
-```go
-StopProduce() bool
-```
+  ```go
+  StopProduce() bool
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-true，表示节点之前在生产区块，现在停止生产区块
+  true，表示节点之前在生产区块，现在停止生产区块
 
-false，表示节点之前就停止生产区块，现在也不区块
+  false，表示节点之前就停止生产区块，现在也不区块
+
+---
 
 ### mediator.vote                 
 
 - API 说明
 
-指定账户给指定若干mediator投票
+  指定账户给指定若干mediator投票
 
 - 函数定义
 
-```go
-Vote(voterStr string, mediatorStrs []string) (*TxExecuteResult, error)
-```
+  ```go
+  Vote(voterStr string, mediatorStrs []string) (*TxExecuteResult, error)
+  ```
 
 - 参数说明
 
-```go
-voterStr string // 投票账户地址
-mediatorStrs []string // 被投的mediator地址列表
-```
+  ```go
+  voterStr string // 投票账户地址
+  mediatorStrs []string // 被投的mediator地址列表
+  ```
 
 - 返回值说明
 
-交易的执行结果，以及错误信息
+  交易的执行结果，或者错误信息
+
+---
 
 ### mediator.dumpInitDKS          
 
 - API 说明
 
-随机获取一组mediator群签名所需要的初始公私钥
+  随机获取一组mediator群签名所需要的初始公私钥
 
 - 函数定义
 
-```go
-DumpInitDKS() (res InitDKSResult)
-```
+  ```go
+  DumpInitDKS() (res InitDKSResult)
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-```go
-type InitDKSResult struct {
-	PrivateKey string `json:"private_key"` // 初始群签名私钥
-	PublicKey  string `json:"public_key"`  // 初始群签名公钥
-}
-```
+  ```go
+  type InitDKSResult struct {
+  	PrivateKey string `json:"private_key"` // 初始群签名私钥
+  	PublicKey  string `json:"public_key"`  // 初始群签名公钥
+  }
+  ```
+
+---
 
 ### mediator.getNextUpdateTime    
 
 - API 说明
 
-获取下一次链维护（包括换届）的时间
+  获取下一次链维护（包括换届）的时间
 
 - 函数定义
 
-```go
-GetNextUpdateTime() string
-```
+  ```go
+  GetNextUpdateTime() string
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-链维护时间
+  下一次链维护时间
+
+---
 
 ### mediator.isApproved           
 
 - API 说明
 
-申请成为mediator后，获取基金会的批准信息
+  申请成为mediator后，获取基金会的批准信息
 
 - 函数定义
 
-```go
-IsApproved(addStr string) (string, error)
-```
+  ```go
+  IsApproved(addStr string) (string, error)
+  ```
 
 - 参数说明
 
-指定申请mediator的地址
+  指定申请mediator的地址
 
 - 返回值说明
 
-批准信息，以及错误信息
+  批准信息，以及错误信息
+
+---
 
 ### mediator.listAll              
 
 - API 说明
 
-获取所有mediator的列表
+  获取所有mediator的列表
 
 - 函数定义
 
-```go
-ListAll() []string
-```
+  ```go
+  ListAll() []string
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-所有mediator的地址列表
+  所有mediator的地址列表
+
+---
 
 ### mediator.getDeposit           
 
 - API 说明
 
-获取指定mediator的保证金缴纳情况
+  获取指定mediator的保证金缴纳情况
 
 - 函数定义
 
-```go
-GetDeposit(addStr string) (*deposit.MediatorDeposit, error)
-```
+  ```go
+  GetDeposit(addStr string) (*deposit.MediatorDeposit, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // mediator地址
-```
+  ```go
+  addStr string // mediator地址
+  ```
 
 - 返回值说明
 
-```go
-type MediatorDeposit struct {
-	ApplyEnterTime string `json:"apply_enter_time"` // 申请加入时间
-	ApplyQuitTime  string `json:"apply_quit_time"`  // 申请退出时间
-	Status         string `json:"status"`           // 申请状态  申请、同意、退出
-	AgreeTime      string `json:"agree_time"`       // 基金会同意申请时间'
-	DepositBalance
-}
-type DepositBalance struct {
-	Balance   uint64 `json:"balance"`    // 保证金余额
-	EnterTime string `json:"enter_time"` // 交保证金的时间
-	Role      string `json:"role"`       // 角色，包括mediator、jury和developer
-}
-```
+  ```go
+  type MediatorDeposit struct {
+  	ApplyEnterTime string `json:"apply_enter_time"` // 申请加入时间
+  	ApplyQuitTime  string `json:"apply_quit_time"`  // 申请退出时间
+  	Status         string `json:"status"`           // 申请状态  申请、同意、退出
+  	AgreeTime      string `json:"agree_time"`       // 基金会同意申请时间'
+  	DepositBalance
+  }
+  type DepositBalance struct {
+  	Balance   uint64 `json:"balance"`    // 保证金余额
+  	EnterTime string `json:"enter_time"` // 交保证金的时间
+  	Role      string `json:"role"`       // 角色，包括mediator、jury和developer
+  }
+  ```
+
+---
 
 ### mediator.getVoted             
 
 - API 说明
 
-获取指定账户投票的mediator地址
+  获取指定账户投票的mediator地址
 
 - 函数定义
 
-```go
-GetVoted(addStr string) ([]string, error)
-```
+  ```go
+  GetVoted(addStr string) ([]string, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // 账户地址
-```
+  ```go
+  addStr string // 账户地址
+  ```
 
 - 返回值说明
 
-投票的mediator地址列表
+  投票的mediator地址列表
+
+---
 
 ### mediator.isInList             
 
 - API 说明
 
-判断指定地址是否是mediator
+  判断指定地址是否是mediator
 
 - 函数定义
 
-```go
-IsInList(addStr string) (bool, error)
-```
+  ```go
+  IsInList(addStr string) (bool, error)
+  ```
 
 - 参数说明
 
-```go
-addStr string // 账户地址
-```
+  ```go
+  addStr string // 账户地址
+  ```
 
 - 返回值说明
 
-true 或者 false，或者其他错误信息
+  true 或者 false，或者其他错误信息
+
+---
 
 ### mediator.listVoteResults      
 
 - API 说明
 
-获取当前所有mediator投票情况
+  获取当前所有mediator投票情况
 
 - 函数定义
 
-```go
-ListVoteResults() map[string]uint64
-```
+  ```go
+  ListVoteResults() map[string]uint64
+  ```
 
 - 参数说明
 
-无
+  无
 
 - 返回值说明
 
-每个mediator以及对应的得票数量
+  每个mediator以及对应的得票数量
+
+---
 
 ### mediator.quit                 
 
 - API 说明
 
-指定mediator申请退出列表
+  指定mediator申请退出列表
 
 - 函数定义
 
-```go
-Quit(medAddStr string) (*TxExecuteResult, error)
-```
+  ```go
+  Quit(medAddStr string) (*TxExecuteResult, error)
+  ```
 
 - 参数说明
 
-```go
-medAddStr string // mediator地址
-```
+  ```go
+  medAddStr string // mediator地址
+  ```
 
 - 返回值说明
 
-交易执行情况，或者错误信息
+  交易执行情况，或者错误信息
+
+---
+---
 
 ## 6.Wallet rpc接口
 
