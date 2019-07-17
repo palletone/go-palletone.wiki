@@ -92,12 +92,17 @@
 - 参数说明
 - 返回值说明
 
-### ptn.proofTransactionByHash    
+### ptn.proofTransactionByHash
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：在轻节点上通过交易hash进行SPV验证
+- 函数定义：ProofTransactionByHash
+- 参数说明：交易hash
 - 返回值说明
+```
+成功：ok
+失败：error
+超时：timeout
+```
 
 
 ### ptn.createMediatorVote        
