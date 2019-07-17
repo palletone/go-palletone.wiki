@@ -782,10 +782,10 @@
 
 ### dag.getUnstableUnits       
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明  查询当前节点的所有不稳定单元
+- 函数定义  func (s *PublicDagAPI) GetUnstableUnits() []*ptnjson.UnitSummaryJson 
+- 参数说明  无
+- 返回值说明   不稳定单元的数组列表,包括单元的头和单元包含的交易Hash列表
 
 ### dag.getAllUtxos            
 
