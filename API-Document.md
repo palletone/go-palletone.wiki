@@ -2,43 +2,7 @@
 
 ## 1.PTN rpc接口
 
-
-### ptn.createRawTransaction      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getTransactionsByTxid     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.sendJsonTransaction       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.cmdCreateTransaction      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.decodeTx                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.sendRawTransaction        
 
 - API 说明
 - 函数定义
@@ -63,19 +27,6 @@
 ["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
 ```
 
-### ptn.pendingTransactions       
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.signRawTransaction        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 
 ### ptn.getChainParameters        
@@ -547,17 +498,6 @@ duration:解锁时长
   - item: 请求项为header
   - info： header的详细信息
 
-### dag.getTxByReqId           
-
-- API 说明：通过reqid获取某个交易
-- 函数定义：func GetTxByReqId(reqid string) (*ptnJson.Tx,error)
-- 参数说明：
-  - reqid：request id
-- 返回值说明：
-  - result：返回数据的详细信息，json序列化后的字符串格式
-  - item: 请求项为transaction_info
-  - info： 交易的详细信息
-
 ### dag.getUnitSummaryByNumber 
 
 - API 说明：获取某个高度的unit信息
@@ -666,18 +606,6 @@ duration:解锁时长
   - 无
 - 返回值说明：
   - result： 所有未稳定单元的列表，json序列化后的格式
-
-### dag.getAllUtxos            
-
-- API 说明: 获取所有未花费的Utxo
-- 函数定义: func GetAllUtxos() ([]*ptnjson.UtxoJson, error)
-- 参数说明：
-  - 无
-- 返回值说明：
-  - result：返回数据的详细信息，json序列化后的字符串格式
-  - item: 请求项为all_utxos
-  - info：所有未花费的utxo列表，json序列化后的格式
-  - error：错误信息
 
 ### dag.getTxSearchEntry       
 
@@ -1426,7 +1354,7 @@ msgIdx: message index
 outIdx: outindex
 - 返回值说明
 已花费的StxoJson结构体
-'''
+```go
 type StxoJson struct {
   TxHash         string    `json:"txid"`          // reference Utxo struct key field
   MessageIndex   uint32    `json:"message_index"` // message index in transaction
@@ -1442,7 +1370,7 @@ type StxoJson struct {
   //CoinDays       uint64    `json:"coin_days"`        //这个Utxo存在多少天了。用于计算利息
   //AmountWithInterest uint64    `json:"amount_with_interest"` //包含利息后的金额
 }
-'''
+```
 ### wallet.sendRawTransaction          
 
 - API 说明
