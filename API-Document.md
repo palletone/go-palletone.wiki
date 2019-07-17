@@ -179,7 +179,7 @@ text:附加信息
 password:解锁密码
 - 返回值说明
 传输结果结构体
-'''
+```
 type TxExecuteResult struct {
   TxContent string      `json:"txContent"`
   TxHash    common.Hash `json:"txHash"`
@@ -188,7 +188,7 @@ type TxExecuteResult struct {
   Tip       string      `json:"tip"`
   Warning   string      `json:"warning"`
 }
-'''
+```
 
 
 ### personal.importRawKey    
@@ -212,14 +212,14 @@ func (s *PrivateAccountAPI) ListWallets() []rawWallet
 无显式参数
 - 返回值说明
 钱包状态结构体
-'''
+```
 type rawWallet struct {
   URL      string             `json:"url"`
   Status   string             `json:"status"`
   Failure  string             `json:"failure,omitempty"`
   Accounts []accounts.Account `json:"accounts,omitempty"`
 }
-'''
+```
 ### personal.lockAccount     
 
 - API 说明
@@ -705,11 +705,9 @@ duration:解锁时长
 - 返回值说明：
 
 ---
----
 
 ## 5.Mediator rpc接口
 
----
 
 ### mediator.apply                
 
