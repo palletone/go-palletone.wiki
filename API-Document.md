@@ -1587,291 +1587,292 @@ id：1 区块链内部标记（固定值）
 ### contract.ccinstall                     
 
 - API 说明：本地接口测试，完成用户合约模板的本地安装
-- 
+ 
 - 函数定义
--  Ccinstall(ccname, ccpath, ccversion, ccdescription, ccabi, cclanguage string) (hexutil.Bytes, error)
+  Ccinstall(ccname, ccpath, ccversion, ccdescription, ccabi, cclanguage string) (hexutil.Bytes, error)
 - 参数说明
-- ccname：模板名称
-- ccpath：模板安装路径
-- ccversion：模板版本号
-- ccdescription：模板描述
-- ccabi：abi描述
-- cclanguage：模板语言类型
+  - ccname：模板名称
+  - ccpath：模板安装路径
+  - ccversion：模板版本号
+  - ccdescription：模板描述
+  - ccabi：abi描述
+  - cclanguage：模板语言类型
+
 - 返回值说明
-- hexutil.Bytes：模板Id
-- error：错误信息
+  - hexutil.Bytes：模板Id
+  - error：错误信息
 
 ### contract.ccdeploy                      
 
 - API 说明：本地接口测试，完成合约模板的本地部署
 - 函数定义
-- Ccdeploy(templateId string, param []string) (*ContractDeployRsp, error)
+ Ccdeploy(templateId string, param []string) (*ContractDeployRsp, error)
 - 参数说明
-- templateId:合约模板Id
-- param：部署合约模板时指定init参数
+  - templateId:合约模板Id
+  - param：部署合约模板时指定init参数
 - 返回值说明
-- ContractDeployRsp：部署合约返回信息，包含了请求Id及合约Id
-- error：错误信息
+  - ContractDeployRsp：部署合约返回信息，包含了请求Id及合约Id
+  - error：错误信息
 
 ### contract.ccinvoke                      
 
 - API 说明：本地接口测试，完成合约调用
 - 函数定义
-- Ccinvoke(contractAddr string, param []string)(string, error)
+  Ccinvoke(contractAddr string, param []string)(string, error)
 - 参数说明
-- contractAddr：合约地址
-- param：合约执行参数
+  - contractAddr：合约地址
+  - param：合约执行参数
 - 返回值说明
-- string：合约执行结果
-- error：合约执行错误信息
+  - string：合约执行结果
+  - error：合约执行错误信息
 
 ### contract.ccquery                       
 
 - API 说明：合约执行结果查询
 - 函数定义
-- Ccquery(contractAddr string, param []string, timeout uint32) (string, error) 
+  Ccquery(contractAddr string, param []string, timeout uint32) (string, error) 
 - 参数说明
-- contractAddr：合约地址
-- param：合约查询参数
-- timeout：合约查询超时时间
+  - contractAddr：合约地址
+  - param：合约查询参数
+  - timeout：合约查询超时时间
 - 返回值说明
-- string：合约查询结果
-- error：错误信息
+  - string：合约查询结果
+  - error：错误信息
 
 
 ### contract.ccinstalltx                   
 
 - API 说明：合约模板安装
 - 函数定义
-- Ccinstalltx(from, to, daoAmount, daoFee, tplName, path, version, ccdescription, ccabi, cclanguage string, addr []string) (*ContractInstallRsp, error) 
+  Ccinstalltx(from, to, daoAmount, daoFee, tplName, path, version, ccdescription, ccabi, cclanguage string, addr []string) (*ContractInstallRsp, error) 
 - 参数说明
-- from：转账发送方地址
-- to：转账接收方地址
-- daoAmount：转账金额，单位道
-- daoFee：本次交易费用，单位道
-- tplName：模板名称
-- path：模板文件路径
-- version：模板名称
-- ccdescription：模板描述
-- ccabi：abi描述
-- cclanguage：模板语言类型，默认"go"
-- addr：指定合约部署、执行的节点地址
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - tplName：模板名称
+  - path：模板文件路径
+  - version：模板名称
+  - ccdescription：模板描述
+  - ccabi：abi描述
+  - cclanguage：模板语言类型，默认"go"
+  - addr：指定合约部署、执行的节点地址
 - 返回值说明
-- ContractInstallRsp：合约安装信息，包括交易请求Id，合约模板Id
-- error：错误信息
+  - ContractInstallRsp：合约安装信息，包括交易请求Id，合约模板Id
+  - error：错误信息
 
 ### contract.ccdeploytx                    
 
 - API 说明：完成合约模板的部署
 - 函数定义
-- Ccdeploytx(ctx context.Context, from, to, daoAmount, daoFee, tplId string, param []string, extData string) (*ContractDeployRsp, error)
+  Ccdeploytx(ctx context.Context, from, to, daoAmount, daoFee, tplId string, param []string, extData string) (*ContractDeployRsp, error)
 - 参数说明
-- from：转账发送方地址
-- to：转账接收方地址
-- daoAmount：转账金额，单位道
-- daoFee：本次交易费用，单位道
-- tplId：合约模板Id
-- param：合约部署参数，即合约init的指定参数
-- extData：合约部署扩展数据
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - tplId：合约模板Id
+  - param：合约部署参数，即合约init的指定参数
+  - extData：合约部署扩展数据
 - 返回值说明
-- ContractDeployRsp：合约部署信息，包括合约交易请求Id，合约Id
-- error：错误信息
+  - ContractDeployRsp：合约部署信息，包括合约交易请求Id，合约Id
+  - error：错误信息
 
 ### contract.ccinvoketx                    
 
 - API 说明：合约执行，实现合约的invoke功能
 - 函数定义
-- Ccinvoketx(from, to, daoAmount, daoFee, deployId string, param []string, certID string, timeout string) (*ContractDeployRsp, error)
+  Ccinvoketx(from, to, daoAmount, daoFee, deployId string, param []string, certID string, timeout string) (*ContractDeployRsp, error)
 - 参数说明
-- from：转账发送方地址
-- to：转账接收方地址
-- daoAmount：转账金额，单位道
-- daoFee：本次交易费用，单位道
-- deployId：合约部署Id，即合约Id
-- param：合约执行参数，即合约invoke对应的参数
-- certID：用户证书ID
-- timeout：合约执行超时时间，设置为0，则默认使用配置文件制定超时时间，单位秒
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - deployId：合约部署Id，即合约Id
+  - param：合约执行参数，即合约invoke对应的参数
+  - certID：用户证书ID
+  - timeout：合约执行超时时间，设置为0，则默认使用配置文件制定超时时间，单位秒
 - 返回值说明
-- ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
-- error：错误信息
+  - ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+  - error：错误信息
 
 ### contract.ccinvoketxPass                
 
 - API 说明：合约执行，通过接口指定密码方式解锁账户
 - 函数定义
-- CcinvoketxPass(from, to, daoAmount, daoFee, deployId string, param []string, password string, duration *uint64, certID string) (string, error)
+ CcinvoketxPass(from, to, daoAmount, daoFee, deployId string, param []string, password string, duration *uint64, certID string) (string, error)
 - 参数说明
-- from：转账发送方地址
-- to：转账接收方地址
-- daoAmount：转账金额，单位道
-- daoFee：本次交易费用，单位道
-- deployId：合约部署Id，即合约Id
-- param：合约执行参数，即合约invoke对应的参数
-- password：账户密码
-- duration：解锁账户有效时间
-- certID：用户证书ID
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - deployId：合约部署Id，即合约Id
+  - param：合约执行参数，即合约invoke对应的参数
+  - password：账户密码
+  - duration：解锁账户有效时间
+  - certID：用户证书ID
 - 返回值说明
-- string：执行结果信息
-- error：错误信息
+  - string：执行结果信息
+  - error：错误信息
 
 ### contract.ccinvokeToken                      
 
 - API 说明：完成token合约执行功能
 - 函数定义
-- CcinvokeToken(from, to, toToken, daoAmount, daoFee, assetToken, amountToken, deployId string, param []string) (*ContractDeployRsp, error) 
+ CcinvokeToken(from, to, toToken, daoAmount, daoFee, assetToken, amountToken, deployId string, param []string) (*ContractDeployRsp, error) 
 - 参数说明
-- from：转账发送方地址
-- to：转账接收方地址
-- daoAmount：转账金额，单位道
-- daoFee：本次交易费用，单位道
-- assetToken：token资产Id
-- amountToken：token金额
-- deployId：部署Id，即合约Id
-- param：合约执行参数，即合约invoke的参数
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - assetToken：token资产Id
+  - amountToken：token金额
+  - deployId：部署Id，即合约Id
+  - param：合约执行参数，即合约invoke的参数
 - 返回值说明
-- ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
-- error：错误信息
+  - ContractDeployRsp：合约执行结果，包括合约交易请求Id，合约Id
+  - error：错误信息
 
 
 ### contract.ccstoptx                      
 
 - API 说明：停止用户合约执行
 - 函数定义
-- Ccstoptx(ctx context.Context, from, to, daoAmount, daoFee, contractId string) (string, error)
+ Ccstoptx(ctx context.Context, from, to, daoAmount, daoFee, contractId string) (string, error)
 - 参数说明
-- from：转账发送方地址
-- to：转账接收方地址
-- daoAmount：转账金额，单位道
-- daoFee：本次交易费用，单位道
-- contractId：合约Id
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - contractId：合约Id
 - 返回值说明
-- string：合约交易请求Id
-- error：错误信息
+  - string：合约交易请求Id
+  - error：错误信息
 
 
 ### contract.depositContractInvoke
 
 - API 说明:保证金合约执行
 - 函数定义
-- DepositContractInvoke(from, to, daoAmount, daoFee string,
+  DepositContractInvoke(from, to, daoAmount, daoFee string,
 	param []string) (string, error)
 - 参数说明
-- from：转账发送方地址
-- to：转账接收方地址
-- daoAmount：转账金额，单位道
-- daoFee：本次交易费用，单位道
-- param：合约执行参数
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - param：合约执行参数
 - 返回值说明
-- string：合约执行结果
-- error：错误信息
+  - string：合约执行结果
+  - error：错误信息
 
 ### contract.sysConfigContractInvoke
 
 - API 说明：系统配置合约执行
 - 函数定义
-- SysConfigContractInvoke(from, to, daoAmount, daoFee string, param []string) (string, error)
+  SysConfigContractInvoke(from, to, daoAmount, daoFee string, param []string) (string, error)
 - 参数说明
-- from：转账发送方地址
-- to：转账接收方地址
-- daoAmount：转账金额，单位道
-- daoFee：本次交易费用，单位道
-- param：合约执行参数
+  - from：转账发送方地址
+  - to：转账接收方地址
+  - daoAmount：转账金额，单位道
+  - daoFee：本次交易费用，单位道
+  - param：合约执行参数
 - 返回值说明
-- string：合约执行结果 
-- error：错误信息
-- 
+  - string：合约执行结果 
+  - error：错误信息
+  
 
 ### contract.depositContractQuery
 
 - API 说明：保证金合约执行结果查询
 - 函数定义
-- DepositContractQuery(param []string) (string, error)
+  DepositContractQuery(param []string) (string, error)
 - 参数说明
-- param：查询参数
+  - param：查询参数
 - 返回值说明
-- string：查询结果
-- error：错误信息
+  - string：查询结果
+  - error：错误信息
 
 ###  contract.sysConfigContractQuery      
 
 - API 说明：系统配置合约执行结果查询
 - 函数定义
-- SysConfigContractQuery(param []string) (string, error)
+ SysConfigContractQuery(param []string) (string, error)
 - 参数说明
-- param:查询参数
+  - param:查询参数
 - 返回值说明
-- string：查询结果
-- error：错误信息
+  - string：查询结果
+  - error：错误信息
 
 
 ### contract.getAllContractsUsedTemplateId           
 
 - API 说明：查看某个模板id对应着多个合约实例的合约信息
 - 函数定义
-- GetAllContractsUsedTemplateId(tplId string) ([]*ptnjson.ContractJson, error)
+  GetAllContractsUsedTemplateId(tplId string) ([]*ptnjson.ContractJson, error)
 - 参数说明
-- tplId：模板Id
+  - tplId：模板Id
 - 返回值说明
-- ptnjson.ContractJson：合约Json信息
-- error：错误信息
+  - ptnjson.ContractJson：合约Json信息
+  - error：错误信息
 
 ### contract.getContractInfoByAddr
 
 - API 说明：通过合约地址，获取合约的详细信息
 - 函数定义
-- GetContractInfoByAddr(contractAddr string) (*ptnjson.ContractJson, error) 
+  GetContractInfoByAddr(contractAddr string) (*ptnjson.ContractJson, error) 
 - 参数说明
-- contractAddr：合约地址
+  - contractAddr：合约地址
 - 返回值说明
-- ptnjson.ContractJson：合约Json格式的详细信息
-- error：错误信息
+  - ptnjson.ContractJson：合约Json格式的详细信息
+  - error：错误信息
 
 
 ### contract.getContractInfoById
 
 - API 说明：通过合约Id，获取合约的详细信息
 - 函数定义
-- GetContractInfoById(contractId string) (*ptnjson.ContractJson, error)
+  GetContractInfoById(contractId string) (*ptnjson.ContractJson, error)
 - 参数说明
-- contractId：合约Id 
+  - contractId：合约Id 
 - 返回值说明
-- ptnjson.ContractJson：合约Json格式的详细信息
-- error：错误信息
+  - ptnjson.ContractJson：合约Json格式的详细信息
+  - error：错误信息
 
 ### contract.getContractTemplateInfoById
 
 - API 说明：通过合约模板id获取模板信息
 - 函数定义
-- GetContractTemplateInfoById(contractTplId string) (*modules.ContractTemplate, error)
+  GetContractTemplateInfoById(contractTplId string) (*modules.ContractTemplate, error)
 - 参数说明
-- contractTplId：合约模板Id
+  - contractTplId：合约模板Id
 - 返回值说明
-- modules.ContractTemplate合约模板详细信息
-- error：错误信息
+  - modules.ContractTemplate合约模板详细信息
+  - error：错误信息
 
 
 ###  contract.listAllContractTemplates         
 
 - API 说明：获取已经安装过的合约模板信息
 - 函数定义
-- listAllContractTemplates()([]*ptnjson.ContractTemplateJson, error)
+  listAllContractTemplates()([]*ptnjson.ContractTemplateJson, error)
 - 参数说明
-- 
+  
 - 返回值说明
-- ptnjson.ContractTemplateJson：合约模板Json信息
-- error：错误信息
+  - ptnjson.ContractTemplateJson：合约模板Json信息
+  - error：错误信息
 
 
 ### contract.listAllContracts
 
 - API 说明：获取部署的所有合约信息
 - 函数定义
-- listAllContracts() ([]*ptnjson.ContractJson, error)
+  listAllContracts() ([]*ptnjson.ContractJson, error)
 - 参数说明
-- 
+  
 - 返回值说明
-- ptnjson.ContractJson：合约Json格式信息
-- error：错误信息
+  - ptnjson.ContractJson：合约Json格式信息
+  - error：错误信息
 
 
 ## 8.Debug rpc接口
