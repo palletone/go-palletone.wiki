@@ -212,7 +212,7 @@ duration:解锁时长
 ### admin.addCorsPeer          
 
 - API 说明：添加跨域节点
-- 函数定义：AddCorsPeer
+- 函数定义：func (api *PublicAdminAPI) AddCorsPeer(url string) (bool, error)
 - 参数说明：
 ```
 "pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
@@ -227,7 +227,7 @@ duration:解锁时长
 ### admin.peers                
 
 - API 说明：查看当前节点的所有对端节点
-- 函数定义：PublicAdminAPI Peers
+- 函数定义：func (api *PublicAdminAPI) Peers() ([]*p2p.PeerInfo, error) 
 - 参数说明
 - 返回值说明：返回所有当前节点的对端节点
 
@@ -236,7 +236,7 @@ duration:解锁时长
 ### admin.stopRPC              
 
 - API 说明：停止本节点的RPC服务
-- 函数定义：PrivateAdminAPI StopRPC
+- 函数定义：func (api *PrivateAdminAPI) StopRPC() (bool, error) 
 - 参数说明：无参数
 - 返回值说明
 ```
@@ -247,7 +247,7 @@ duration:解锁时长
 ### admin.addPeer              
 
 - API 说明：添加静态节点
-- 函数定义：PrivateAdminAPI AddPeer
+- 函数定义：func (api *PrivateAdminAPI) AddPeer(url string) (bool, error) 
 - 参数说明
 ```
 "pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
@@ -391,6 +391,7 @@ duration:解锁时长
 成功：true
 失败：false
 ```
+
 
 ## 4.DAG rpc接口
 
