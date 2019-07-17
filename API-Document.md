@@ -53,12 +53,15 @@
 - 返回值说明
 
 
-### ptn.getProofTxInfoByHash      
+### ptn.getProofTxInfoByHash
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：在全节点上通过交易hash获取交易路径、默克尔根等验证数据
+- 函数定义：GetProofTxInfoByHash
+- 参数说明：交易hash
 - 返回值说明
+```
+["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
+```
 
 ### ptn.pendingTransactions       
 
@@ -74,26 +77,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.ccinstall                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.contract                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.election                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.getChainParameters        
 
@@ -109,33 +92,18 @@
 - 参数说明
 - 返回值说明
 
-### ptn.proofTransactionByHash    
+### ptn.proofTransactionByHash
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：在轻节点上通过交易hash进行SPV验证
+- 函数定义：ProofTransactionByHash
+- 参数说明：交易hash
 - 返回值说明
+```
+成功：ok
+失败：error
+超时：timeout
+```
 
-### ptn.submitWork                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.ccstartChaincodeContainer 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.createMediatorVote        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.encodeTx                  
 
@@ -144,33 +112,33 @@
 - 参数说明
 - 返回值说明
 
-### ptn.getContract               
 
-- API 说明
-- 函数定义
-- 参数说明
+### ptn.proofTransactionByRlptx
+
+- API 说明：在轻节点上通过交易验证数据进行SPV验证
+- 函数定义：ProofTransactionByRlptx
+- 参数说明：此参数通过在全节点上ptn.getProofTxInfoByHash命令获取
+```
+["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
+```
 - 返回值说明
-
-### ptn.getTransaction            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.proofTransactionByRlptx   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+```
+成功：ok
+失败：error
+超时：timeout
+```
 
 ### ptn.syncUTXOByAddr
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：在轻节点上更新账户的UTXO
+- 函数定义：SyncUTXOByAddr
+- 参数说明：账户地址
 - 返回值说明
+```
+成功：ok
+失败：error
+超时：timeout
+```
 
 ## 2.Personal rpc接口
 
@@ -247,19 +215,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.exportChain         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.getPeers             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.peers                
 
@@ -296,26 +251,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.getCorsInfo          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.sleepBlocks          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.stopWS               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.addTrustedPeer       
 
@@ -331,12 +266,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.getDatadir           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.removePeer           
 
@@ -366,12 +295,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.getNodeInfo          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.nodeInfo             
 
@@ -387,12 +310,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.startWS              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ## 4.DAG rpc接口
 
@@ -1534,7 +1451,7 @@ addr为PTN地址
 - 返回值说明
 地址交易记录的结构体
 - 请求示例
-'''
+```
 {"jsonrpc":"2.0","method":"wallet_getAddrTxHistory","params":["P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm"],"id":1}
 
 {
@@ -1579,7 +1496,7 @@ addr为PTN地址
         }
     ]
 }
-'''
+```
 ### wallet.getFileInfoByFileHash       
 
 - API 说明：根据存证文件哈希查询存证信息
@@ -1647,14 +1564,16 @@ GetAddrUtxos(addr common.Address) (map[modules.OutPoint]*modules.Utxo, error)
 - 返回值说明
 返回值为地址的UTXO
 示例：
-'''
+
+```
 {"jsonrpc":"2.0","method":"wallet_getAddrUtxos","params":["P1Pn45yitddV7qL9EXhPKCkiqkqDjj2mEEn"],"id":1}
 {
     "jsonrpc": "2.0",
     "id": 1,
     "result": "{\"item\":\"address_utxos\",\"info\":[{\"txid\":\"0xe4e024bdf9c3c650f6feed3836c8d5e6e48fd5cd196270d7e3b147e2dd329213\",\"message_index\":0,\"out_index\":1,\"amount\":99999989900000000,\"asset\":\"PTN\",\"pk_script_hex\":\"0x76a914f9d80fbaaf56c4fadead8c5ab135600610eb1aae88ac\",\"pk_script_string\":\"OP_DUP OP_HASH160 f9d80fbaaf56c4fadead8c5ab135600610eb1aae OP_EQUALVERIFY OP_CHECKSIG\",\"create_time\":\"2019-05-09T11:00:42+08:00\",\"lock_time\":0,\"flag_status\":\"normal\",\"coin_days\":0,\"amount_with_interest\":99999989900000000}]}"
 }
-'''
+```
+
 ### wallet.getFileInfoByTxid           
 
 - API 说明：根据交易哈希值查询存证信息
@@ -1758,37 +1677,84 @@ token 的symbol，即简称
 ### wallet.getStxo                     
 
 - API 说明
+查询已花费UTXO
 - 函数定义
+GetStxo(ctx context.Context, txid string, msgIdx int, outIdx int) (*ptnjson.StxoJson, error)
 - 参数说明
+txid:交易hash
+msgIdx: message index
+outIdx: outindex
 - 返回值说明
-
+已花费的StxoJson结构体
+'''
+type StxoJson struct {
+  TxHash         string    `json:"txid"`          // reference Utxo struct key field
+  MessageIndex   uint32    `json:"message_index"` // message index in transaction
+  OutIndex       uint32    `json:"out_index"`
+  Amount         uint64    `json:"amount"`           // 数量
+  Asset          string    `json:"asset"`            // 资产类别
+  PkScriptHex    string    `json:"pk_script_hex"`    // 要执行的代码段
+  PkScriptString string    `json:"pk_script_string"` // 要执行的代码段
+  Time           time.Time `json:"create_time"`      //创建该UTXO的时间（打包到Unit的时间）
+  LockTime       uint32    `json:"lock_time"`        //锁定时间
+  SpentByTxId    string    `json:"spent_by_tx_id"`   //交易hash
+  SpentTime      time.Time `json:"spent_time"`       //花费时间
+  //CoinDays       uint64    `json:"coin_days"`        //这个Utxo存在多少天了。用于计算利息
+  //AmountWithInterest uint64    `json:"amount_with_interest"` //包含利息后的金额
+}
+'''
 ### wallet.sendRawTransaction          
 
 - API 说明
+广播签名后的交易
 - 函数定义
+SendRawTransaction(ctx context.Context, params string) (common.Hash, error)
 - 参数说明
+params:签名并且进行rlp编码后的交易字符串
 - 返回值说明
+交易hash
 
 ### wallet.transferToken               
 
-- API 说明
+- API 说明构造并签名广播传输token的交易
 - 函数定义
+TransferToken(ctx context.Context, asset string, from string, to string,amount decimal.Decimal, fee decimal.Decimal, Extra string, password string, duration *uint64) (common.Hash, error)
 - 参数说明
+asset:资产类型
+from:发送者地址
+to:接收者地址
+amount:数量
+fee:手续费
+Extra:附加信息
+password:地址解锁密码
+duration:解锁时长
 - 返回值说明
+交易hash
 
 ### wallet.createRawTransaction        
 
 - API 说明
+创建原始交易
 - 函数定义
+CreateRawTransaction(ctx context.Context, from string, to string, amount, fee decimal.Decimal) (string, error)
 - 参数说明
+from:发送地址
+to:接收地址
+amount:数量
+fee:手续费
 - 返回值说明
+原始交易经过rlp编码后的hex字符串
 
 ### wallet.getBalance                  
 
 - API 说明
+获取当前地址余额
 - 函数定义
+GetBalance(ctx context.Context, address string) (map[string]decimal.Decimal, error)
 - 参数说明
+address:PTN地址
 - 返回值说明
+资产类型及其余额
 
 ### wallet.getProofOfExistencesByAsset 
 
