@@ -2144,72 +2144,44 @@ id：1 区块链内部标记（固定值）
 
 ## 9.txpool rpc接口
 
-### txpool.getQueue 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### txpool.pending 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### txpool.content 
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### txpool.getStatus 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### txpool.getContent 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明: 获取交易池所有的交易列表
+- 函数定义: func Content() map[string]map[string]*RPCTransaction
+- 参数说明：
+  - 无
+- 返回值说明：
+  - pending：已打包的RPCTransaction的json详细信息
+  - queued: 未打包的PCTransaction的json详细信息
 
 ### txpool.queue
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明：获取交易池中未打包交易列表
+- 函数定义：func Queue() map[common.Hash]*modules.Transaction
+- 参数说明：
+  - 无
+- 返回值说明：
+  - hash为key的map列表，内容是交易的详细信息
 
-### txpool.getInspect 
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+### txpool.pending 
 
-### txpool.inspect 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明: 获取交易池已打包的未确认交易列表
+- 函数定义：func Pending() ([]*ptnjson.TxPoolPendingJson, error)
+- 参数说明：
+  - 无
+- 返回值说明：
+  - txpoolPendingJson的列表信息
+  - error 错误信息
 
 ### txpool.status
 
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+- API 说明: 获取交易池中的交易信息
+- 函数定义  func Status() map[string]hexutil.Uint
+- 参数说明：
+  - 无
+- 返回值说明：
+  - pending：已经打包的交易数
+  - queue：未打包的交易数
+  - orphan：孤儿交易数
 
-### txpool.getPending
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
