@@ -373,11 +373,14 @@ duration:解锁时长
 
 ### admin.startRPC             
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：启动RPC服务
+- 函数定义：func (api *PrivateAdminAPI) StartRPC(host *string, port *int, cors *string, apis *string, vhosts *string) (bool, error) 
+- 参数说明：admin.startRPC("127.0.0.1", 8545)
 - 返回值说明
-
+```
+成功：true
+失败：false
+```
 
 ### admin.datadir              
 
