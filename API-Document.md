@@ -74,26 +74,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.ccinstall                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.contract                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.election                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.getChainParameters        
 
@@ -116,19 +96,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.submitWork                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.ccstartChaincodeContainer 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.createMediatorVote        
 
@@ -144,19 +111,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.getContract               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getTransaction            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.proofTransactionByRlptx   
 
