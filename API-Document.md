@@ -266,32 +266,59 @@
 ### admin.corsInfo             
 
 - API 说明：查看本节点的跨域协议
-- 函数定义
-- 参数说明
+- 函数定义：func (api *PublicAdminAPI) CorsInfo() (*p2p.NodeInfo, error) 
+- 参数说明：无参数
 - 返回值说明
-
+```
+{
+  id: "5233abc4336f578fd36673d4b2d9961f3170c407185349ce029f58bfd1d44b32e9a180f65846fd0e5e5a618f92f4bfe15479428e2a4227cd909d43e5204f53c1",
+  ip: "0.0.0.0",
+  listenAddr: "",
+  name: "Gptn/v1.0.1-beta-d2758ff4/linux-amd64/go1.10.1",
+  pnode: "pnode://5233abc4336f578fd36673d4b2d9961f3170c407185349ce029f58bfd1d44b32e9a180f65846fd0e5e5a618f92f4bfe15479428e2a4227cd909d43e5204f53c1@0.0.0.0:0",
+  ports: {
+    discovery: 0,
+    listener: 0
+  },
+  protocols: {
+    cors: {
+      genesis: "0x4736b6e37813d376d9ba2ba1bdcfb716c20a107fa119ebe72aae0d9009156e31",
+      head: "0x7763c1b8d97c57c1a38cc488cd86ccaf4cd4717f1d06555f9dd45a4a6bb38c0f",
+      network: 1,
+      number: 181
+    }
+  }
+}
+```
 
 ### admin.addTrustedPeer       
 
-- API 说明
+- API 说明：添加可信节点
 - 函数定义
 - 参数说明
 - 返回值说明
 
 ### admin.corsPeers            
 
-- API 说明
-- 函数定义
+- API 说明：查看跨域协议下的对端节点
+- 函数定义：func (api *PublicAdminAPI) CorsPeers(protocol string) ([]*p2p.PeerInfo, error)
 - 参数说明
-- 返回值说明
+- 返回值说明：返回所有当前节点跨域协议下的对端节点
 
 
 ### admin.removePeer           
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：删除对端节点
+- 函数定义：func (api *PrivateAdminAPI) RemovePeer(url string) (bool, error)
+- 参数说明：无参数
+```
+"pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
+```
 - 返回值说明
+```
+成功：true
+失败：false
+```
 
 ### admin.startRPC             
 
@@ -317,14 +344,41 @@
 
 ### admin.nodeInfo             
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：查看当前节点信息
+- 函数定义：func (api *PublicAdminAPI) NodeInfo() (*p2p.NodeInfo, error) 
+- 参数说明：无参数
 - 返回值说明
+```
+{
+  id: "d6250d040c3569e2f15f1dcd07f3dc0c56bc92736ecab2a57fe16a3d800fd8bbc2e52de8dacba59a0248c5982a4ebc2ed35bd63ad506d80705be681a51ee8d7d",
+  ip: "::",
+  listenAddr: "[::]:30303",
+  name: "Gptn/v1.0.0-beta-47d76baa/linux-amd64/go1.10.1",
+  pnode: "pnode://d6250d040c3569e2f15f1dcd07f3dc0c56bc92736ecab2a57fe16a3d800fd8bbc2e52de8dacba59a0248c5982a4ebc2ed35bd63ad506d80705be681a51ee8d7d@[::]:30303",
+  ports: {
+    discovery: 30303,
+    listener: 30303
+  },
+  protocols: {
+    PTN: {
+      Index: 61340,
+      genesis: "0x6365f3bc9c197b8679821b998da5ee8f88b3db67fdb023250db3d1c2ae0ab1c6",
+      head: "0x25996eabf85f42f80aa71b892d67ce8abf264ab88f9702b4e4a93454b78896c9",
+      network: 1
+    },
+    lps: {
+      Index: 61340,
+      genesis: "0x6365f3bc9c197b8679821b998da5ee8f88b3db67fdb023250db3d1c2ae0ab1c6",
+      head: "0x25996eabf85f42f80aa71b892d67ce8abf264ab88f9702b4e4a93454b78896c9",
+      network: 1
+    }
+  }
+}
+```
 
 ### admin.removeTrustedPeer    
 
-- API 说明
+- API 说明：删除可信节点
 - 函数定义
 - 参数说明
 - 返回值说明
