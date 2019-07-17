@@ -2,35 +2,8 @@
 
 ## 1.PTN rpc接口
 
-### ptn._requestManager     
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.ccstop                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.createRawTransaction      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.filter                    
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getGetChainParameters     
 
 - API 说明
 - 函数定义
@@ -51,13 +24,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.accounts                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.cmdCreateTransaction      
 
 - API 说明
@@ -72,63 +38,7 @@
 - 参数说明
 - 返回值说明
 
-### ptn.forking                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getJuryAccount            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getUnitByHash             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
 ### ptn.sendRawTransaction        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.addressBalanceStatistics  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.compile                   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.defaultAccount            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getAccounts               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getPendingTransactions    
 
 - API 说明
 - 函数定义
@@ -142,40 +52,16 @@
 - 参数说明
 - 返回值说明
 
-### ptn.setJuryAccount            
 
-- API 说明
-- 函数定义
-- 参数说明
+### ptn.getProofTxInfoByHash
+
+- API 说明：在全节点上通过交易hash获取交易路径、默克尔根等验证数据
+- 函数定义：GetProofTxInfoByHash
+- 参数说明：交易hash
 - 返回值说明
-
-### ptn.ccdeploy                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.defaultBlock              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getBalance                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.getProofTxInfoByHash      
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+```
+["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
+```
 
 ### ptn.pendingTransactions       
 
@@ -191,26 +77,6 @@
 - 参数说明
 - 返回值说明
 
-### ptn.ccinstall                 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.contract                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.election                  
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.getChainParameters        
 
@@ -226,33 +92,18 @@
 - 参数说明
 - 返回值说明
 
-### ptn.proofTransactionByHash    
+### ptn.proofTransactionByHash
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：在轻节点上通过交易hash进行SPV验证
+- 函数定义：ProofTransactionByHash
+- 参数说明：交易hash
 - 返回值说明
+```
+成功：ok
+失败：error
+超时：timeout
+```
 
-### ptn.submitWork                
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.ccstartChaincodeContainer 
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.createMediatorVote        
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### ptn.encodeTx                  
 
@@ -261,26 +112,21 @@
 - 参数说明
 - 返回值说明
 
-### ptn.getContract               
 
-- API 说明
-- 函数定义
-- 参数说明
+### ptn.proofTransactionByRlptx
+
+- API 说明：在轻节点上通过交易验证数据进行SPV验证
+- 函数定义：ProofTransactionByRlptx
+- 参数说明：此参数通过在全节点上ptn.getProofTxInfoByHash命令获取
+```
+["uGu/P537+Ty5WBmhxZaDOChLvRQnzrB0Dot+AlSNH5E=", "AQ==", "+QGQ+FGg7QqkrWoINVgaKf18iKt+S1eBy6inpCI3HjK1cyz+076AgICAgICAoFQvvH6IkIJgH2w/dQII+aQ8gChBpuD6le9q5PJ2ZoC7gICAgICAgID5AToxuQE2+QEz+QEu+QErgLkBJ/kBJPiS+JC4akcwRAIgBAGyNmZomi5pTK99mBNGmtRU6Qp2OUxaW892is6yzp8CIFABKqQsoGazicgHzxBt0/q1N8PomfyKMiXOfT1IuwQYASECX0zoOs68SnhAX0YVleP+IgSIqxYZa9SXoxZuTVIpXh+AoB30vWBWRxc6qZT9xsuK/eWxWo7aT6nT9GkiadaCIiYSgID4jfhDhRdIdugAmXapFIcK1xEDi9l1NL017JqJkOd8s4HIiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAPhGiAFjRWEPHTcAmXapFKGUHO4MkMpSlF8NvADKcsDo7SbjiKzikEAAgrsIAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAICAgA=="]
+```
 - 返回值说明
-
-### ptn.getTransaction            
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### ptn.proofTransactionByRlptx   
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
+```
+成功：ok
+失败：error
+超时：timeout
+```
 
 ### ptn.syncUTXOByAddr
 
@@ -364,19 +210,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.exportChain         
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.getPeers             
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.peers                
 
@@ -413,26 +246,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.getCorsInfo          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.sleepBlocks          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
-
-### admin.stopWS               
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.addTrustedPeer       
 
@@ -448,12 +261,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.getDatadir           
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.removePeer           
 
@@ -483,12 +290,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.getNodeInfo          
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ### admin.nodeInfo             
 
@@ -504,12 +305,6 @@
 - 参数说明
 - 返回值说明
 
-### admin.startWS              
-
-- API 说明
-- 函数定义
-- 参数说明
-- 返回值说明
 
 ## 4.DAG rpc接口
 
@@ -1164,10 +959,18 @@
 ### mediator.apply                
 
 - API 说明
+
 普通节点提交相关信息，申请成为mediator节点。
+
 - 函数定义
+
+```go
 Apply(args MediatorCreateArgs) (*TxExecuteResult, error)
+```
+
 - 参数说明
+
+```go
 type MediatorCreateArgs struct {
 	*modules.MediatorCreateOperation
 }
@@ -1183,7 +986,11 @@ type MediatorInfoBase struct {
 type MediatorApplyInfo struct {
 	ApplyInfo string `json:"applyInfo"` //  申请信息
 }
+```
+
 - 返回值说明
+
+```go
 type TxExecuteResult struct {
 	TxContent string      `json:"txContent"` // 交易内容
 	TxHash    common.Hash `json:"txHash"`    // 交易hash
@@ -1192,19 +999,29 @@ type TxExecuteResult struct {
 	Tip       string      `json:"tip"`       // 提示
 	Warning   string      `json:"warning"`   // 警告
 }
-type error interface {
-	Error() string
-}
+```
 
 ### mediator.getInfo              
 
 - API 说明
+
 获取指定mediator的相关信息
+
 - 函数定义
+
+```go
 GetInfo(addStr string) (*modules.MediatorInfo, error)
+```
+
 - 参数说明
+
+```go
 addStr string // mediator地址
+```
+
 - 返回值说明
+
+```go
 type MediatorInfo struct {
 	*core.MediatorInfoBase
 	*core.MediatorApplyInfo
@@ -1215,176 +1032,361 @@ type MediatorInfoExpand struct {
 	LastConfirmedUnitNum uint32 `json:"lastConfirmedUnitNum"` // 当前mediator最新生产的区块编号
 	TotalVotes           uint64 `json:"totalVotes"`           // 当前mediator的总共得票数量
 }
-
+```
 ### mediator.lookupMediatorInfo   
 
 - API 说明
+
 遍历当前链所有mediator的信息
+
 - 函数定义
+
+```go
 LookupMediatorInfo() []*modules.MediatorInfo
+```
+
 - 参数说明
+
 无
+
 - 返回值说明
+
 mediator信息的数组
 
 ### mediator.startProduce         
 
 - API 说明
+
 让mediator节点开始生产区块
+
 - 函数定义
+
+```go
 StartProduce() bool
+```
+
 - 参数说明
+
 无
+
 - 返回值说明
-true，表示节点之前没有生产区块，现在开始生产区块
-false，表示节点之前已经在生产区块，现在继续生产区块
+
+true，表示节点之前没有生产区块，现在开始生产区块；
+
+false，表示节点之前已经在生产区块，现在继续生产区块；
 
 ### mediator.isActive             
 
 - API 说明
+
 判断指定地址是否为活跃mediator
+
 - 函数定义
+
+```go
 IsActive(addStr string) (bool, error)
+```
+
 - 参数说明
+
+```go
 addStr string // mediator地址
+```
+
 - 返回值说明
-是或者否，或者其他错误信息
+
+true 或者 false，或者其他错误信息
 
 ### mediator.listActives          
 
 - API 说明
+
 获取所有活跃mediator
+
 - 函数定义
+
+```go
 ListActives() []string
+```
+
 - 参数说明
+
 无
+
 - 返回值说明
+
 mediator地址数组列表
 
 ### mediator.payDeposit           
 
 - API 说明
+
 申请mediator后，缴纳保证金
+
 - 函数定义
+
+```go
 PayDeposit(from string, amount decimal.Decimal) (*TxExecuteResult, error)
+```
+
 - 参数说明
+
+```go
 from string // mediator地址
 amount decimal.Decimal // 缴纳保证金的额度，例如50，单位ptn
+```
+
 - 返回值说明
 
 ### mediator.stopProduce          
 
 - API 说明
+
 让mediator节点停止生产区块
+
 - 函数定义
+
+```go
 StopProduce() bool
+```
+
 - 参数说明
+
 无
+
 - 返回值说明
+
 true，表示节点之前在生产区块，现在停止生产区块
+
 false，表示节点之前就停止生产区块，现在也不区块
 
 ### mediator.vote                 
 
 - API 说明
+
 指定账户给指定若干mediator投票
+
 - 函数定义
+
+```go
 Vote(voterStr string, mediatorStrs []string) (*TxExecuteResult, error)
+```
+
 - 参数说明
+
+```go
 voterStr string // 投票账户地址
 mediatorStrs []string // 被投的mediator地址列表
+```
+
 - 返回值说明
+
 交易的执行结果，以及错误信息
 
 ### mediator.dumpInitDKS          
 
 - API 说明
-随机获取一个mediator群签名所需要的初始公私钥
+
+随机获取一组mediator群签名所需要的初始公私钥
+
 - 函数定义
+
+```go
 DumpInitDKS() (res InitDKSResult)
+```
+
 - 参数说明
+
 无
+
 - 返回值说明
+
+```go
 type InitDKSResult struct {
 	PrivateKey string `json:"private_key"` // 初始群签名私钥
 	PublicKey  string `json:"public_key"`  // 初始群签名公钥
 }
-
+```
 ### mediator.getNextUpdateTime    
 
 - API 说明
+
 获取下一次链维护（包括换届）的时间
+
 - 函数定义
+
+```go
 GetNextUpdateTime() string
+```
+
 - 参数说明
+
 无
+
 - 返回值说明
+
 链维护时间
 
 ### mediator.isApproved           
 
 - API 说明
+
 申请成为mediator后，获取基金会的批准信息
+
 - 函数定义
+
+```go
 IsApproved(addStr string) (string, error)
+```
+
 - 参数说明
+
 指定申请mediator的地址
+
 - 返回值说明
+
 批准信息，以及错误信息
 
 ### mediator.listAll              
 
 - API 说明
+
 获取所有mediator的列表
+
 - 函数定义
+
+```go
 ListAll() []string
+```
+
 - 参数说明
+
 无
+
 - 返回值说明
+
 所有mediator的地址列表
-
-### mediator.withdrawDeposit      
-
-- API 说明
-- 函数定义
-WithdrawDeposit(medAddStr string, amount decimal.Decimal) (*TxExecuteResult, error)
-- 参数说明
-- 返回值说明
 
 ### mediator.getDeposit           
 
 - API 说明
+
+获取指定mediator的保证金缴纳情况
+
 - 函数定义
+
+```go
+GetDeposit(addStr string) (*deposit.MediatorDeposit, error)
+```
+
 - 参数说明
+
+```go
+addStr string // mediator地址
+```
+
 - 返回值说明
+
+```go
+type MediatorDeposit struct {
+	ApplyEnterTime string `json:"apply_enter_time"` // 申请加入时间
+	ApplyQuitTime  string `json:"apply_quit_time"`  // 申请退出时间
+	Status         string `json:"status"`           // 申请状态  申请、同意、退出
+	AgreeTime      string `json:"agree_time"`       // 基金会同意申请时间'
+	DepositBalance
+}
+type DepositBalance struct {
+	Balance   uint64 `json:"balance"`    // 保证金余额
+	EnterTime string `json:"enter_time"` // 交保证金的时间
+	Role      string `json:"role"`       // 角色，包括mediator、jury和developer
+}
+```
 
 ### mediator.getVoted             
 
 - API 说明
+
+获取指定账户投票的mediator地址
+
 - 函数定义
+
+```go
+GetVoted(addStr string) ([]string, error)
+```
+
 - 参数说明
+
+```go
+addStr string // 账户地址
+```
+
 - 返回值说明
+
+投票的mediator地址列表
 
 ### mediator.isInList             
 
 - API 说明
+
+判断指定地址是否是mediator
+
 - 函数定义
+
+```go
+IsInList(addStr string) (bool, error)
+```
+
 - 参数说明
+
+```go
+addStr string // 账户地址
+```
+
 - 返回值说明
+
+true 或者 false，或者其他错误信息
 
 ### mediator.listVoteResults      
 
 - API 说明
+
+获取当前所有mediator投票情况
+
 - 函数定义
+
+```go
+ListVoteResults() map[string]uint64
+```
+
 - 参数说明
+
+无
+
 - 返回值说明
+
+每个mediator以及对应的得票数量
 
 ### mediator.quit                 
 
 - API 说明
+
+指定mediator申请退出列表
+
 - 函数定义
+
+```go
+Quit(medAddStr string) (*TxExecuteResult, error)
+```
+
 - 参数说明
+
+```go
+medAddStr string // mediator地址
+```
+
 - 返回值说明
+
+交易执行情况，或者错误信息
 
 ## 6.Wallet rpc接口
 
@@ -1398,7 +1400,7 @@ addr为PTN地址
 - 返回值说明
 地址交易记录的结构体
 - 请求示例
-'''
+```
 {"jsonrpc":"2.0","method":"wallet_getAddrTxHistory","params":["P1Jp9qTpvERqPhTTwzm4HwvG3AYMnqVUyfm"],"id":1}
 
 {
@@ -1443,7 +1445,7 @@ addr为PTN地址
         }
     ]
 }
-'''
+```
 ### wallet.getFileInfoByFileHash       
 
 - API 说明：根据存证文件哈希查询存证信息
@@ -1511,14 +1513,16 @@ GetAddrUtxos(addr common.Address) (map[modules.OutPoint]*modules.Utxo, error)
 - 返回值说明
 返回值为地址的UTXO
 示例：
-'''
+
+```
 {"jsonrpc":"2.0","method":"wallet_getAddrUtxos","params":["P1Pn45yitddV7qL9EXhPKCkiqkqDjj2mEEn"],"id":1}
 {
     "jsonrpc": "2.0",
     "id": 1,
     "result": "{\"item\":\"address_utxos\",\"info\":[{\"txid\":\"0xe4e024bdf9c3c650f6feed3836c8d5e6e48fd5cd196270d7e3b147e2dd329213\",\"message_index\":0,\"out_index\":1,\"amount\":99999989900000000,\"asset\":\"PTN\",\"pk_script_hex\":\"0x76a914f9d80fbaaf56c4fadead8c5ab135600610eb1aae88ac\",\"pk_script_string\":\"OP_DUP OP_HASH160 f9d80fbaaf56c4fadead8c5ab135600610eb1aae OP_EQUALVERIFY OP_CHECKSIG\",\"create_time\":\"2019-05-09T11:00:42+08:00\",\"lock_time\":0,\"flag_status\":\"normal\",\"coin_days\":0,\"amount_with_interest\":99999989900000000}]}"
 }
-'''
+```
+
 ### wallet.getFileInfoByTxid           
 
 - API 说明：根据交易哈希值查询存证信息
