@@ -130,10 +130,15 @@
 
 ### ptn.syncUTXOByAddr
 
-- API 说明
-- 函数定义
-- 参数说明
+- API 说明：在轻节点上更新账户的UTXO
+- 函数定义：SyncUTXOByAddr
+- 参数说明：账户地址
 - 返回值说明
+```
+成功：ok
+失败：error
+超时：timeout
+```
 
 ## 2.Personal rpc接口
 
