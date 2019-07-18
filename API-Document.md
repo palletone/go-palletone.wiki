@@ -298,7 +298,7 @@ duration:解锁时长
 
 
 
-### admin.stopRPC              
+### admin.stopRPC[*]
 
 - API 说明：停止本节点的RPC服务
 - 函数定义：func (api *PrivateAdminAPI) StopRPC() (bool, error) 
@@ -309,7 +309,7 @@ duration:解锁时长
 失败：false
 ```
 
-### admin.addPeer              
+### admin.addPeer[*]
 
 - API 说明：添加静态节点
 - 函数定义：func (api *PrivateAdminAPI) AddPeer(url string) (bool, error) 
@@ -388,7 +388,7 @@ duration:解锁时长
 - 返回值说明：返回所有当前节点跨域协议下的对端节点
 
 
-### admin.removePeer           
+### admin.removePeer[*]  
 
 - API 说明：删除对端节点
 - 函数定义：func (api *PrivateAdminAPI) RemovePeer(url string) (bool, error)
@@ -402,7 +402,7 @@ duration:解锁时长
 失败：false
 ```
 
-### admin.startRPC             
+### admin.startRPC[*]
 
 - API 说明：启动RPC服务
 - 函数定义：func (api *PrivateAdminAPI) StartRPC(host *string, port *int, cors *string, apis *string, vhosts *string) (bool, error) 
