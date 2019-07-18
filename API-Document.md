@@ -274,10 +274,10 @@ duration:解锁时长
 
 ## 3.Admin rpc接口
 
-### admin.addCorsPeer          
+### admin.addCorsPeer[*]     
 
 - API 说明：添加跨域节点
-- 函数定义：func (api *PublicAdminAPI) AddCorsPeer(url string) (bool, error)
+- 函数定义：func (api *PrivateAdminAPI) AddCorsPeer(url string) (bool, error)
 - 参数说明：
 ```
 "pnode://4373de4b08985dada03b3cfce14aa895494b9104d2b3d62c17b8d704faaaf0bbaccfa00659966c1481754354029d676983ccbf0e70f130f497e27eef73419e37@127.0.0.1:30306"
