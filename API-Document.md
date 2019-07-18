@@ -116,7 +116,7 @@ func (s *PublicBlockChainAPI) ProofTransactionByHash(ctx context.Context, txhash
 ### ptn.proofTransactionByRlptx
 
 - API 说明：在轻节点上通过交易验证数据进行SPV验证
-- 函数定义：func (b *LesApiBackend) ProofTransactionByRlptx(rlptx [][]byte) (string, error) 
+- 函数定义：func (b *PublicBlockChainAPI) ProofTransactionByRlptx(rlptx [][]byte) (string, error) 
 - 参数说明：此参数通过在全节点上ptn.getProofTxInfoByHash命令获取
 ```
 参数是一个包含三个元素的byte数组。
