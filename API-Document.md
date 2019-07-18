@@ -1557,7 +1557,7 @@ address:PTN地址
 
 ## 7.Contract rpc接口
 
-### contract.ccinstall                     
+### contract.ccinstall[*]                     
 
 - API 说明：本地接口测试，完成用户合约模板的本地安装
  
@@ -1575,7 +1575,7 @@ address:PTN地址
   - hexutil.Bytes：模板Id
   - error：错误信息
 
-### contract.ccdeploy                      
+### contract.ccdeploy[*]                      
 
 - API 说明：本地接口测试，完成合约模板的本地部署
 - 函数定义
@@ -1593,7 +1593,7 @@ type ContractDeployRsp struct {
 ```
   - error：错误信息
 
-### contract.ccinvoke                      
+### contract.ccinvoke[*]                      
 
 - API 说明：本地接口测试，完成合约调用
 - 函数定义
@@ -1619,7 +1619,7 @@ type ContractDeployRsp struct {
   - error：错误信息
 
 
-### contract.ccinstalltx                   
+### contract.ccinstalltx[*]                   
 
 - API 说明：合约模板安装
 - 函数定义
@@ -1646,7 +1646,7 @@ type ContractInstallRsp struct {
 ```
   - error：错误信息
 
-### contract.ccdeploytx                    
+### contract.ccdeploytx[*]                    
 
 - API 说明：完成合约模板的部署
 - 函数定义
@@ -1669,7 +1669,7 @@ type ContractDeployRsp struct {
 ```
   - error：错误信息
 
-### contract.ccinvoketx                    
+### contract.ccinvoketx[*]                    
 
 - API 说明：合约执行，实现合约的invoke功能
 - 函数定义
@@ -1693,7 +1693,7 @@ type ContractDeployRsp struct {
 ```
   - error：错误信息
 
-### contract.ccinvoketxPass                
+### contract.ccinvoketxPass[*]                
 
 - API 说明：合约执行，通过接口指定密码方式解锁账户
 - 函数定义
@@ -1712,7 +1712,7 @@ type ContractDeployRsp struct {
   - string：执行结果信息
   - error：错误信息
 
-### contract.ccinvokeToken                      
+### contract.ccinvokeToken[*]                      
 
 - API 说明：完成token合约执行功能
 - 函数定义
@@ -1737,7 +1737,7 @@ type ContractDeployRsp struct {
   - error：错误信息
 
 
-### contract.ccstoptx                      
+### contract.ccstoptx[*]                      
 
 - API 说明：停止用户合约执行
 - 函数定义
