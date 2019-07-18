@@ -1627,8 +1627,8 @@ type ContractDeployRsp struct {
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位道
-  - daoFee：本次交易费用，单位道
+  - daoAmount：转账金额，单位PTN
+  - daoFee：本次交易费用，单位PTN
   - tplName：模板名称
   - path：模板文件路径
   - version：模板名称
@@ -1654,8 +1654,8 @@ type ContractInstallRsp struct {
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位道
-  - daoFee：本次交易费用，单位道
+  - daoAmount：转账金额，单位PTN
+  - daoFee：本次交易费用，单位PTN
   - tplId：合约模板Id
   - param：合约部署参数，即合约init的指定参数
   - extData：合约部署扩展数据
@@ -1677,8 +1677,8 @@ type ContractDeployRsp struct {
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位道
-  - daoFee：本次交易费用，单位道
+  - daoAmount：转账金额，单位PTN
+  - daoFee：本次交易费用，单位PTN
   - deployId：合约部署Id，即合约Id
   - param：合约执行参数，即合约invoke对应的参数
   - certID：用户证书ID
@@ -1701,8 +1701,8 @@ type ContractDeployRsp struct {
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位道
-  - daoFee：本次交易费用，单位道
+  - daoAmount：转账金额，单位PTN
+  - daoFee：本次交易费用，单位PTN
   - deployId：合约部署Id，即合约Id
   - param：合约执行参数，即合约invoke对应的参数
   - password：账户密码
@@ -1720,8 +1720,8 @@ type ContractDeployRsp struct {
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位道
-  - daoFee：本次交易费用，单位道
+  - daoAmount：转账金额，单位PTN
+  - daoFee：本次交易费用，单位PTN
   - assetToken：token资产Id
   - amountToken：token金额
   - deployId：部署Id，即合约Id
@@ -1745,8 +1745,8 @@ type ContractDeployRsp struct {
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位道
-  - daoFee：本次交易费用，单位道
+  - daoAmount：转账金额，单位PTN
+  - daoFee：本次交易费用，单位PTN
   - contractId：合约Id
 - 返回值说明
   - string：合约交易请求Id
@@ -1763,8 +1763,8 @@ type ContractDeployRsp struct {
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位道
-  - daoFee：本次交易费用，单位道
+  - daoAmount：转账金额，单位PTN
+  - daoFee：本次交易费用，单位PTN
   - param：合约执行参数
 - 返回值说明
   - string：合约执行结果
@@ -1780,8 +1780,8 @@ type ContractDeployRsp struct {
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位道
-  - daoFee：本次交易费用，单位道
+  - daoAmount：转账金额，单位PTN
+  - daoFee：本次交易费用，单位PTN
   - param：合约执行参数
 - 返回值说明
   - string：合约执行结果 
