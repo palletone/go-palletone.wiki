@@ -43,7 +43,7 @@ EnableGroupSigning = false
 
 ### 3. 投票为活跃mediator
 
-投票之前，需要质押相应的PTN，用作投票数量统计，可通过如下命令质押ptn：
+1. 投票之前，需要质押相应的PTN，用作投票数量统计，可通过如下命令质押ptn：
 
 ```bash
 > contract.depositContractInvoke("P1xxxx","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","10000","1",["PledgeDeposit"])
@@ -60,7 +60,7 @@ EnableGroupSigning = false
 > contract.depositContractQuery(["QueryPledgeStatusByAddr","P1xxxx"])
 ```
 
-在console中，可通过如下命令设置自己投票的mediator（若干个，可以自己给自己投票）, **也可以拉票，让其他节点给本节点投票** ：
+2. 在console中，可通过如下命令设置自己投票的mediator（若干个，可以自己给自己投票）, **也可以拉票，让其他节点给本节点投票** ：
 
 ```bash
 > mediator.vote("P1xxxx", ["P1xxxx","P1xxxx"])
