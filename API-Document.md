@@ -353,7 +353,7 @@ duration:解锁时长
 
 ---
 
-### admin.addTrustedPeer       
+### admin.addTrustedPeer[*]
 
 - API 说明
 
@@ -460,7 +460,7 @@ duration:解锁时长
 
 ---
 
-### admin.removeTrustedPeer    
+### admin.removeTrustedPeer[*]
 
 - API 说明
   
@@ -743,7 +743,7 @@ duration:解锁时长
 
 ## 5.Mediator rpc接口
 
-### mediator.apply
+### mediator.apply[*]
 
 - API 说明
 
@@ -917,7 +917,7 @@ duration:解锁时长
 
 ---
 
-### mediator.payDeposit           
+### mediator.payDeposit[*]
 
 - API 说明
 
@@ -966,7 +966,7 @@ duration:解锁时长
 
 ---
 
-### mediator.vote                 
+### mediator.vote[*]
 
 - API 说明
 
@@ -1191,7 +1191,7 @@ duration:解锁时长
 
 ---
 
-### mediator.quit                 
+### mediator.quit[*]
 
 - API 说明
 
@@ -1754,7 +1754,7 @@ type ContractDeployRsp struct {
 
 ---
 
-### contract.depositContractInvoke
+### contract.depositContractInvoke[*]
 
 - API 说明:保证金合约执行
 - 函数定义
@@ -1772,7 +1772,7 @@ type ContractDeployRsp struct {
 
 ---
 
-### contract.sysConfigContractInvoke
+### contract.sysConfigContractInvoke[*]
 
 - API 说明：系统配置合约执行
 - 函数定义
