@@ -67,8 +67,8 @@ EnableGroupSigning = false
 ```
 
 **提示：** 以上命令说明：
-* 第1个参数是账户地址（也可以是mediator），投票账户；
-* 第2个参数是mediator地址，被投的账户；
+* 第1个参数是投票的账户地址（也可以是mediator）；
+* 第2个参数是被投的mediator地址列表；
 
 可通过如下命令，查看指定账户已经给哪些mediator投票(optional)：
 
