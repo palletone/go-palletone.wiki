@@ -136,7 +136,7 @@ func (s *PublicBlockChainAPI) ProofTransactionByHash(ctx context.Context, txhash
 ### ptn.syncUTXOByAddr
 
 - API 说明：在轻节点上更新账户的UTXO
-- 函数定义：func (b *LesApiBackend) SyncUTXOByAddr(addr string) string
+- 函数定义：func (b *PublicBlockChainAPI) SyncUTXOByAddr(addr string) string
 - 参数说明：账户地址
 - 返回值说明
 ```
