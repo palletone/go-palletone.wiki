@@ -1389,7 +1389,7 @@ duration:地址解锁时间
 请求示例
 {"jsonrpc":"2.0","method":"wallet_getPtnTestCoin","params":["P15GK12gMx7Ei979MqSjsi7GgZf5Y2dn66e","P1GtaPbhCnSnMHpwEYbHYBVv4wMTz3yMUTG","10","1",10],"id":1}
 
-### wallet.transferPTN                 
+### wallet.transferPTN[*]               
 
 - API 说明
 从一个地址给另一个地址转帐
@@ -1494,7 +1494,7 @@ params:签名并且进行rlp编码后的交易字符串
 - 返回值说明
 交易hash
 
-### wallet.transferToken               
+### wallet.transferToken[*]                
 
 - API 说明构造并签名广播传输token的交易
 - 函数定义
