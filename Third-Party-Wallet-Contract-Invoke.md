@@ -82,7 +82,25 @@ type ContractInvokeRequestPayload  struct {
     "id":1
 }
 ```
-
+### 合约列表和ABI查询
+要查询当前链中有哪些合约可被调用：
+```json
+{
+"jsonrpc":"2.0",
+"method":"contract_listAllContracts",
+"params":[""],
+"id":1
+}
+```
+已知某个合约地址，要查询这个合约的ABI信息和其他详细信息为：
+```js
+{
+"jsonrpc":"2.0",
+"method":"contract_getContractInfoByAddr",
+"params":["PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43"],
+"id":1
+}
+```
 ## PRC20合约
 
 ### 同质化通证创币
