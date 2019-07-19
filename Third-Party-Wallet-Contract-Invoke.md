@@ -536,7 +536,13 @@ Token转账：Token资产ID(用getBalance可以看到)，from地址，to地址�
 ```json
 {"jsonrpc":"2.0","method":"contract_ccquery","params":["PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd",["getVoteResult", "VOTE+02T2AE41XCGGL70XTM3"]],"id":1}
 ```
+### 查看投票Token信息
 
+本功能可以使用RPC方式调用 涉及到的参数为 合约ID(固定的PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd)，方法名(getVoteInfo)，Token资产ID(用getBalance可以看到) RPC调用方式为：
+
+```json
+{"jsonrpc":"2.0","method":"contract_ccquery","params":["PCGTta3M4t3yXu8uRgkKvaWd2d8DRLGbeyd",["getVoteInfo", "VOTE+02T2AE41XCGGL70XTM3"]],"id":1}
+```
 
 
 ### 查看我的投票历史记录
