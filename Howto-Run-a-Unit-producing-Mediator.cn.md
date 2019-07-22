@@ -43,7 +43,7 @@ EnableGroupSigning = false
 
 ### 3. 投票为活跃mediator
 
-#### 3.1 投票之前，需要质押相应的PTN，用作投票数量统计，可通过如下命令质押ptn：
+#### 3.1 需要质押相应的PTN，用作投票数量统计，可通过如下命令质押ptn：
 
 ```bash
 > contract.depositContractInvoke("P1xxxx","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM","10000","1",["PledgeDeposit"])
