@@ -108,7 +108,7 @@ EnableGroupSigning = false
 
 查看 mediator 的 `lastConfirmedUnitNum` 编号是否更新；
 
-也可在gptn程序的输出日志中，查看mediator的单元生产信息：
+也可在gptn程序的输出日志中，查看mediator的单元生产信息(optional)：
 
 ```bash
 Generated unit 6bxxdd…04xxb6 #1234 @2018-12-29 16:37:30 signed by P1xxxx
