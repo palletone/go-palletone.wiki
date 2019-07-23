@@ -1623,12 +1623,12 @@ type ContractDeployRsp struct {
 
 - API 说明：合约模板安装
 - 函数定义
-  Ccinstalltx(from, to, daoAmount, daoFee, tplName, path, version, ccdescription, ccabi, cclanguage string, addr []string) (*ContractInstallRsp, error) 
+  Ccinstalltx(from, to, amount, fee, tplName, path, version, ccdescription, ccabi, cclanguage string, addr []string) (*ContractInstallRsp, error) 
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位PTN
-  - daoFee：本次交易费用，单位PTN
+  - amount：转账金额，单位PTN
+  - fee：本次交易费用，单位PTN
   - tplName：模板名称
   - path：模板文件路径
   - version：模板名称
@@ -1650,12 +1650,12 @@ type ContractInstallRsp struct {
 
 - API 说明：完成合约模板的部署
 - 函数定义
-  Ccdeploytx(ctx context.Context, from, to, daoAmount, daoFee, tplId string, param []string, extData string) (*ContractDeployRsp, error)
+  Ccdeploytx(ctx context.Context, from, to, amount, fee, tplId string, param []string, extData string) (*ContractDeployRsp, error)
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位PTN
-  - daoFee：本次交易费用，单位PTN
+  - amount：转账金额，单位PTN
+  - fee：本次交易费用，单位PTN
   - tplId：合约模板Id
   - param：合约部署参数，即合约init的指定参数
   - extData：合约部署扩展数据
@@ -1673,12 +1673,12 @@ type ContractDeployRsp struct {
 
 - API 说明：合约执行，实现合约的invoke功能
 - 函数定义
-  Ccinvoketx(from, to, daoAmount, daoFee, deployId string, param []string, certID string, timeout string) (*ContractDeployRsp, error)
+  Ccinvoketx(from, to, amount, fee, deployId string, param []string, certID string, timeout string) (*ContractDeployRsp, error)
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位PTN
-  - daoFee：本次交易费用，单位PTN
+  - amount：转账金额，单位PTN
+  - fee：本次交易费用，单位PTN
   - deployId：合约部署Id，即合约Id
   - param：合约执行参数，即合约invoke对应的参数
   - certID：用户证书ID
@@ -1697,12 +1697,12 @@ type ContractDeployRsp struct {
 
 - API 说明：合约执行，通过接口指定密码方式解锁账户
 - 函数定义
- CcinvoketxPass(from, to, daoAmount, daoFee, deployId string, param []string, password string, duration *uint64, certID string) (string, error)
+ CcinvoketxPass(from, to, amount, fee, deployId string, param []string, password string, duration *uint64, certID string) (string, error)
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位PTN
-  - daoFee：本次交易费用，单位PTN
+  - amount：转账金额，单位PTN
+  - fee：本次交易费用，单位PTN
   - deployId：合约部署Id，即合约Id
   - param：合约执行参数，即合约invoke对应的参数
   - password：账户密码
@@ -1716,12 +1716,12 @@ type ContractDeployRsp struct {
 
 - API 说明：完成token合约执行功能
 - 函数定义
- CcinvokeToken(from, to, toToken, daoAmount, daoFee, assetToken, amountToken, deployId string, param []string) (*ContractDeployRsp, error) 
+ CcinvokeToken(from, to, toToken, amount, fee, assetToken, amountToken, deployId string, param []string) (*ContractDeployRsp, error) 
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位PTN
-  - daoFee：本次交易费用，单位PTN
+  - amount：转账金额，单位PTN
+  - fee：本次交易费用，单位PTN
   - assetToken：token资产Id
   - amountToken：token金额
   - deployId：部署Id，即合约Id
@@ -1741,12 +1741,12 @@ type ContractDeployRsp struct {
 
 - API 说明：停止用户合约执行
 - 函数定义
- Ccstoptx(ctx context.Context, from, to, daoAmount, daoFee, contractId string) (string, error)
+ Ccstoptx(ctx context.Context, from, to, amount, fee, contractId string) (string, error)
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位PTN
-  - daoFee：本次交易费用，单位PTN
+  - amount：转账金额，单位PTN
+  - fee：本次交易费用，单位PTN
   - contractId：合约Id
 - 返回值说明
   - string：合约交易请求Id
@@ -1758,13 +1758,13 @@ type ContractDeployRsp struct {
 
 - API 说明:保证金合约执行
 - 函数定义
-  DepositContractInvoke(from, to, daoAmount, daoFee string,
+  DepositContractInvoke(from, to, amount, fee string,
 	param []string) (string, error)
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位PTN
-  - daoFee：本次交易费用，单位PTN
+  - amount：转账金额，单位PTN
+  - fee：本次交易费用，单位PTN
   - param：合约执行参数
 - 返回值说明
   - string：合约执行结果
@@ -1776,12 +1776,12 @@ type ContractDeployRsp struct {
 
 - API 说明：系统配置合约执行
 - 函数定义
-  SysConfigContractInvoke(from, to, daoAmount, daoFee string, param []string) (string, error)
+  SysConfigContractInvoke(from, to, amount, fee string, param []string) (string, error)
 - 参数说明
   - from：转账发送方地址
   - to：转账接收方地址
-  - daoAmount：转账金额，单位PTN
-  - daoFee：本次交易费用，单位PTN
+  - amount：转账金额，单位PTN
+  - fee：本次交易费用，单位PTN
   - param：合约执行参数
 - 返回值说明
   - string：合约执行结果 
