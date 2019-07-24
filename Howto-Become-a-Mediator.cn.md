@@ -53,7 +53,7 @@ $ ./gptn attach
 最后，创建mediator对象， 在console中：
 
 ```bash
-> mediator.apply({applyInfo: "某节点; www.abc.com", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx"})
+> mediator.apply({name:"某节点", url:"www.abc.com", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx"})
 ```
 
 **提示：** 以上命令的参数说明：
