@@ -95,3 +95,20 @@ $ fabric-ca-server start -b admin:pass -p 7064 -u http://admin:pass@localhost:70
 ### 查看是否添加成功
 > contract.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DRv2vsEk", ["getHolderCertIDs", "P1BGTtiE1qvbW1NpvjxW2GPnqEkjj1y2ZV"])
 ```
+
+### .吊销证书
+
+- 管理员吊销证书，需要ca关联地址的密码和吊销用户地址
+
+```shell
+### 解锁CA地址
+> personal.unlockAccount("P15dtShJp7FpdgxCqT6RwZGKdfSSdkRk7GQ","1",600000000) 
+### RevokeCert参数
+### P15dtShJp7FpdgxCqT6RwZGKdfSSdkRk7GQ  CA地址
+### 1  密码  
+### P1BGTtiE1qvbW1NpvjxW2GPnqEkjj1y2ZV  用户地址
+> wallet.revokeCert("P15dtShJp7FpdgxCqT6RwZGKdfSSdkRk7GQ","1","P1BGTtiE1qvbW1NpvjxW2GPnqEkjj1y2ZV")
+### 查看是否注销成功
+> contract.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DRv2vsEk", ["getCRL", "P15dtShJp7FpdgxCqT6RwZGKdfSSdkRk7GQ"])
+```
+
