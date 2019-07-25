@@ -96,7 +96,7 @@ $ fabric-ca-server start -b admin:pass -p 7064 -u http://admin:pass@localhost:70
 > contract.ccquery("PCGTta3M4t3yXu8uRgkKvaWd2d8DRv2vsEk", ["getHolderCertIDs", "P1BGTtiE1qvbW1NpvjxW2GPnqEkjj1y2ZV"])
 ```
 
-### .吊销证书
+### 6.吊销证书
 
 - 管理员吊销证书，需要ca关联地址的密码和吊销用户地址
 
