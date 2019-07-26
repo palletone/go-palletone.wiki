@@ -771,7 +771,11 @@ duration:解锁时长
   	Node       string `json:"node"`       // mediator节点信息，包括ip和端口等
   }
   type MediatorApplyInfo struct {
-  	ApplyInfo string `json:"applyInfo"` //  申请信息
+	Logo        string `json:"logo"` // 节点图标url
+	Name        string `json:"name"` // 节点名称
+	Location    string `json:"loc"`  // 节点所在地区
+	Url         string `json:"url"`  // 节点宣传网站
+	Description string `json:"desc"` // 节点信息描述
   }
   ```
 
