@@ -51,7 +51,7 @@ $ fabric-ca-server start -b admin:pass -p 7064 -u http://admin:pass@localhost:70
   ### 将 41 行代码 var MyCryptoLib ICrypto = &CryptoS256{} 替换成 
   ### var MyCryptoLib ICrypto = &CryptoP256{} 
   ```
-
+- 配置$GOPATH/src/github.com/palletone/digital-identity/caconfig.yaml文件
 - 编译代码 <https://github.com/palletone/go-palletone/blob/master/README.md>
 
 - 启动gptn前需要初始化根CA证书
