@@ -851,6 +851,37 @@ duration:解锁时长
 
 ---
 
+### mediator.update[*]
+
+- API 说明
+
+  更新 mediator 信息
+
+- 函数定义
+
+  ```go
+  Update(args modules.MediatorUpdateArgs) (*TxExecuteResult, error)
+  ```
+
+- 参数说明
+
+  ```go
+  type MediatorUpdateArgs struct {
+	AddStr      string  `json:"account"` // 账户地址
+	Logo        *string `json:"logo"`    // 节点图标url
+	Name        *string `json:"name"`    // 节点名称
+	Location    *string `json:"loc"`     // 节点所在地区
+	Url         *string `json:"url"`     // 节点网站
+	Description *string `json:"desc"`    // 节点信息描述
+  }
+  ```
+
+- 返回值说明
+
+  交易的执行结果，或者错误信息
+
+---
+
 ### mediator.startProduce[*]         
 
 - API 说明
