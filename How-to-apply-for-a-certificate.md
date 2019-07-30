@@ -20,13 +20,16 @@ $ cd root
 # 初始化根CA
 $ fabric-ca-server init -b admin:pass
 # 修改配置文件 fabric-ca-server-config.yaml
-# affiliations:
+...
+affiliations:
    gptn:
       - mediator1
       - mediator2
-
+...
 # 启动CA
 $ fabric-ca-server start -b admin:pass
+
+
 # 进入immediateca
 $ cd ~/cawork/immediateca
 # 初始化immediateca
