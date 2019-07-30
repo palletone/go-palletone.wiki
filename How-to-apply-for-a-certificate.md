@@ -28,15 +28,22 @@ $ fabric-ca-server init -b admin:pass
 # 启动CA
 $ fabric-ca-server start -b admin:pass
 # 进入immediateca
-$ fabric-ca-server start -b admin:pass -p 7064 -u http://admin:pass@localhost:7054
-# 如果启动失败 修改配置文件
-# affiliations:
+$ cd ~/cawork/immediateca
+# 初始化immediateca
+$ fabric-ca-server init -b admin:pass
+# 修改配置文件fabric-ca-server-config.yaml
+...
+affiliations:
    gptn:
       - mediator1
       - mediator2
-   operations:
-    # host and port for the operations server  替换端口
-    listenAddress: 127.0.0.1:9453
+ ...
+ operations:
+    # host and port for the operations server 
+    listenAddress: 127.0.0.1:9453   # 如果CA和immediateca在同一台服务器需要修改该端口
+ ...
+# 启动immediateca，  -u是CA服务器的url信息。
+$ fabric-ca-server start -b admin:pass -p 7064 -u http://admin:pass@localhost:7054
 ```
 
 ### 3.配置并启动gptn
