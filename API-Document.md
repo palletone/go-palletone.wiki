@@ -766,9 +766,9 @@ duration:解锁时长
   	*core.MediatorApplyInfo
   }
   type MediatorInfoBase struct {
-  	AddStr     string `json:"account"`    // mediator账户地址
-  	InitPubKey string `json:"initPubKey"` // mediator的初始群签名公钥
-  	Node       string `json:"node"`       // mediator节点信息，包括ip和端口等
+	AddStr     string `json:"account"`    // mediator账户地址
+	InitPubKey string `json:"initPubKey"` // mediator的群签名初始公钥
+	Node       string `json:"pNode"`      // mediator节点网络信息，包括ip和端口等
   }
   type MediatorApplyInfo struct {
 	Logo        string `json:"logo"` // 节点图标url
@@ -873,6 +873,7 @@ duration:解锁时长
 	Location    *string `json:"loc"`     // 节点所在地区
 	Url         *string `json:"url"`     // 节点网站
 	Description *string `json:"desc"`    // 节点信息描述
+	Node        *string `json:"pNode"`   // 节点网络信息，包括ip和端口等
   }
   ```
 
