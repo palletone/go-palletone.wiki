@@ -752,30 +752,27 @@ duration:解锁时长
 - 函数定义
 
   ```go
-  Apply(args MediatorCreateArgs) (*TxExecuteResult, error)
+  Apply(args modules.MediatorCreateArgs) (*TxExecuteResult, error)
   ```
 
 - 参数说明
 
   ```go
   type MediatorCreateArgs struct {
-  	*modules.MediatorCreateOperation
-  }
-  type MediatorCreateOperation struct {
-  	*core.MediatorInfoBase
-  	*core.MediatorApplyInfo
+	*core.MediatorInfoBase
+	*core.MediatorApplyInfo
   }
   type MediatorInfoBase struct {
 	AddStr     string `json:"account"`    // mediator账户地址
 	InitPubKey string `json:"initPubKey"` // mediator的群签名初始公钥
-	Node       string `json:"pNode"`      // mediator节点网络信息，包括ip和端口等
+	Node       string `json:"node"`      // mediator节点网络信息，包括ip和端口等
   }
   type MediatorApplyInfo struct {
-	Logo        string `json:"logo"` // 节点图标url
-	Name        string `json:"name"` // 节点名称
-	Location    string `json:"loc"`  // 节点所在地区
-	Url         string `json:"url"`  // 节点宣传网站
-	Description string `json:"desc"` // 节点信息描述
+	Logo        string `json:"logo"`      // 节点图标url
+	Name        string `json:"name"`      // 节点名称
+	Location    string `json:"loc"`       // 节点所在地区
+	Url         string `json:"url"`       // 节点宣传网站
+	Description string `json:"applyInfo"` // 节点详细信息描述
   }
   ```
 
@@ -867,12 +864,12 @@ duration:解锁时长
 
   ```go
   type MediatorUpdateArgs struct {
-	AddStr      string  `json:"account"` // 账户地址
+	AddStr      string  `json:"account"` // 更新的mediator地址
 	Logo        *string `json:"logo"`    // 节点图标url
 	Name        *string `json:"name"`    // 节点名称
 	Location    *string `json:"loc"`     // 节点所在地区
 	Url         *string `json:"url"`     // 节点网站
-	Description *string `json:"desc"`    // 节点信息描述
+	Description *string `json:"desc"`    // 节点详细信息描述
 	Node        *string `json:"pNode"`   // 节点网络信息，包括ip和端口等
   }
   ```
