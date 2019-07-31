@@ -53,7 +53,7 @@ $ ./gptn attach
 最后，创建mediator对象， 在console中：
 
 ```bash
-> mediator.apply({logo:"sdd.com/lj.ico", name:"某节点", loc:"beijing, china", url:"www.abc.com", desc:"xxx...", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx"})
+> mediator.apply({logo:"sdd.com/lj.ico", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx"})
 ```
 
 **提示：** 以上命令的参数说明：
@@ -64,7 +64,7 @@ $ ./gptn attach
 * name: mediator节点名称；
 * loc: mediator节点所在地区；
 * url: mediator节点宣传网站；
-* desc: mediator节点信息描述；
+* applyInfo: mediator节点详细信息描述；
 
 然后告知基金会（项目方）审批，可在console中通过如下命令查看是否批准成功(optional)：
 
