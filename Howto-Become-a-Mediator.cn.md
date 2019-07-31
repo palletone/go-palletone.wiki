@@ -53,13 +53,13 @@ $ ./gptn attach
 最后，创建mediator对象， 在console中：
 
 ```bash
-> mediator.apply({logo:"sdd.com/lj.ico", name:"某节点", loc:"beijing, china", url:"www.abc.com", desc:"xxx...", account:"P1xxxx", initPubKey:"xxxxx", pNode:"pnode://xxxxx"})
+> mediator.apply({logo:"sdd.com/lj.ico", name:"某节点", loc:"beijing, china", url:"www.abc.com", desc:"xxx...", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx"})
 ```
 
 **提示：** 以上命令的参数说明：
 * account: 准备成为mediator的账户地址；
 * initPubKey: mediator群签名所需要的初始公钥；
-* pNode: mediator的节点网络信息，用于mediator节点互连。例如："pnode://xxxxx@127.0.0.1:30303"。修改其中的ip地址为外网ip；
+* node: mediator的节点网络信息，用于mediator节点互连。例如："pnode://xxxxx@127.0.0.1:30303"。修改其中的ip地址为外网ip；
 * logo: mediator节点图标url；
 * name: mediator节点名称；
 * loc: mediator节点所在地区；
