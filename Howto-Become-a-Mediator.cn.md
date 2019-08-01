@@ -4,6 +4,8 @@
 2. 申请成为一个mediator；
 3. 缴纳成为mediator的保证金；
 
+** 注：保证本节点为全节点运行，并且数据已经同步完成。 **
+
 ### 1. 环境准备
 
 编译好 gptn [链接](https://github.com/palletone/go-palletone/wiki/Install-and-build)，并启动：
