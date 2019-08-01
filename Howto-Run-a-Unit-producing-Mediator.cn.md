@@ -4,7 +4,7 @@
 2. 修改配置文件，重启gptn；
 3. 投票成为活跃 mediator；
 
-**注：保证本节点为全节点运行。 **
+** 注：保证本节点为全节点运行，并且数据已经同步完成。 **
 
 ### 1. 成为 mediator
 
@@ -114,7 +114,7 @@ EnableGroupSigning = false
 Generated unit 6bxxdd…04xxb6 #1234 @2018-12-29 16:37:30 signed by P1xxxx
 ```
 
-**注：** 操作过程中需要解锁账户：
+** 注： ** 操作过程中需要解锁账户：
 
 ```bash
 > personal.unlockAccount("P1xxx")
