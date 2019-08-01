@@ -551,6 +551,17 @@ duration:解锁时长
 
 ---
 
+### dag.isSynced
+
+- API 说明：判断当前节点数据是否同步完成
+- 函数定义：IsSynced() bool
+- 参数说明：
+  - 无
+- 返回值说明：
+  - result: 是否同步完成
+
+---
+
 ### dag.getFastUnitIndex       
 
 - API 说明：获取dag里某条链的最新高度信息
