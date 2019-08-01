@@ -53,7 +53,7 @@ $ ./gptn attach
 最后，创建mediator对象， 在console中：
 
 ```bash
-> mediator.apply({logo:"sdd.com/lj.ico", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx"})
+> mediator.apply({logo:"www.abc.com/logo.jpg", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303"})
 ```
 
 **提示：** 以上命令的参数说明：
