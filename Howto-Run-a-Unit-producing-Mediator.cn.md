@@ -106,9 +106,9 @@ EnableGroupSigning = false
 > mediator.getInfo("P1xxx")
 ```
 
-查看 mediator 的 `lastConfirmedUnitNum` 编号是否更新；
+查看 mediator 的 `lastConfirmedUnitNum` 编号是否更新，或者 `totalMissed` 字段是否增加；
 
-也可在gptn程序的输出日志中，查看mediator的单元生产信息(optional)：
+也可在gptn程序的输出日志中，查看是否有 mediator 单元生产的信息(optional)：
 
 ```bash
 Generated unit 6bxxdd…04xxb6 #1234 @2018-12-29 16:37:30 signed by P1xxxx
