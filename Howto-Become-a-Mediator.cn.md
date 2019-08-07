@@ -44,7 +44,7 @@ $ ./gptn attach
 
 请牢记以上公私钥，以备后用，尤其是群签名私钥不要泄露给他人。
 
-* 接下来获取mediator节点的node信息，可在console通过如下命令获取：
+* 接下来获取节点的 node 网络信息，可在console通过如下命令获取：
 
 ```bash
 > admin.nodeInfo.pnode
