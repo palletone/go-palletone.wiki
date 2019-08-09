@@ -114,7 +114,7 @@ EnableGroupSigning = false
 Generated unit 6bxxdd…04xxb6 #1234 @2018-12-29 16:37:30 signed by P1xxxx
 ```
 
-** 注：** 操作过程中需要解锁账户：
+** 注：操作过程中需要解锁账户：**
 
 ```bash
 > personal.unlockAccount("P1xxx")
