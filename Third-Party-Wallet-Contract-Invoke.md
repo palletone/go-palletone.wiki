@@ -162,7 +162,7 @@ type ContractInvokeRequestPayload  struct {
 {
 "jsonrpc":"2.0",
 "method":"contract_ccinvoketxPass",
-"params":["P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","10","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["supplyToken", "lk test description","dog4","1","1000","P1CNcSt9D2XiuL33T14hA8Ux4xkBPWaFEv8"], "1", 120, ""],
+"params":["P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","P1AhinG2L56otnRAaUn68YDpwebWuSLR5hQ","10","1","PCGTta3M4t3yXu8uRgkKvaWd2d8DREThG43",["supplyToken", "zxl","1000"], "1", 120, ""],
 "id":1
 }
 ```
