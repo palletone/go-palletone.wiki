@@ -79,12 +79,12 @@ $ ./gptn attach
 
 ### 4. 交付保证金
 
-申请通过后，需要交付保证金50PTN，才能正式成为mediator；
+申请通过后，需要交付保证金50W PTN，才能正式成为mediator；
 
 可在console，通过如下命令交付保证金：
 
 ```bash
-> mediator.payDeposit("P1xxxx", 50)
+> mediator.payDeposit("P1xxxx", 500000)
 ```
 
 可在console，通过如下命令查看mediator缴纳保证金的总额(optional)：
