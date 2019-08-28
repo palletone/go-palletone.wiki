@@ -140,7 +140,7 @@ type ContractInvokeRequestPayload  struct {
 >
 > 1                                           小数最小精度(最大18)
 >
-> 1000                                     token初始总量(最小精度
+> 1000                                     token初始总量(显示精度)
 >
 > P1EDfmkRcREb2BBdbi1g96U1VCBLvFNAMPr     增发地址(增发调用的地址，为空则不能增发
 
