@@ -876,13 +876,15 @@ duration:解锁时长
 
   ```go
   type MediatorUpdateArgs struct {
-	AddStr      string  `json:"account"`   // 更新的mediator地址
-	Logo        *string `json:"logo"`      // 节点图标url
-	Name        *string `json:"name"`      // 节点名称
-	Location    *string `json:"loc"`       // 节点所在地区
-	Url         *string `json:"url"`       // 节点网站
-	Description *string `json:"applyInfo"` // 节点详细信息描述
-	Node        *string `json:"node"`      // 节点网络信息，包括ip和端口等
+	AddStr      string  `json:"account"`              // 要更新的mediator地址
+	RewardAdd   *string `json:"rewardAdd" rlp:"nil"`  // mediator奖励地址，主要用于接收产块奖励
+	InitPubKey  *string `json:"initPubKey" rlp:"nil"` // mediator的群签名初始公钥
+	Node        *string `json:"node" rlp:"nil"`       // 节点网络信息，包括ip和端口等
+	Logo        *string `json:"logo" rlp:"nil"`       // 节点图标url
+	Name        *string `json:"name" rlp:"nil"`       // 节点名称
+	Location    *string `json:"loc" rlp:"nil"`        // 节点所在地区
+	Url         *string `json:"url" rlp:"nil"`        // 节点宣传网站
+	Description *string `json:"applyInfo" rlp:"nil"`  // 节点详细信息描述
   }
   ```
 
