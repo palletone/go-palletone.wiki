@@ -23,7 +23,7 @@
 ```bash
 [[MediatorPlugin.Mediators]]
 Address = "P1xxxx" # mediator账户地址
-Password = "password" # mediator账户密码，程序启动后，建议将其改为空串
+Password = "password" # mediator账户密码，程序启动后，建议将其改为空串，或者启动前设为空串，程序启动后，在console中解锁签名账户
 InitPrivKey = "3u5iudJqaz4dSaKNiANT8U44fheksubQvaQ8BzhWTke4" # mediator群签名初始私钥
 InitPubKey = "ageMx8CsPfRdU8LoSnh6DTaQ123tfYJ73VB3UQWZbyG3SGbQTeCrbBWxjd3y9cW9SnF15xNDdDmheftoE9D2iM2yBFr43m84AeQzCbiyN45JGGveUprHEUBWbLGFK1sVf8w3mGKktJgwboatjScPdqBGqGpHg9RjZkPE7GT87j9Zge6"  # mediator群签名初始公钥
 ```
