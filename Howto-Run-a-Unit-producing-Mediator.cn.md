@@ -46,7 +46,7 @@ EnableGroupSigning = false
 #### 3.1 需要质押相应的PTN，用作投票数量统计，可通过如下命令质押ptn：
 
 ```bash
-> contract.depositContractInvoke("P1xxxx","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM", 123456, 0.0000001,["PledgeDeposit"])
+> contract.depositContractInvoke("P1xxxx","PCGTta3M4t3yXu8uRgkKvaWd2d8DR32W9vM", 123456, 0.002,["PledgeDeposit"])
 ```
 
 **提示：** 以上命令的参数说明：
