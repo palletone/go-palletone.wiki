@@ -61,8 +61,8 @@ $ ./gptn attach
 ```
 
 **提示：** 以上命令的参数说明：
-* account: 准备成为mediator的账户地址；
-* rewardAdd：mediator的奖励地址；
+* account: 准备成为mediator的账户地址，用于产块签名；
+* rewardAdd：mediator的接收奖励地址，建议使用钱包地址，保证资产安全；
 * initPubKey: mediator群签名所需要的初始公钥；
 * node: mediator的节点网络信息，用于mediator节点互连。例如："pnode://xxxxx@x.x.x.x:30303"。修改其中的ip地址为外网ip；
 * logo: mediator节点图标url；
