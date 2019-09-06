@@ -71,7 +71,7 @@ $ ./gptn attach
 * url: mediator节点宣传网站；
 * applyInfo: mediator节点详细信息描述；
 
-然后告知基金会（项目方）审批，可在console中通过如下命令查看是否批准成功(optional)：
+**然后告知基金会（项目方）审批**，可在console中通过如下命令查看是否批准成功(optional)：
 
 ```bash
 > mediator.isApproved("P1xxxx")
