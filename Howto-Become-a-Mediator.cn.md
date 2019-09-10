@@ -36,7 +36,11 @@ $ ./gptn attach
 
 请牢记自己账户的密码，并保存好keystore。
 
-* 关于如何获取ptn代币，请咨询项目方；
+* 关于如何获取ptn代币，请咨询项目方；获取ptn代币后，请查询账户余额是否足够：
+
+```bash
+> wallet.getBalance("P1xxx")
+```
 
 ### 3. 申请成为mediator
 
