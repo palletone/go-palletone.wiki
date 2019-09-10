@@ -43,7 +43,7 @@ EnableGroupSigning = false
 
 ### 3. 投票为活跃mediator
 
-**注意：本步骤为console命令行的处理流程，更多的质押投票操作请在palletone钱包中进行**
+**注意：本步骤为console命令行的处理流程，更多的质押投票操作请在palletone钱包中进行。**
 
 #### 3.1 需要质押相应的PTN，用作投票数量统计，可通过如下命令质押ptn：
 
