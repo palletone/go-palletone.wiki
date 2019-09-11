@@ -7,6 +7,12 @@
 **注：确保本节点为全节点运行，并且数据已经同步完成**。可在console中通过一下命令查看数据是否同步完成：
 
 ```bash
+> dag.headUnitNum
+```
+
+或者查询本地节点高度，和[主网](https://palletone.info/index)高度进行对比：
+
+```bash
 > dag.isSynced()
 ```
 
@@ -121,7 +127,7 @@ $ ./gptn attach
 > mediator.listAll()
 ```
 
-**注：操作过程中需要解锁账户：**
+**注：操作过程中需要[解锁](https://github.com/palletone/go-palletone/wiki/API-Document#personalunlockaccount)账户：**
 
 ```bash
 > personal.unlockAccount("P1xxx")
