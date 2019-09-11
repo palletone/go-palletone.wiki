@@ -39,7 +39,7 @@ RequiredParticipation = 0
 EnableGroupSigning = false
 ```
 
-**保存以上配置，然后重启gptn程序；重启程序后，需重新启动console，连接gptn程序**
+**保存以上配置，然后重启gptn程序；**
 
 ### 3. 投票为活跃mediator
 
