@@ -4,8 +4,6 @@
 2. 修改配置文件，重启gptn；
 3. 投票成为活跃 mediator；
 
-**注：保证本节点为全节点运行，并且数据已经同步完成。**
-
 ### 1. 成为 mediator
 
 关于如何成为 Mediator，请参考 [链接](https://github.com/palletone/go-palletone/wiki/Howto-become-a-mediator.cn)
