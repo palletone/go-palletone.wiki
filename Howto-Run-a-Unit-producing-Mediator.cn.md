@@ -23,7 +23,7 @@
 ```bash
 [[MediatorPlugin.Mediators]]
 Address = "P1xxxx" # mediator账户地址
-Password = "password" # mediator账户密码，建议程序启动后，将其改为空串，或者启动前设为空串，程序启动后，在console中永久解锁签名账户
+Password = "password" # mediator账户密码，建议程序启动后，将其改为空串，或者启动前设为空串，程序启动后，在console中[永久解锁](https://github.com/palletone/go-palletone/wiki/API-Document#personalunlockaccount)签名账户
 InitPrivKey = "3u5iudJqaz4dSaKNiANT8U44fheksubQvaQ8BzhWTke4" # mediator群签名初始私钥
 InitPubKey = "ageMx8CsPfRdU8LoSnh6DTaQ123tfYJ73VB3UQWZbyG3SGbQTeCrbBWxjd3y9cW9SnF15xNDdDmheftoE9D2iM2yBFr43m84AeQzCbiyN45JGGveUprHEUBWbLGFK1sVf8w3mGKktJgwboatjScPdqBGqGpHg9RjZkPE7GT87j9Zge6"  # mediator群签名初始公钥
 ```
@@ -43,7 +43,11 @@ EnableGroupSigning = false
 
 ### 3. 投票为活跃mediator
 
-**注意：本步骤为console命令行中的质押投票操作流程，更多的质押投票操作请在PalletOne钱包中进行。**
+**注意：本步骤为console命令行中的质押投票操作流程，更多的质押投票操作请在PalletOne钱包中进行。**可在console中通过如下命令将ptn代币[转账](https://github.com/palletone/go-palletone/wiki/API-Document#wallettransferptn)到钱包账户：
+
+```bash
+> wallet.transferPTN("P1xxx", "P1xxx", 1234, 0.002)
+```
 
 #### 3.1 需要质押相应的PTN，用作投票数量统计，可通过如下命令质押ptn：
 
@@ -108,16 +112,10 @@ EnableGroupSigning = false
 > mediator.getInfo("P1xxx")
 ```
 
-查看 mediator 的 `lastConfirmedUnitNum` 编号是否更新，或者 `totalMissed` 字段是否停止增加；
+查看 mediator 的 `lastConfirmedUnitNum` 编号是否更新，并且 `totalMissed` 字段是否停止增加；
 
 也可在gptn程序的输出日志中，查看是否有 mediator 单元生产的信息(optional)：
 
 ```bash
 Generated unit 6bxxdd…04xxb6 #1234 @2018-12-29 16:37:30 signed by P1xxxx
-```
-
-**注：操作过程中需要解锁账户：**
-
-```bash
-> personal.unlockAccount("P1xxx")
 ```
