@@ -7,13 +7,13 @@
 **注：确保本节点为全节点运行，并且数据已经同步完成**。可在console中通过一下命令查看数据是否同步完成：
 
 ```bash
-> dag.headUnitNum
+> dag.isSynced()
 ```
 
 或者查询本地节点高度，和[主网](https://palletone.info/index)高度进行对比：
 
 ```bash
-> dag.isSynced()
+> dag.headUnitNum
 ```
 
 ### 1. 环境准备
