@@ -43,7 +43,7 @@ EnableGroupSigning = false
 
 ### 3. 投票为活跃mediator
 
-**注意：本步骤为console命令行中的质押投票操作流程，更多的质押投票操作请在PalletOne钱包中进行。**可在console中通过如下命令将ptn代币[转账](https://github.com/palletone/go-palletone/wiki/API-Document#wallettransferptn)到钱包账户：
+**注意：本步骤为console命令行中的质押投票操作流程，更多的质押投票操作请在PalletOne钱包中进行。** 可在console中通过如下命令将ptn代币[转账](https://github.com/palletone/go-palletone/wiki/API-Document#wallettransferptn)到钱包账户：
 
 ```bash
 > wallet.transferPTN("P1xxx", "P1xxx", 1234, 0.002)
