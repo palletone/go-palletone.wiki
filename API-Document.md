@@ -268,7 +268,7 @@ func (s *PrivateAccountAPI) UnlockAccount(addrStr string, password string, durat
 - 参数说明
 addrStr:PTN地址
 password:解锁密码
-duration:解锁时长
+duration:解锁时长,值为0时，永久解锁
 - 返回值说明
 解锁结果，成功或失败
 
