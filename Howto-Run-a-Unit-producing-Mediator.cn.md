@@ -16,7 +16,7 @@
 
 ### 2. 生产单元
 
-编辑 `gptn` 程序对应的 `ptn-config.toml` 文件，找到 `MediatorPlugin.Mediators` ， 在后面追加或者修改如下配置：
+编辑 `gptn` 程序对应的 `ptn-config.toml` 文件，找到 `MediatorPlugin.Mediators` ，修改或者在后面追加如下配置：
 
 ```bash
 [[MediatorPlugin.Mediators]]
