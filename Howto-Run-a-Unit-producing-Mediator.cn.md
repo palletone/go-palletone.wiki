@@ -43,7 +43,7 @@ RequiredParticipation = 0
 EnableGroupSigning = false
 ```
 
-**保存以上配置，然后重启gptn程序；**
+**保存以上配置，然后重启gptn程序；并在安全的地方将配置文件做个备份**
 
 ### 3. 投票为活跃mediator
 
