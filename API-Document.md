@@ -1177,7 +1177,7 @@ duration:解锁时长,值为0时，永久解锁
 - 函数定义
 
   ```go
-  GetVoted(addStr string) ([]string, error)
+  GetVoted(addStr string) []string
   ```
 
 - 参数说明
@@ -1235,6 +1235,28 @@ duration:解锁时长,值为0时，永久解锁
 - 返回值说明
 
   每个mediator以及对应的得票数量
+
+---
+
+### mediator.listVotingFor
+
+- API 说明
+
+  获取指定mediator的被投票情况
+
+- 函数定义
+
+  ```go
+  ListVotingFor(addStr string) (map[string]uint64, error)
+  ```
+
+- 参数说明
+
+  addStr string // mediator地址
+
+- 返回值说明
+
+  给该mediator投票的每个账户地址以及投票数
 
 ---
 
