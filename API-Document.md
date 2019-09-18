@@ -40,6 +40,35 @@ PalletOne RPC接口分为Public和Private两种，Public可以通过互联网远
 
 ---
 
+### ptn.getPledge
+
+- API 说明
+
+  获取指定账户的质押情况
+
+- 函数定义
+
+  ```go
+  GetPledge(addStr string) (*modules.PledgeStatusJson, error)
+  ```
+
+- 参数说明
+
+  addStr string // 账户地址
+
+- 返回值说明
+
+  ```go
+  type PledgeStatusJson struct {
+	NewDepositAmount    decimal.Decimal `json:"newDepositAmount"`
+	PledgeAmount        decimal.Decimal `json:"pledgeAmount"`
+	WithdrawApplyAmount string          `json:"withdrawApplyAmount"`
+	OtherAmount         decimal.Decimal `json:"otherAmount"`
+  }
+  ```
+
+---
+
 ### ptn.getProofTxInfoByHash
 
 - API 说明：在全节点上通过交易hash获取交易路径、默克尔根等验证数据
