@@ -67,7 +67,7 @@ EnableGroupSigning = false
 可通过如下命令，查询账户质押的ptn数量(optional)：
 
 ```bash
-> contract.depositContractQuery(["QueryPledgeStatusByAddr","P1xxxx"])
+> ptn.getPledge("P1xxxx")
 ```
 
 #### 3.2 在console中，可通过如下命令设置自己投票的mediator（若干个，可以自己给自己投票）, **也可以拉票，让其他节点给本节点投票** ：
