@@ -1140,7 +1140,7 @@ duration:解锁时长,值为0时，永久解锁
 - 函数定义
 
   ```go
-  GetDeposit(addStr string) (*deposit.MediatorDeposit, error)
+  GetDeposit(addStr string) (*modules.MediatorDepositJson, error)
   ```
 
 - 参数说明
@@ -1152,17 +1152,21 @@ duration:解锁时长,值为0时，永久解锁
 - 返回值说明
 
   ```go
-  type MediatorDeposit struct {
-  	ApplyEnterTime string `json:"apply_enter_time"` // 申请加入时间
-  	ApplyQuitTime  string `json:"apply_quit_time"`  // 申请退出时间
-  	Status         string `json:"status"`           // 申请状态  申请、同意、退出
-  	AgreeTime      string `json:"agree_time"`       // 基金会同意申请时间'
-  	DepositBalance
+  type MediatorDepositJson struct {
+	MediatorDepositExtra
+	DepositBalanceJson
   }
-  type DepositBalance struct {
-  	Balance   uint64 `json:"balance"`    // 保证金余额
-  	EnterTime string `json:"enter_time"` // 交保证金的时间
-  	Role      string `json:"role"`       // 角色，包括mediator、jury和developer
+  type MediatorDepositExtra struct {
+	ApplyEnterTime string `json:"apply_enter_time"` // 申请加入时间
+	ApplyQuitTime  string `json:"apply_quit_time"`  // 申请退出时间
+	Status         string `json:"status"`           // 申请状态  申请、同意、退出
+	AgreeTime      string `json:"agree_time"`       // 基金会同意申请时间'
+  }
+  type DepositBalanceJson struct {
+	Balance   decimal.Decimal `json:"balance"`
+	EnterTime string          `json:"enter_time"`
+	Role      string          `json:"role"`
+	PublicKey string          `json:"public_key"`
   }
   ```
 
