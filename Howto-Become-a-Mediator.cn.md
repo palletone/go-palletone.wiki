@@ -50,9 +50,15 @@ $ ./gptn attach
 
 ### 3. 申请成为mediator
 
+* 获取mediator账户地址对应的公钥，在console中：
+
+```bash
+> personal.getPublicKey("P1xxx")
+```
+
 * 准备一个新的地址（公私钥）作为mediator的奖励地址，最好使用Palletone钱包的地址。
 
-* 准备好mediator群签名所需要的初始公私钥， 在console中：
+* 准备好mediator群签名所需要的初始公私钥，在console中：
 
 ```bash
 > mediator.dumpInitDKS()
@@ -71,7 +77,7 @@ $ ./gptn attach
 最后，创建mediator对象， 在console中：
 
 ```bash
-> mediator.apply({logo:"www.abc.com/logo.jpg", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", rewardAdd:"P1xxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303"})
+> mediator.apply({logo:"www.abc.com/logo.jpg", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", rewardAdd:"P1xxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303", public_key:"xxxx"})
 ```
 
 **提示：** 以上命令的参数说明：
@@ -84,6 +90,7 @@ $ ./gptn attach
 * loc: mediator节点所在地区；
 * url: mediator节点宣传网站；
 * applyInfo: mediator节点详细信息描述；
+* public_key: mediator账户地址对应的公钥
 
 **然后告知基金会（项目方）审批**，可在console中通过如下命令查看是否批准成功(optional)：
 
