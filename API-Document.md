@@ -801,6 +801,7 @@ duration:解锁时长,值为0时，永久解锁
   type MediatorCreateArgs struct {
 	*core.MediatorInfoBase
 	*core.MediatorApplyInfo
+	JurorDepositExtraJson
   }
   type MediatorInfoBase struct {
 	AddStr     string `json:"account"`    // mediator账户地址，主要用于产块签名
@@ -814,6 +815,9 @@ duration:解锁时长,值为0时，永久解锁
 	Location    string `json:"loc"`       // 节点所在地区
 	Url         string `json:"url"`       // 节点宣传网站
 	Description string `json:"applyInfo"` // 节点详细信息描述
+  }
+  type JurorDepositExtraJson struct {
+	PublicKey string `json:"public_key"`
   }
   ```
 
