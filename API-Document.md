@@ -817,7 +817,7 @@ duration:解锁时长,值为0时，永久解锁
 	Description string `json:"applyInfo"` // 节点详细信息描述
   }
   type JurorDepositExtraJson struct {
-	PublicKey string `json:"public_key"`
+	PublicKey string `json:"public_key"` //账户地址对应的公钥
   }
   ```
 
