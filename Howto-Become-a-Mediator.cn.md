@@ -81,16 +81,16 @@ $ ./gptn attach
 ```
 
 **提示：** 以上命令的参数说明：
-* account: 准备成为mediator的账户地址，用于产块签名；
-* rewardAdd：mediator的接收奖励地址，建议使用钱包地址，保证资产安全；
-* initPubKey: mediator群签名所需要的初始公钥；
-* node: mediator的节点网络信息，用于mediator节点互连。例如："pnode://xxxxx@x.x.x.x:30303"。修改其中的ip地址为外网ip；
-* logo: mediator节点图标url；
-* name: mediator节点名称；
-* loc: mediator节点所在地区；
-* url: mediator节点宣传网站；
-* applyInfo: mediator节点详细信息描述；
-* public_key: mediator账户地址对应的公钥
+* account: 准备成为mediator的账户地址，用于产块签名；(required)
+* rewardAdd：mediator的接收奖励地址，建议使用钱包地址，保证资产安全；(optional)
+* initPubKey: mediator群签名所需要的初始公钥；(required)
+* node: mediator的节点网络信息，用于mediator节点互连。例如："pnode://xxxxx@x.x.x.x:30303"。修改其中的ip地址为外网ip；(required)
+* logo: mediator节点图标url；(optional)
+* name: mediator节点名称；(optional)
+* loc: mediator节点所在地区；(optional)
+* url: mediator节点宣传网站；(optional)
+* applyInfo: mediator节点详细信息描述；(optional)
+* public_key: mediator账户地址对应的公钥。(required)
 
 **然后告知基金会（项目方）审批**，可在console中通过如下命令查看是否批准成功(optional)：
 
