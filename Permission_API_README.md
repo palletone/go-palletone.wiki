@@ -1,3 +1,4 @@
+# Permission_API_README
 
 - Permission_api是基于fabric-ca，提供证书的分发和验证；使用casbin，提供权限规则的验证，为用户搭建一套完整的数字身份体系
 - 如果已搭建好fabric-ca请忽略1、2两步
@@ -61,7 +62,6 @@ $ fabric-ca-server start -b admin:pass -p 7064 -u http://admin:pass@localhost:70
 
 ### 4.添加中间证书
 
-- ptn-genesis.json中获取根CA地址 rootCAHolder eg: P1AqKPs9eEzDoPwSjsop6EsoAt2X2NcP3NA
 - gptn attach 进入console
 
 ```shell
@@ -94,17 +94,17 @@ $ fabric-ca-server start -b admin:pass -p 7064 -u http://admin:pass@localhost:70
 - 目前默认无任何权限操作
 - 只有用户注册证书后，才会进行权限控制
 - 当交易权限为空时，将不受权限控制
-- 交易权限
+- 添加交易权限
 
 ```shell
-> permission.addTxPerm("P1Ebjxz3ysLHuNzk9chPXs2csdjfftB3byX","1","m = r.sub.Address == \"P1Ebjxz3ysLHuNzk9chPXs2csdjfftB3byX\"")
+> permission.addTxPerm("P1Ebjxz3ysLHuNzk9chPXs2csdjfftB3byX","1","m = r.sub.Affiliation == \"gptn.mediator1\"")
 ```
 
 > 参数 ：地址  密码   权限规则
 >
-> 判断规则: `m = r.sub.Credit >  60"`
+> 判断规则: `m = r.sub.Affiliation == \"gptn.mediator1\""`
 >
-> 规则介绍：当前只允许信用分数高于60  可进行交易
+> 规则介绍：当前只允许在gptn-mediator1 组织内 的用户可进行交易
 >
 > - 当规则为空，不受权限控制
 
