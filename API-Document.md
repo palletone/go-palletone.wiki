@@ -69,6 +69,28 @@ PalletOne RPC接口分为Public和Private两种，Public可以通过互联网远
 
 ---
 
+### ptn.getAddressWithPublicKey
+
+- API 说明
+
+  获取指定公钥对应的地址
+
+- 函数定义
+
+  ```go
+  GetAddressWithPublicKey(pubkey string) (addStr string, err error)
+  ```
+
+- 参数说明
+
+  pubkey string // 公钥字符串，不以0x开头的长度为66的十六进制字符串；
+
+- 返回值说明
+
+  对应的地址，或者错误信息；
+
+---
+
 ### ptn.getProofTxInfoByHash
 
 - API 说明：在全节点上通过交易hash获取交易路径、默克尔根等验证数据
