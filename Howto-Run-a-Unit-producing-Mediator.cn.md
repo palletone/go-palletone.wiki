@@ -41,6 +41,8 @@ EnableStaleProduction = false
 EnableConsecutiveProduction = false
 RequiredParticipation = 33
 EnableGroupSigning = true
+
+ContractAddress = "内网IP:12345"
 ```
 
 **保存以上配置，然后重启gptn程序；并在安全的地方将配置文件做个备份**
