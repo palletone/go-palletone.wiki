@@ -17,24 +17,28 @@ $ sudo apt-get install tcl tk expect
 ### 3.Create private chain
 
 ```bash
-$ mv $GOPATH/src/github.com/palletone/go-palletone/cmd/deployment ~/.
-
-$ cd ~/deployment
+$ cd $GOPATH/src/github.com/palletone/go-palletone/cmd/deployment ~/.
 
 $ ./deploy.sh
 ```
 
 **Note:** Prompt input the numbers of mediator nodes you want. The numbers of nodes must odd number.
 
+### 4.launch private chain
+
+```bash
+$ ./start.sh
+```
+
+**Note:** Prompt input the numbers of mediator nodes you want to launch. This number is greater than or equal to the number of mediators.
+
 ```bash
 $ cd node1
-
-$ ./gptn
+$ ./gptn attach
 ```
 
-**Note:** In order to start the gptn chain. The first mediator node `EnableStaleProduction=true` in _ptn-config.toml_
+in the console, start to produce unit:
 
 ```bash
-$ ./gptn attach palletone/gptn.ipc
+> mediator.startProduce()
 ```
-
