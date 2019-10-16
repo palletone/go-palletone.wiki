@@ -17,7 +17,7 @@ $ sudo apt-get install tcl tk expect
 ### 3.Create private chain
 
 ```bash
-$ cd $GOPATH/src/github.com/palletone/go-palletone/cmd/deployment ~/.
+$ cd $GOPATH/src/github.com/palletone/go-palletone/cmd/deployment
 
 $ ./deploy.sh
 ```
@@ -34,6 +34,7 @@ $ ./start.sh
 
 ```bash
 $ cd node1
+
 $ ./gptn attach
 ```
 
