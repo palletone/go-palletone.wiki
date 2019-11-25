@@ -77,12 +77,12 @@ $ ./gptn attach
 最后，创建mediator对象， 在console中：
 
 ```bash
-> mediator.apply({logo:"www.abc.com/logo.jpg", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", rewardAdd:"P1xxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303", public_key:"xxxx"})
+> mediator.apply({logo:"www.abc.com/logo.jpg", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", rewardAdd:"P1xxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303", public_key:"xxxx", reward_address:"P1xxx"})
 ```
 
 **提示：** 以上命令的参数说明：
 * account: 准备成为mediator的账户地址，用于产块签名；(required)
-* rewardAdd：mediator的接收奖励地址，建议使用钱包地址，保证资产安全；(optional)
+* rewardAdd：mediator的奖励接收地址，建议使用钱包地址，保证资产安全；(optional)
 * initPubKey: mediator群签名所需要的初始公钥；(required)
 * node: mediator的节点网络信息，用于mediator节点互连。例如："pnode://xxxxx@x.x.x.x:30303"。修改其中的ip地址为外网ip；(required)
 * logo: mediator节点图标url；(optional)
@@ -90,7 +90,8 @@ $ ./gptn attach
 * loc: mediator节点所在地区；(optional)
 * url: mediator节点宣传网站；(optional)
 * applyInfo: mediator节点详细信息描述；(optional)
-* public_key: mediator账户地址对应的公钥。(required)
+* public_key: mediator账户地址对应的公钥, mediator同时作为juror所需要的参数。(required)
+* reward_address：mediator同时作为juror的奖励接收地址，建议使用钱包地址，保证资产安全，可以使用mediator的奖励地址；(optional)
 
 **然后告知基金会（项目方）审批**，可在console中通过如下命令查看是否批准成功(optional)：
 
