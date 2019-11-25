@@ -856,6 +856,12 @@ duration:解锁时长,值为0时，永久解锁
   }
   ```
 
+- console命令行举例
+
+  ```bash
+  > mediator.apply({logo:"www.abc.com/logo.jpg", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", rewardAdd:"P1xxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303", public_key:"xxxx", reward_address:"P1xxx"})
+  ```
+
 ---
 
 ### mediator.getInfo              
@@ -946,6 +952,12 @@ duration:解锁时长,值为0时，永久解锁
 - 返回值说明
 
   交易的执行结果，或者错误信息
+
+- console命令行举例
+
+  ```bash
+  > mediator.update({account:"P1xxxx", rewardAdd:"P1xxx"})
+  ```
 
 ---
 
