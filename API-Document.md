@@ -814,7 +814,7 @@ duration:解锁时长,值为0时，永久解锁
 - 函数定义
 
   ```go
-  Apply(args modules.MediatorCreateArgs) (*TxExecuteResult, error)
+  Apply(args modules.MediatorCreateArgs, fee decimal.Decimal) (*TxExecuteResult, error)
   ```
 
 - 参数说明
@@ -859,7 +859,7 @@ duration:解锁时长,值为0时，永久解锁
 - console命令行举例
 
   ```bash
-  > mediator.apply({logo:"www.abc.com/logo.jpg", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", rewardAdd:"P1xxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303", public_key:"xxxx", reward_address:"P1xxx"})
+  > mediator.apply({account:"P1xxxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303", public_key:"xxxx"}, 0.002)
   ```
 
 ---
