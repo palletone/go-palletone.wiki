@@ -77,7 +77,7 @@ $ ./gptn attach
 最后，创建mediator对象， 在console中：
 
 ```bash
-> mediator.apply({logo:"www.abc.com/logo.jpg", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", rewardAdd:"P1xxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303", public_key:"xxxx", reward_address:"P1xxx"})
+> mediator.apply({logo:"www.abc.com/logo.jpg", name:"某节点", loc:"beijing, china", url:"www.abc.com", applyInfo:"xxx...", account:"P1xxxx", rewardAdd:"P1xxx", initPubKey:"xxxxx", node:"pnode://xxxxx@x.x.x.x:30303", public_key:"xxxx", reward_address:"P1xxx"}, 0.002)
 ```
 
 **提示：** 以上命令的参数说明：
@@ -92,6 +92,7 @@ $ ./gptn attach
 * applyInfo: mediator节点详细信息描述；(optional)
 * public_key: mediator账户地址对应的公钥, mediator同时作为juror所需要的参数。(required)
 * reward_address：mediator同时作为juror的奖励接收地址，建议使用钱包地址，保证资产安全，可以使用mediator的奖励地址；(optional)
+* 最后一个独立的参数是，本次操作的手续费，可调整至最佳
 
 **然后告知基金会（项目方）审批**，可在console中通过如下命令查看是否批准成功(optional)：
 
