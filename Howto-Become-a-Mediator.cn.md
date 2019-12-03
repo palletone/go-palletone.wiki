@@ -66,13 +66,13 @@ $ ./gptn attach
 
 请牢记以上公私钥，以备后用，尤其是群签名私钥不要泄露给他人，最好在安全的地方做个**备份**。
 
-* 接下来获取节点的 node 网络信息，可在console通过如下命令获取：
+* 接下来获取节点的 node id 信息，可在console通过如下命令获取：
 
 ```bash
 > admin.nodeInfo.pnode
 ```
 
-得到 node 信息，如： "pnode://xxxxx@[::]:30303"
+得到 node id 信息，如： "pnode://xxxxx@[::]:30303"
 
 最后，创建mediator对象， 在console中：
 
@@ -84,7 +84,7 @@ $ ./gptn attach
 * account: 准备成为mediator的账户地址，用于产块签名；(required)
 * rewardAdd：mediator的奖励接收地址，建议使用钱包地址，保证资产安全；(optional)
 * initPubKey: mediator群签名所需要的初始公钥；(required)
-* node: mediator的节点网络信息，用于mediator节点互连。例如："pnode://xxxxx@x.x.x.x:30303"。修改其中的ip地址为外网ip；(required)
+* node: mediator的节点网络信息，用于mediator节点互连。例如："pnode://xxxxx@x.x.x.x:30303"。修改其中的ip地址为外网ip，端口为外网端口，并确保开启该端口；(required)
 * logo: mediator节点图标url；(optional)
 * name: mediator节点名称；(optional)
 * loc: mediator节点所在地区；(optional)
