@@ -21,7 +21,7 @@
 要成为PalletOne主网的Mediator记账节点，至少需要以下的软硬件配置要求：
 * 2核CPU
 * 8GB内存
-* 2000G硬盘
+* 200G硬盘
 * 5M带宽
 * Ubuntu 16.04或者CentOS 7.2以上
 
