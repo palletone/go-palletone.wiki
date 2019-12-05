@@ -18,10 +18,16 @@
 
 ### 1. 环境准备
 
-编译好 gptn [链接](https://github.com/palletone/go-palletone/wiki/Install-and-build)，并启动：
+要成为PalletOne主网的Mediator记账节点，至少需要以下的软硬件配置要求：
+* 2核CPU
+* 8GB内存
+* 2000G硬盘
+* 5M带宽
+* Ubuntu 16.04或者CentOS 7.2以上
 
+下载最新版的gptn程序[链接](https://github.com/palletone/go-palletone/releases)，并解压
 ```bash
-$ cd ptn-work
+$ cd mainnet
 
 $ ./gptn
 ```
