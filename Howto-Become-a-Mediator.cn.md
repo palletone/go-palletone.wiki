@@ -25,6 +25,13 @@
 * 5M带宽
 * Ubuntu 16.04或者CentOS 7.2以上
 
+#### 安装Docker
+参考[阿里云Docker安装文档](https://yq.aliyun.com/articles/110806?spm=5176.8351553.0.0.7fe81991V0ZYPV) 安装docker，并在安装完成后将当前用户加入到docker组。
+重新登录，运行：
+>docker ps
+
+如果没有抛出任何异常，则说明docker安装成功。
+
 下载最新版的gptn程序[链接](https://github.com/palletone/go-palletone/releases)，并解压
 ```bash
 $ cd mainnet
