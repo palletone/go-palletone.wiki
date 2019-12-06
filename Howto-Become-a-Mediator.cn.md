@@ -31,12 +31,12 @@
 >docker ps
 
 如果没有抛出任何异常，则说明docker安装成功。
-
+#### 安装PalletOne程序gptn
 下载最新版的gptn程序[链接](https://github.com/palletone/go-palletone/releases)，并解压
 ```bash
 $ cd mainnet
 
-$ ./gptn
+$ nohup ./gptn &
 ```
 
 连接上 console 命令行钱包：
