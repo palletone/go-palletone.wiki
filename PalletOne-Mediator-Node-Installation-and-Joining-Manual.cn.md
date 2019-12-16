@@ -7,19 +7,19 @@
 ### 1. 硬件配置要求
 PalletOne基金会推荐 Mediator 超级节点的配置如下：
 
-CPU： 4vCPU
-内存：16GB
-硬盘：500GB
-网络带宽：10M
-操作系统：Linux x64系统，推荐用Ubuntu16.04或者CentOS7.2，及以上
+- CPU： 4vCPU
+- 内存：16GB
+- 硬盘：500GB
+- 网络带宽：10M
+- 操作系统：Linux x64系统，推荐用Ubuntu16.04或者CentOS7.2，及以上
 云主机、虚拟服务器或者物理服务器皆可。
 
 **注：** 前期由于链上Dapp少，可降低配置，至少需要以下的硬件配置要求：
 
-CPU： 2vCPU
-内存：8GB
-硬盘：200GB
-网络带宽：5M
+- CPU： 2vCPU
+- 内存：8GB
+- 硬盘：200GB
+- 网络带宽：5M
 
 云主机推荐
 阿里云：https://www.aliyun.com/product/ecs
@@ -177,7 +177,13 @@ service ntp start
 
     此时已加入palletone网络，并且正在同步历史数据；
 
-3. 获取PTN主网代币
+3. 创建帐户及获取PTN代币
+可运行如下子命令创建账户：
+
+```bash
+& ./gptn account new
+```
+
 可通过他人转移，或者交易所交易获得，目前PTN支持的交易所，可在如下网站上查询：
 https://www.feixiaohao.com/currencies/palletone/
 
