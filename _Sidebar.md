@@ -12,6 +12,7 @@ Getting started
 * [Backing up your account and data](https://github.com/palletone/go-palletone/wiki/Backing-up-your-account-and-data)
 * [Restoring your account](https://github.com/palletone/go-palletone/wiki/Restoring-your-account)
 * [Deposit contract](https://github.com/palletone/go-palletone/wiki/Deposit-contract)
+* [Mediator Node Installation and Joining](https://github.com/palletone/go-palletone/wiki/PalletOne-Mediator-Node-Installation-and-Joining-Manual.cn)
 * [Howto Become a Mediator](https://github.com/palletone/go-palletone/wiki/Howto-Become-a-Mediator.cn)
 * [Howto Run a Unit-producing Mediator](https://github.com/palletone/go-palletone/wiki/Howto-Run-a-Unit-producing-Mediator.cn)
 
