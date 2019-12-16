@@ -14,7 +14,7 @@ CPU： 4vCPU
 操作系统：Linux x64系统，推荐用Ubuntu16.04或者CentOS7.2，及以上
 云主机、虚拟服务器或者物理服务器皆可。
 
-**注：** 前期由于应用少，可降低配置，至少需要以下的硬件配置要求：
+**注：** 前期由于链上Dapp少，可降低配置，至少需要以下的硬件配置要求：
 
 CPU： 2vCPU
 内存：8GB
@@ -182,7 +182,7 @@ service ntp start
 https://www.feixiaohao.com/currencies/palletone/
 
 5. 成为 Mediator
-关于如何成为活跃mediator，请参考： https://github.com/palletone/go-palletone/wiki/Howto-Become-a-Mediator.cn
+关于如何成为mediator，请参考： https://github.com/palletone/go-palletone/wiki/Howto-Become-a-Mediator.cn
 
 6. Mediator 生产单元
-关于如何让一个活跃 Mediator 生产单元，请参考：https://github.com/palletone/go-palletone/wiki/Howto-Run-a-Unit-producing-Mediator.cn
+关于如何让一个 Mediator 生产单元，请参考：https://github.com/palletone/go-palletone/wiki/Howto-Run-a-Unit-producing-Mediator.cn
