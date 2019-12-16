@@ -25,8 +25,3 @@ Developer Tools
 
 FAQ
 * [Frequently asked questions](https://github.com/palletone/go-palletone/wiki/Frequently-Asked-Questions)
-
-
-
-
-
