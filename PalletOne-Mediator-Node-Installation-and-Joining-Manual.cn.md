@@ -22,9 +22,10 @@ PalletOne基金会推荐 Mediator 超级节点的配置如下：
 - 网络带宽：5M
 
 云主机推荐
-阿里云：https://www.aliyun.com/product/ecs
-腾讯云：https://cloud.tencent.com/product/cvm
-AWS：https://aws.amazon.com/cn/ec2
+
+- 阿里云：https://www.aliyun.com/product/ecs
+- 腾讯云：https://cloud.tencent.com/product/cvm
+- AWS：https://aws.amazon.com/cn/ec2
 
 ### 2.软件环境准备
 
