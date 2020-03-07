@@ -19,11 +19,18 @@ transferToken: function github.com/palletone/go-palletone/cmd/console.(*bridge).
 
 createRawTransaction  
 参数格式为
-> wallet.createRawTransaction( from, to ,amount ,fee)
+> wallet.createRawTransaction( from, to ,amount,fee,locktime)
+参数说明：
+from：发送地址
+to：接收地址
+amount：发送数量
+fee：手续费
+locktime： 锁定时间，采用时间戳格式，为1970年1月1日至今的秒数。当这个值小于500000000（5亿）时，表示锁定高度。
+
 
 例如：
 
-> wallet.createRawTransaction("P1H4uUec5di1wCm8pKGLPxhXM6s7xVutKs9","P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd",100,10)
+> wallet.createRawTransaction("P1H4uUec5di1wCm8pKGLPxhXM6s7xVutKs9","P1sn5uKz2SBvhcRKtQGEqrpGB7mkf73btd",100,10,0)
  
 
 getAddrUtxos  
