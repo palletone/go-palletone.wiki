@@ -99,7 +99,7 @@ $ ./gptn attach
 * initPubKey: mediator群签名所需要的初始公钥；(required)
 * node: mediator的节点网络信息，用于mediator节点互连。例如："pnode://xxxxx@x.x.x.x:30303"。修改其中的ip地址为外网ip，端口为外网端口，并确保开启该端口；(required)
 * logo: mediator节点图标url；(optional)
-* name: mediator节点名称；(optional)
+* name: mediator节点名称；(required)
 * loc: mediator节点所在地区；(optional)
 * url: mediator节点宣传网站；(optional)
 * applyInfo: mediator节点详细信息描述；(optional)
